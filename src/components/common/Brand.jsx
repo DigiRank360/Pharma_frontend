@@ -1,3 +1,4 @@
+//src/components/common/Brand.jsx
 import { Link } from 'react-router-dom'
 
 function Brand({ inverse = false }) {

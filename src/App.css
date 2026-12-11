@@ -1,3 +1,5 @@
+/* //src/App.css */
+
 .container{width:min(100% - 80px,1280px);margin-inline:auto}
 .utility-bar{background:var(--color-brand-forest);color:#e3ede4;font-size:14px;letter-spacing:.01em}
 .utility-inner{min-height:34px;display:flex;align-items:center;justify-content:space-between}
@@ -16,7 +18,7 @@
 .brand-copy strong{font-family:Manrope,sans-serif;font-size:14px;letter-spacing:.055em;font-weight:800}
 .brand-copy b{font-family:Manrope,sans-serif;font-size:14px;letter-spacing:.25em;margin-top:3px}
 .brand-copy small{font-size:14px;letter-spacing:.11em;font-weight:700;margin-top:5px}
-.search-bar{height:44px;background:#f5f7f5;border:1px solid #e7ece7;border-radius:4px;display:flex;align-items:center;padding-left:15px;gap:11px;color:#85928a;flex:1;max-width:520px}
+.search-bar{height:44px;background:#f5f7f5;border:1px solid #e7ece7;border-radius:4px;display:flex;align-items:center;padding-left:15px;gap:11px;color:#85928a;flex:1;max-width:520px;    margin-left: 68px;}
 .search-bar input{border:0;outline:0!important;min-width:0;background:transparent;flex:1;font-size:14px;color:#203a29}
 .search-bar input::placeholder{color:#9aa69c}
 .search-bar button{height:100%;width:48px;border:0;background:#e7f2e4;color:#235d32;display:grid;place-items:center}
@@ -30,7 +32,7 @@
 .mobile-menu-button,.mobile-search{display:none}
 .nav-bar{border-top:1px solid #eff2ef;border-bottom:1px solid #e9eee9;background:white}
 .nav-inner{display:flex;align-items:center;height:48px;gap:38px}
-.category-nav{height:100%;min-width:200px;background:#eaf3e7;padding:0 16px;display:flex;align-items:center;gap:10px;color:#174e2a;font-weight:700;font-size:14px}
+.category-nav{height:100%;min-width:200px;padding:0 16px;display:flex;align-items:center;gap:10px;color:#174e2a;font-weight:700;font-size:14px}
 .category-nav svg:last-child{margin-left:auto}
 .nav-links{display:flex;align-items:center;gap:30px;font-size:14px;font-weight:600;color:#344c3b}
 .nav-links a:hover,.text-link:hover{color:#65a73a}
@@ -88,9 +90,94 @@
 .demo-label{font-size:14px;color:#85968a;text-align:right}
 .product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .product-card{background:#fff;border:1px solid #edf1ed;border-radius:4px;overflow:hidden}
-.product-image{height:210px;position:relative;overflow:hidden;background:#eef3ed}
+
+
+/* ---------- Header login button ---------- */
+.login-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 4px;
+  background: #174e2e;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.login-button:hover {
+  background: #78c63b;
+  color: #123920;
+  transform: translateY(-1px);
+}
+
+.login-button:focus-visible {
+  outline: 2px solid #78c63b;
+  outline-offset: 2px;
+}
+
+/* Mobile par sirf icon dikhao */
+@media (max-width: 800px) {
+  .login-button {
+    width: 40px;
+    padding: 0;
+    justify-content: center;
+  }
+  .login-button span {
+    display: none;
+  }
+}
+
+.product-image {
+  height: 300px;
+  width:auto;
+  position: relative;
+  overflow: hidden;
+  background: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
 .product-card:nth-child(2) .product-image{background:#edf1ef}.product-card:nth-child(3) .product-image{background:#f4f1e9}.product-card:nth-child(4) .product-image{background:#eef1ed}
-.product-tag{position:absolute;top:14px;left:14px;z-index:1;background:#fff;color:#5d8a60;font-weight:700;font-size:14px;letter-spacing:.05em;padding:6px 8px;border-radius:2px}
+.product-tag {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 1;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: calc(100% - 72px); /* wishlist button ke liye jagah */
+
+  background: #f1f8f2;
+  color: #2f6b3a;
+  border: 1px solid #cfe5d2;
+  border-radius: 999px;
+  box-shadow: 0 2px 8px rgba(47, 107, 58, 0.15);
+
+  padding: 6px 12px;
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+/* text se pehle chhota green dot */
+.product-tag::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #3f9b50;
+}
 .favorite-button{position:absolute;top:12px;right:12px;z-index:1;border:0;background:#fff;border-radius:50%;width:32px;height:32px;display:grid;place-items:center;color:#6b8270}
 .favorite-button.is-favorite{color:#b65660}.favorite-button.is-favorite svg{fill:#f4dadd}
 .product-art{height:100%;display:flex;justify-content:center;align-items:center}
@@ -170,3 +257,545 @@
 @media(max-width:1100px){.container{width:min(100% - 48px,1280px)}.header-inner{gap:25px}.header-actions{gap:18px}.nav-inner{gap:25px}.nav-links{gap:18px}.nav-help{display:none}.prescription-inner{flex-wrap:wrap;padding-block:28px}.prescription-steps{justify-content:flex-start}.prescription-section .button{margin-left:auto}}
 @media(max-width:800px){.utility-inner>span{display:none}.utility-inner{justify-content:center}.utility-inner>div{gap:20px}.header-inner{height:75px}.header-inner>.search-bar,.account-action,.cart-action>span:last-child:not(.cart-icon){display:none}.header-actions{gap:22px}.mobile-menu-button,.mobile-search{display:block}.mobile-search{padding-bottom:14px}.mobile-search .search-bar{max-width:none}.nav-bar{display:none}.nav-bar.nav-open{display:block}.nav-inner{height:auto;display:block;padding-bottom:14px}.category-nav{height:45px}.nav-links{align-items:stretch;display:flex;flex-direction:column;gap:0}.nav-links a{padding:12px 4px;border-bottom:1px solid #edf1ed}.hero{height:450px}.hero-content{padding-top:60px}.hero-overlay{background:linear-gradient(90deg,rgba(10,52,32,.98),rgba(10,52,32,.85) 55%,rgba(10,52,32,.48))}.trust-inner{gap:15px}.trust-item{justify-content:flex-start;align-items:flex-start}.trust-item small{line-height:1.4}.categories-grid{grid-template-columns:repeat(3,1fr)}.product-grid{grid-template-columns:repeat(2,1fr)}.prescription-inner{gap:20px}.prescription-copy{max-width:calc(100% - 90px)}.prescription-steps{order:3;flex-basis:100%}.prescription-section .button{order:4;margin:0}.footer-main{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:520px){.container{width:calc(100% - 32px)}.utility-bar{font-size:14px}.utility-inner>div{gap:12px}.header-inner{height:70px}.brand-mark{width:36px;height:36px}.brand-copy strong{font-size:14px}.brand-copy b{font-size:14px}.brand-copy small{font-size:14px}.header-actions{gap:17px}.hero{height:480px}.hero-content{padding-top:55px}.hero h1{font-size:38px}.hero-content>p{font-size:14px;max-width:320px}.hero-buttons{align-items:flex-start;flex-direction:column;gap:9px}.hero-buttons .button{min-width:220px;justify-content:space-between}.hero-note{margin-top:24px}.hero-index{right:18px}.trust-inner{grid-template-columns:1fr;padding-block:9px;gap:0}.trust-item,.trust-item:first-child{justify-content:flex-start;border-right:0;border-bottom:1px solid #edf1ed;padding:12px 2px}.trust-item>span svg{width:21px;height:21px}.section{padding:55px 0}.section-heading{align-items:flex-start;flex-direction:column;gap:14px}.section h2,.insights-section h2{font-size:28px}.categories-grid{grid-template-columns:repeat(2,1fr);gap:9px}.category-card{min-height:145px;padding:15px}.category-icon{margin-bottom:15px}.category-card strong{font-size:14px}.product-toolbar{align-items:flex-start;flex-direction:column}.filter-pills{max-width:100%;width:100%}.demo-label{text-align:left}.product-grid{gap:9px}.product-image{height:165px}.product-container{transform:scale(.8) rotate(-5deg)}.art-solution .product-container{transform:scale(.8) rotate(5deg)}.art-medicine .product-container{transform:scale(.8) rotate(4deg)}.monitor{transform:scale(.8) rotate(-7deg)}.product-info{padding:12px}.product-info h3{font-size:14px;min-height:48px}.product-bottom{align-items:flex-start;flex-direction:column}.product-action{min-height:34px}.prescription-inner{padding-block:32px}.prescription-icon{width:48px;height:48px}.prescription-copy{max-width:calc(100% - 68px)}.prescription-section h2{font-size:22px}.prescription-steps{gap:16px;justify-content:space-between}.prescription-steps div{flex:1}.business-grid{grid-template-columns:1fr}.business-card{min-height:275px}.business-card-content{padding:26px}.insights-section{padding:55px 0}.insights-inner{grid-template-columns:1fr;gap:25px}.footer{padding-top:45px}.footer-main{grid-template-columns:1fr 1fr;gap:30px 20px}.footer-about{grid-column:1/-1}.footer-bottom{align-items:flex-start;flex-direction:column;justify-content:center;padding-block:16px;line-height:1.6}}
+
+/* ---------- Catalogue filter panel (storefront.css ke end me paste karo) ---------- */
+
+/* Sidebar ke purane "button" styles se bachne ke liye pehle reset */
+.catalogue-sidebar .filter-panel button {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+}
+
+.catalogue-sidebar .filter-panel {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid #e3ebe1;
+}
+
+.filter-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.filter-panel-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  color: #0b4a3a;
+}
+
+.filter-count {
+  display: grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #0b4a3a;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.catalogue-sidebar .filter-panel .filter-clear {
+  font-size: 12px;
+  font-weight: 700;
+  color: #2f7d57;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.catalogue-sidebar .filter-panel .filter-clear:hover {
+  color: #0b4a3a;
+}
+
+/* Collapsible groups */
+.filter-group {
+  padding: 12px 0;
+  border-bottom: 1px solid #edf2eb;
+}
+
+.filter-group:last-child {
+  border-bottom: 0;
+}
+
+.filter-group summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  list-style: none;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #0b4a3a;
+}
+
+.filter-group summary::-webkit-details-marker {
+  display: none;
+}
+
+.filter-group summary svg {
+  transition: transform 0.25s ease;
+}
+
+.filter-group[open] summary svg {
+  transform: rotate(180deg);
+}
+
+.filter-group-body {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 12px;
+}
+
+.filter-group-body.is-list {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  gap: 2px;
+}
+
+/* Chips (price, discount, rating) */
+.catalogue-sidebar .filter-panel .filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 12px;
+  border: 1px solid #d5e2d3;
+  border-radius: 999px;
+  background: #fff;
+  color: #3d5a4a;
+  font-size: 12.5px;
+  font-weight: 600;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+
+.catalogue-sidebar .filter-panel .filter-chip:hover {
+  border-color: #2f7d57;
+  background: #f1f7ef;
+}
+
+.catalogue-sidebar .filter-panel .filter-chip.is-active {
+  border-color: #0b4a3a;
+  background: #0b4a3a;
+  color: #fff;
+}
+
+/* Checkbox rows (product type, brand) */
+.filter-option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 7px 6px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13.5px;
+  color: #33443a;
+  transition: background 0.15s ease;
+}
+
+.filter-option:hover {
+  background: #f1f7ef;
+}
+
+.filter-option input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.filter-box {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid #b7c9b4;
+  border-radius: 5px;
+  background: #fff;
+  color: transparent;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.filter-option input:checked + .filter-box {
+  border-color: #0b4a3a;
+  background: #0b4a3a;
+  color: #fff;
+}
+
+.filter-option input:focus-visible + .filter-box {
+  outline: 2px solid #4c9a6a;
+  outline-offset: 2px;
+}
+
+.filter-option-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.filter-option-count {
+  font-size: 12px;
+  color: #8a998d;
+}
+
+/* Toolbar above results: active chips + sort */
+.filter-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0 0 16px;
+}
+
+.active-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.active-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px 6px 12px;
+  border: 0;
+  border-radius: 999px;
+  background: #e3f1e6;
+  color: #0b4a3a;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.active-chip:hover {
+  background: #cfe6d5;
+}
+
+.sort-select {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  font-size: 13px;
+  color: #6b7a6f;
+}
+
+.sort-select select {
+  padding: 8px 12px;
+  border: 1px solid #d5e2d3;
+  border-radius: 10px;
+  background: #fff;
+  color: #0b4a3a;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Sidebar lamba ho jaye to andar scroll ho */
+.catalogue-sidebar {
+  position: sticky;
+  top: 100px;
+  align-self: start;
+  max-height: calc(100vh - 120px);
+  overflow-y: auto;
+}
+
+
+
+
+/* ---------- Footer upgrade (App.css ke sabse END me paste karo) ---------- */
+
+/* Purani .footer rule ko override karta hai */
+.footer {
+  position: relative;
+  overflow: hidden;
+  padding: 0;
+  background: linear-gradient(180deg, #0c3821 0%, #082b19 100%);
+}
+
+/* soft decorative circles (hero/business card jaisi theme) */
+.footer:before,
+.footer:after {
+  content: "";
+  position: absolute;
+  border: 1px solid #b5d1b31f;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.footer:before { width: 520px; height: 520px; right: -180px; top: -140px; }
+.footer:after  { width: 320px; height: 320px; left: -120px; bottom: 40px; }
+
+.footer .container { position: relative; z-index: 1; }
+
+/* ---- CTA band ---- */
+.footer-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  margin-top: 48px;
+  padding: 32px 38px;
+  border: 1px solid #ffffff1f;
+  border-radius: 8px;
+  background: linear-gradient(120deg, #174e2e 0%, #1f6a3d 100%);
+  box-shadow: 0 14px 40px #00000030;
+}
+
+.footer-cta-eyebrow {
+  display: block;
+  margin-bottom: 10px;
+  color: #d5be78;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+
+.footer-cta h3 {
+  margin: 0 0 8px;
+  color: #fff;
+  font: 700 26px/1.25 Manrope, sans-serif;
+  letter-spacing: -0.03em;
+}
+
+.footer-cta p {
+  max-width: 460px;
+  margin: 0;
+  color: #c2d6c6;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.footer-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+/* ---- Main columns ---- */
+.footer-main {
+  padding: 56px 0 44px;
+}
+
+.footer h4 {
+  position: relative;
+  margin: 4px 0 22px;
+  padding-bottom: 12px;
+  color: #fff;
+  font-size: 15px;
+  letter-spacing: 0.03em;
+}
+
+.footer h4:after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 28px;
+  height: 2px;
+  background: #d5be78;
+}
+
+/* tagline ab 3 chips */
+.footer-tagline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  letter-spacing: 0;
+}
+
+.footer-tagline span {
+  padding: 6px 12px;
+  border: 1px solid #d5be7855;
+  border-radius: 999px;
+  color: #d5be78;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+/* link hover animation */
+.footer-main .footer-link {
+  position: relative;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.footer-main .footer-link:hover {
+  color: #a7da87;
+  transform: translateX(6px);
+}
+
+/* ---- Social icons ---- */
+.footer-social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.footer-social a {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid #ffffff2e;
+  border-radius: 50%;
+  color: #cbe7ba;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.footer-social a:hover {
+  border-color: #78c63b;
+  background: #78c63b;
+  color: #123920;
+  transform: translateY(-3px);
+}
+
+/* ---- Trust badges row ---- */
+.footer-badges {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  padding: 26px 0;
+  border-top: 1px solid #ffffff1a;
+}
+
+.footer-badge {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  transition: background 0.2s ease;
+}
+
+.footer-badge:hover {
+  background: #ffffff0d;
+}
+
+.footer-badge-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #ffffff14;
+  color: #b9dd9e;
+}
+
+.footer-badge strong,
+.footer-badge small {
+  display: block;
+}
+
+.footer-badge strong {
+  margin-bottom: 3px;
+  color: #fff;
+  font-size: 14px;
+}
+
+.footer-badge small {
+  color: #a5bfaa;
+  font-size: 13px;
+}
+
+/* ---- Bottom bar ---- */
+.footer-top {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid #ffffff30;
+  border-radius: 50%;
+  background: transparent;
+  color: #cbe7ba;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.footer-top:hover {
+  background: #78c63b;
+  color: #123920;
+  transform: translateY(-3px);
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 1100px) {
+  .footer-badges { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 800px) {
+  .footer-cta { flex-direction: column; align-items: flex-start; padding: 28px; }
+}
+
+@media (max-width: 520px) {
+  .footer-cta h3 { font-size: 22px; }
+  .footer-cta-actions { width: 100%; }
+  .footer-cta-actions .button { width: 100%; }
+  .footer-badges { grid-template-columns: 1fr; }
+  .footer-main { padding: 40px 0 30px; }
+}
+
+
+/* ---------- Sticky header (main header + nav bar) ---------- */
+
+/* Header (logo, search, log in) */
+.main-header {
+  position: sticky;
+  top: 0;
+  z-index: 26; /* cart drawer (30) ke neeche, page content ke upar */
+}
+
+/* Nav bar (Shop by category + links) header ke theek neeche chipkegi */
+.nav-bar {
+  position: sticky;
+  top: 93px; /* header height 94px, 1px overlap taaki gap na dikhe */
+  z-index: 25;
+  box-shadow: 0 6px 18px #183b2012;
+}
+
+/* #insights jaise anchor links header ke neeche na chhupe */
+html {
+  scroll-padding-top: 150px;
+}
+
+/* Catalogue sidebar ab sticky header ke neeche se shuru ho */
+.catalogue-sidebar {
+  top: 160px;
+  max-height: calc(100vh - 180px);
+}
+
+/* Tablet / mobile: header me mobile search bhi hai, isliye height zyada */
+@media (max-width: 800px) {
+  .nav-bar {
+    top: 132px;
+    max-height: calc(100vh - 132px);
+    overflow-y: auto; /* khula menu lamba ho to andar scroll ho */
+  }
+
+  html {
+    scroll-padding-top: 150px;
+  }
+}
+
+@media (max-width: 520px) {
+  .nav-bar {
+    top: 127px;
+    max-height: calc(100vh - 127px);
+  }
+}
