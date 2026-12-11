@@ -1,0 +1,52 @@
+import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
+import Icon from '@/components/common/Icon'
+
+const slides = [
+  'https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&w=1800&q=85',
+  'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1800&q=85',
+  'https://images.unsplash.com/photo-1587854692152-cbe660dbde88?auto=format&fit=crop&w=1800&q=85',
+]
+
+function HeroBanner({ onBrowse }) {
+  const [activeSlide, setActiveSlide] = useState(0)
+  const [playing, setPlaying] = useState(() => !window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+
+  useEffect(() => {
+    const preference = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const handleChange = (event) => {
+      if (event.matches) setPlaying(false)
+    }
+    preference.addEventListener('change', handleChange)
+    return () => preference.removeEventListener('change', handleChange)
+  }, [])
+
+  useEffect(() => {
+    if (!playing) return undefined
+    const timer = window.setInterval(() => setActiveSlide((current) => (current + 1) % slides.length), 6000)
+    return () => window.clearInterval(timer)
+  }, [playing])
+
+  function showSlide(index) {
+    setActiveSlide(index)
+    setPlaying(false)
+  }
+
+  return <section className="hero" aria-label="Featured healthcare information">
+    {slides.map((image, index) => <div key={image} className={`hero-image ${index === activeSlide ? 'hero-image-active' : ''}`} style={{ backgroundImage: `url("${image}")` }} aria-hidden="true" />)}
+    <div className="hero-overlay" />
+    <div className="container hero-content">
+      <div className="eyebrow hero-eyebrow"><span /> YOUR PARTNER IN HEALTH & WELLNESS</div>
+      <h1>Healthier Africa.<br /><em>Brighter tomorrow.</em></h1>
+      <p>Trusted pharmaceutical and medical supply, supporting healthier lives and stronger healthcare across Africa.</p>
+      <div className="hero-buttons"><Link className="button button-lime" to="/catalogue" onClick={onBrowse}>Browse catalogue <Icon name="arrow" size={18} /></Link><Link className="button button-outline" to="/services/wholesale#enquiry">Request wholesale quote <Icon name="arrow" size={18} /></Link></div>
+      <div className="hero-note"><span className="hero-note-icon"><Icon name="shield" size={19} /></span><span>Care you can count on.<br /><strong>For every stage of life.</strong></span></div>
+    </div>
+    <div className="hero-controls" aria-label="Banner controls">
+      {slides.map((image, index) => <button key={image} className={index === activeSlide ? 'active' : ''} type="button" onClick={() => showSlide(index)} aria-label={`Show banner image ${index + 1}`} aria-pressed={index === activeSlide}>{String(index + 1).padStart(2, '0')}</button>)}
+      <button className="hero-play" type="button" onClick={() => setPlaying((current) => !current)} aria-label={playing ? 'Pause slideshow' : 'Play slideshow'}>{playing ? 'Ⅱ' : '▶'}</button>
+    </div>
+  </section>
+}
+
+export default HeroBanner

@@ -1,0 +1,98 @@
+.home-page .hero{min-height:545px}
+.home-page .hero-content{padding-top:76px}
+.home-page .hero-eyebrow{display:inline-flex;padding:8px 12px;border:1px solid #d6e8d54d;border-radius:30px;background:#0b35224d}
+.home-page .hero h1{max-width:740px;line-height:1.08;letter-spacing:-.055em}
+.home-page .hero-content>p{max-width:485px}
+.home-page .hero-buttons .button{min-height:50px;border-radius:5px}
+.home-page .hero-note-icon{background:#ffffff0a}
+.home-page .trust-bar{background:#fbfcfa}
+.home-page .trust-inner{padding-block:27px}
+.home-page .trust-item>span{width:48px;height:48px;display:grid;place-items:center;background:#edf5e9;border-radius:50%;flex-shrink:0}
+.home-page .section-heading h2{margin-top:13px}
+.home-page .categories-grid{gap:16px}
+.home-page .category-card{min-height:190px;padding:22px;border-radius:8px;background:linear-gradient(155deg,#fff 40%,#f7faf6);box-shadow:0 3px 14px #153c2110}
+.home-page .category-card:hover{border-color:#9fc997;box-shadow:0 14px 30px #153c2115}
+.home-page .category-icon{width:50px;height:50px}
+.home-page .category-card strong{padding-right:10px;line-height:1.35}
+.home-page .category-card small{padding-right:16px;line-height:1.4}
+.home-page .category-arrow{width:30px;height:30px;display:grid;place-items:center;right:13px;bottom:13px;border:1px solid #dcebd8;border-radius:50%;background:white}
+.home-page .products-section{background:#f4f8f3}
+.home-page .product-card{border-radius:8px;box-shadow:0 5px 22px #1c412610;transition:box-shadow .2s,transform .2s}
+.home-page .product-card:hover{box-shadow:0 15px 32px #1c41261a;transform:translateY(-3px)}
+.home-page .prescription-section{background:linear-gradient(110deg,#124326,#1e6036)}
+.home-page .business-card{border-radius:8px}
+.home-page .business-card-content{padding-block:35px}
+.home-page .business-card .inline-button{border-bottom:1px solid currentColor;padding-bottom:5px}
+.home-page .insights-section{background:#f6f9f4}
+.home-page .faq-list details{background:#fff;border:1px solid #e6eee4;border-radius:5px;margin-bottom:8px;padding:0 18px}
+.home-page .faq-list details[open]{border-color:#b8d7af}
+.service-hero{position:relative;overflow:hidden;padding:32px 0 58px;background:linear-gradient(120deg,#0c3921,#235c33);color:#fff}
+.service-hero:after{content:"";position:absolute;right:-110px;top:-180px;width:500px;height:500px;border:1px solid #d1eac02b;border-radius:50%;box-shadow:0 0 0 75px #d1eac009,0 0 0 150px #d1eac006;pointer-events:none}
+.service-hero .container{position:relative;z-index:1}
+.service-breadcrumbs{color:#bfd2c1}
+.service-breadcrumbs strong,.service-breadcrumbs a:hover{color:#fff}
+.service-hero-layout{display:grid;grid-template-columns:1fr 240px;gap:40px;align-items:center}
+.service-hero h1{max-width:720px;font:700 clamp(36px,4.2vw,56px)/1.12 Manrope,sans-serif;letter-spacing:-.05em;margin:19px 0 15px}
+.service-hero p{max-width:570px;color:#c9dccd;font-size:16px;line-height:1.8;margin:0 0 25px}
+.service-hero-emblem{width:200px;height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:15px;border:1px solid #c5e1ba66;border-radius:50%;color:#c3e3ad;background:#ffffff09}
+.service-hero-emblem span{font-size:10px;letter-spacing:.13em;font-weight:700}
+.service-content{padding-block:70px 85px}
+.service-intro{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:45px;align-items:end}
+.service-intro h2,.service-enquiry h2,.prescription-help h2{font:700 clamp(26px,2.7vw,36px)/1.2 Manrope,sans-serif;letter-spacing:-.04em;color:#173b24;margin:13px 0}
+.service-intro p,.service-enquiry-copy>p,.prescription-help p{font-size:16px;line-height:1.8;color:#5d7562;max-width:700px}
+.service-intro-note{display:flex;align-items:flex-start;gap:12px;padding:20px;background:#eef6eb;border-radius:6px;color:#4f6e54;font-size:14px;line-height:1.65}
+.service-intro-note svg{flex-shrink:0;color:#609966}.service-intro-note strong{display:block;color:#315b39}
+.service-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:35px}
+.service-steps article{border:1px solid #e2ece1;border-radius:7px;padding:25px;background:#fbfdfa}
+.service-steps article>span{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#e8f4e5;color:#47864e;font-size:14px;font-weight:700}
+.service-steps h3{font:700 18px/1.35 Manrope,sans-serif;color:#264d2f;margin:18px 0 8px}
+.service-steps p{font-size:15px;color:#617866;line-height:1.7;margin:0}
+.service-enquiry{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:start;background:#f2f7ef;border-radius:8px;padding:38px;margin-top:60px;scroll-margin-top:24px}
+.service-notice{display:flex;gap:10px;align-items:flex-start;color:#52745a;font-size:14px;line-height:1.6;margin-top:25px}
+.service-notice svg{flex-shrink:0;color:#6b9f6b}
+.service-form{display:grid;gap:18px;background:white;border:1px solid #e2ece1;border-radius:7px;padding:25px}
+.service-form label{display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:700;color:#36543c}
+.service-form label span{font-weight:400;color:#718875}
+.service-form select,.service-form textarea{width:100%;border:1px solid #dbe8da;border-radius:4px;background:#fff;color:#294c32;font:400 15px/1.5 "DM Sans",sans-serif;padding:11px 12px}
+.service-form textarea{resize:vertical;min-height:100px}
+.service-form select:focus-visible,.service-form textarea:focus-visible{outline:3px solid #d4af37;outline-offset:3px}
+.service-form .button{justify-content:space-between}
+.service-form .form-message{margin:0;font-size:14px}
+.prescription-help{display:flex;align-items:flex-start;gap:20px;background:#f2f7ef;border-radius:8px;padding:30px;margin-top:55px}
+.prescription-help-icon{width:55px;height:55px;display:grid;place-items:center;background:#e1f0dc;border-radius:50%;color:#528d58;flex-shrink:0}
+.prescription-help h2{font-size:24px;margin-top:0}
+.prescription-help p{max-width:760px}
+@media(max-width:800px){
+  .home-page .hero-content{padding-top:60px}
+  .home-page .category-card{min-height:180px}
+  .service-hero-layout{grid-template-columns:1fr 150px}
+  .service-hero-emblem{width:145px;height:145px}
+  .service-hero-emblem svg{width:65px;height:65px}
+  .service-hero-emblem span{font-size:8px}
+  .service-intro{grid-template-columns:1fr;gap:15px}
+  .service-enquiry{gap:25px;padding:25px}
+}
+@media(max-width:520px){
+  .home-page .hero{min-height:545px}
+  .home-page .hero-content{padding-top:42px}
+  .home-page .hero-eyebrow{font-size:12px}
+  .home-page .trust-inner{padding-block:8px}
+  .home-page .trust-item>span{width:38px;height:38px}
+  .home-page .categories-grid{gap:10px}
+  .home-page .category-card{min-height:180px;padding:16px}
+  .home-page .category-arrow{right:10px;bottom:10px;width:27px;height:27px}
+  .home-page .category-card small{padding-right:20px}
+  .service-hero{padding-bottom:40px}
+  .service-hero-layout{grid-template-columns:1fr}
+  .service-hero-emblem{display:none}
+  .service-content{padding-block:45px 60px}
+  .service-steps{grid-template-columns:1fr;gap:10px}
+  .service-enquiry{grid-template-columns:1fr;margin-top:40px;padding:20px}
+  .service-form{padding:18px}
+  .prescription-help{flex-direction:column;padding:22px;gap:14px}
+  .prescription-help-icon{width:44px;height:44px}
+  .prescription-help h2{font-size:21px}
+}
+@media(prefers-reduced-motion:reduce){
+  .home-page .product-card{transition:none}
+}
