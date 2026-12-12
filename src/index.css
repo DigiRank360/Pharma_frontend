@@ -1,22 +1,108 @@
+/* src/index.css */
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
 @import "tailwindcss";
 
 @theme static {
-  --color-brand-forest: #0b3b22;
-  --color-brand-leaf: #81ce44;
-  --color-brand-gold: #c9a654;
-  --color-brand-surface: #f7f9f7;
-  --color-brand-white: #fff;
-  --color-brand-text: #1a2b20;
+  /* ---------- PRIMITIVE: Primary (leaf green, 500 = logo) ---------- */
+  --color-primary-50:  #f3faeb;
+  --color-primary-100: #e4f4d3;
+  --color-primary-200: #cbe8a9;
+  --color-primary-300: #aedb7c;
+  --color-primary-400: #96d05c;
+  --color-primary-500: #7dc242;
+  --color-primary-600: #62a232;
+  --color-primary-700: #4c7f29;
+  --color-primary-800: #3a6122;
+  --color-primary-900: #14301c;
+
+  /* ---------- PRIMITIVE: Accent (gold, 500 = logo ring) ---------- */
+  --color-accent-50:  #fdf6e7;
+  --color-accent-100: #faebc5;
+  --color-accent-200: #f5d890;
+  --color-accent-300: #efc35a;
+  --color-accent-400: #e6b03f;
+  --color-accent-500: #dfa22f;
+  --color-accent-600: #c4861f;
+  --color-accent-700: #9a6718;
+  --color-accent-800: #754d15;
+  --color-accent-900: #52350f;
+
+  /* ---------- PRIMITIVE: Neutral (halka green tint wala grey) ---------- */
+  --color-neutral-50:  #f7f9f7;
+  --color-neutral-100: #eef2ee;
+  --color-neutral-200: #dfe5df;
+  --color-neutral-300: #c8d1c9;
+  --color-neutral-400: #9aa79c;
+  --color-neutral-500: #6f7d72;
+  --color-neutral-600: #55625a;
+  --color-neutral-700: #3e4a42;
+  --color-neutral-800: #2a352d;
+  --color-neutral-900: #1a2b20;
+
+  /* ---------- PRIMITIVE: Semantic families ---------- */
+  --color-success-50:  #ecfdf3;
+  --color-success-500: #22a559;
+  --color-success-700: #15803d;
+
+  --color-warning-50:  #fffbeb;
+  --color-warning-500: #f59e0b;
+  --color-warning-700: #b45309;
+
+  --color-error-50:  #fef2f2;
+  --color-error-500: #dc2626;
+  --color-error-700: #b91c1c;
+
+  /* ---------- OLD NAMES (purane code ko na tode, ab naye colors se jude) ---------- */
+  --color-brand-forest:  var(--color-primary-900);
+  --color-brand-leaf:    var(--color-primary-500);
+  --color-brand-gold:    var(--color-accent-500);
+  --color-brand-surface: var(--color-neutral-50);
+  --color-brand-white:   #ffffff;
+  --color-brand-text:    var(--color-neutral-900);
 }
 
-:root{font-family:"DM Sans",sans-serif;color:var(--color-brand-text);background:var(--color-brand-white);font-synthesis:none;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:20px}
-body{margin:0;min-width:320px}
-button,input{font:inherit}
-button,a{-webkit-tap-highlight-color:transparent}
-button{cursor:pointer}
-a{color:inherit;text-decoration:none}
-button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #d4af37;outline-offset:3px}
-::selection{background:#d6edca;color:#0a3b1e}
+:root {
+  color-scheme: light;
+
+  /* ---------- SEMANTIC TOKENS (components me ye use karo) ---------- */
+  --bg-page:        #ffffff;
+  --bg-surface:     var(--color-neutral-50);
+  --bg-subtle:      var(--color-primary-50);
+  --bg-footer:      var(--color-primary-900);
+
+  --text-default:   var(--color-neutral-900);
+  --text-muted:     var(--color-neutral-600);
+  --text-brand:     var(--color-primary-700);
+  --text-on-dark:   #ffffff;
+  --text-error:     var(--color-error-700);
+
+  --border-default: var(--color-neutral-200);
+  --border-strong:  var(--color-neutral-300);
+
+  --button-bg:         var(--color-primary-700);
+  --button-bg-hover:   var(--color-primary-800);
+  --button-bg-pressed: var(--color-primary-900);
+  --button-text:       #ffffff;
+
+  --accent:         var(--color-accent-500);
+  --focus-ring:     var(--color-accent-500);
+
+  font-family: "DM Sans", sans-serif;
+  color: var(--text-default);
+  background: var(--bg-page);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+* { box-sizing: border-box }
+html { scroll-behavior: smooth; scroll-padding-top: 20px }
+body { margin: 0; min-width: 320px; background: var(--bg-page); color: var(--text-default) }
+button, input { font: inherit }
+button, a { -webkit-tap-highlight-color: transparent }
+button { cursor: pointer }
+a { color: inherit; text-decoration: none }
+button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+::selection { background: var(--color-primary-200); color: var(--color-primary-900) }

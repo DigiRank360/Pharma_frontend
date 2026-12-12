@@ -1,11 +1,23 @@
-//src/components/common/Brand.jsx
+// src/components/common/Brand.jsx
 import { Link } from 'react-router-dom'
+import logo from '../../assets/logo/royal-africa-pharma-logo.png'
 
 function Brand({ inverse = false }) {
-  return <Link className={`brand ${inverse ? 'brand-inverse' : ''}`} to="/" aria-label="Royal African Pharma home">
-    <span className="brand-mark"><span className="brand-cross">+</span><span className="brand-leaf">✦</span></span>
-    <span className="brand-copy"><strong>ROYAL AFRICAN</strong><b>PHARMA LIMITED</b><small>HEALTHIER AFRICA, BRIGHTER TOMORROW</small></span>
-  </Link>
+  return (
+    <Link
+      className={`brand ${inverse ? 'brand-inverse' : ''}`}
+      to="/"
+      aria-label="Royal African Pharma home"
+    >
+      <img
+        className="brand-logo"
+        src={logo}
+        alt="Royal African Pharma - Healthier Africa, Brighter Tomorrow"
+        width="168"
+        height="64"
+      />
+    </Link>
+  )
 }
 
 export default Brand
