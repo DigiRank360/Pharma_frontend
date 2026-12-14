@@ -1690,3 +1690,24 @@ a.service-contact-item:focus-visible {
 
 .app-toast-close:hover { background: #f1f5f9; }
 .app-toast-close:focus-visible { outline: 2px solid #1d4ed8; }
+
+
+
+
+
+.catalogue-page .catalogue-results { min-width: 0; }
+.catalogue-page .catalogue-results .product-grid.catalogue-product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+@media (max-width: 849px) {
+  .catalogue-page .catalogue-results .product-grid.catalogue-product-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 559px) {
+  .catalogue-page .catalogue-results .product-grid.catalogue-product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
