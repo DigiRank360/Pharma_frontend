@@ -1,7 +1,8 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import Icon from '@/components/common/Icon'
 import { categories, products } from '@/data/catalogue'
+import { showError } from '@/utils/toast'
 
 const inr = (value) => `₹${Number(value).toLocaleString('en-IN')}`
 
@@ -17,6 +18,10 @@ function ProductPage({ store }) {
   const { id } = useParams()
   const [imageFailed, setImageFailed] = useState(false)
   const product = products.find((item) => String(item.id) === id)
+
+  useEffect(() => {
+    if (!product) showError('Product not found')
+  }, [id, product])
 
   if (!product) return <main className="container not-found"><h1>Product not found</h1><p>This product is not in the catalogue.</p><Link className="button button-lime" to="/catalogue">Browse products <Icon name="arrow" size={16} /></Link></main>
 

@@ -1,8 +1,10 @@
+//src/pages/HomePage.jsx
 import Icon from '@/components/common/Icon'
-import ProductCard from '@/components/products/ProductCard'
+import { ProductSlider } from '@/components/products/ProductCard'
 import HeroBanner from '@/components/home/HeroBanner'
 import { categories } from '@/data/catalogue'
 import { Link } from 'react-router-dom'
+import RowProduct from '@/components/products/RowProduct'
 
 function HomePage({ store }) {
   const {
@@ -27,9 +29,24 @@ function HomePage({ store }) {
       <section className="section products-section" id="products"><div className="container">
         <div className="section-heading product-heading"><div><div className="eyebrow"><span /> THE EVERYDAY ESSENTIALS</div><h2>{showFavorites ? 'Your saved products.' : 'A little care goes a long way.'}</h2><p>Explore a selection of healthcare essentials for every day.</p></div><Link className="text-link" to="/categories" onClick={() => setQuery('')}>Explore categories <Icon name="arrow" size={17} /></Link></div>
         <div className="product-toolbar"><div className="filter-pills" aria-label="Filter products"><button className={category === 'All' && !showFavorites ? 'active' : ''} onClick={() => { setCategory('All'); setShowFavorites(false); setQuery('') }}>All products</button>{categories.slice(0, 3).map((item) => <button key={item.name} className={category === item.name && !showFavorites ? 'active' : ''} onClick={() => { setCategory(item.name); setShowFavorites(false); setQuery('') }}>{item.name}</button>)}</div><span className="demo-label">Illustrative products · not available to purchase</span></div>
-        {filteredProducts.length ? <div className="product-grid">{filteredProducts.map((product) => <ProductCard key={product.id} product={product} isFavorite={favorites.includes(product.id)} onToggleFavorite={toggleFavorite} onAddToCart={addToCart} />)}</div> : <div className="empty-state"><Icon name="search" size={26} /><h3>No products found</h3><p>Try a different search or browse all products.</p><button className="text-link" onClick={() => { setQuery(''); setCategory('All'); setShowFavorites(false) }}>Clear filters <Icon name="arrow" size={16} /></button></div>}
+
+        {filteredProducts.length
+          ? <ProductSlider
+              products={filteredProducts}
+              favorites={favorites}
+              onToggleFavorite={toggleFavorite}
+              onAddToCart={addToCart}
+            />
+          : <div className="empty-state"><Icon name="search" size={26} /><h3>No products found</h3><p>Try a different search or browse all products.</p><button className="text-link" onClick={() => { setQuery(''); setCategory('All'); setShowFavorites(false) }}>Clear filters <Icon name="arrow" size={16} /></button></div>}
+
         <p className="catalogue-disclaimer">Product examples are for illustration only. Pricing, availability and regulatory details will be confirmed when the catalogue is connected.</p>
       </div></section>
+
+      <RowProduct
+        favorites={favorites}
+        onToggleFavorite={toggleFavorite}
+        onAddToCart={addToCart}
+      />
 
       <section className="prescription-section" id="prescription"><div className="container prescription-inner"><div className="prescription-icon"><Icon name="file" size={32} /></div><div className="prescription-copy"><div className="eyebrow light-eyebrow"><span /> PHARMACY SUPPORT</div><h2>Have a prescription?</h2><p>Your health deserves a little extra care. Learn how prescription requests will be reviewed by a pharmacist.</p></div><div className="prescription-steps"><div><span>01</span><strong>Prepare</strong><small>Have a valid prescription ready</small></div><div><span>02</span><strong>Review</strong><small>A pharmacist verifies your request</small></div><div><span>03</span><strong>Next steps</strong><small>Receive guidance on your order</small></div></div><Link className="button button-white" to="/prescriptions">Prescription guidance <Icon name="arrow" size={17} /></Link></div></section>
 

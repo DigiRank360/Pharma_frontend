@@ -1,13 +1,18 @@
 import { useState,useEffect } from "react";
 import Brand from "../common/Brand";
 import Icon from "../common/Icon";
-import { Link } from "react-router-dom";
 import { categories } from "../../data/catalogue";
+import { Link, NavLink, useLocation } from "react-router-dom";
+import { showWarning } from "@/utils/toast";
 
 
 function SearchBar({ query, onQueryChange, onSearch }) {
   function handleSubmit(event) {
     event.preventDefault();
+    if (!query.trim()) {
+      showWarning("Enter a product, brand, or category to search.");
+      return;
+    }
     onSearch();
   }
 
@@ -77,6 +82,9 @@ useEffect(() => {
 
 // Mobile menu ya category dropdown khula ho to header chhupna nahi chahiye
 const hideHeader = hidden && !menuOpen && !categoryOpen;
+
+const { pathname } = useLocation();
+const navClass = ({ isActive }) => (isActive ? "is-active" : "");
 
   const closeMenu = () => onMenuChange(false);
 
@@ -175,27 +183,27 @@ const hideHeader = hidden && !menuOpen && !categoryOpen;
               }
             }}
           >
-            <Link
-              className="category-nav"
-              to="/categories"
-              aria-haspopup="true"
-              aria-expanded={categoryOpen}
-              onClick={() => {
-                onBrowse();
-                closeMenu();
-              }}
-            >
-              <Icon name="menu" size={18} /> Shop by category{" "}
-              <span
-                style={{
-                  display: "inline-flex",
-                  transition: "transform 0.3s ease",
-                  transform: categoryOpen ? "rotateX(360deg)" : "rotateX(0deg)",
-                }}
-              >
-                <Icon name={categoryOpen ? "up" : "down"} size={15} />
-              </span>
-            </Link>
+            <NavLink
+  className={({ isActive }) => `category-nav ${isActive ? "is-active" : ""}`}
+  to="/categories"
+  aria-haspopup="true"
+  aria-expanded={categoryOpen}
+  onClick={() => {
+    onBrowse();
+    closeMenu();
+  }}
+>
+  <Icon name="menu" size={18} /> Shop by category{" "}
+  <span
+    style={{
+      display: "inline-flex",
+      transition: "transform 0.3s ease",
+      transform: categoryOpen ? "rotateX(360deg)" : "rotateX(0deg)",
+    }}
+  >
+    <Icon name={categoryOpen ? "up" : "down"} size={15} />
+  </span>
+</NavLink>
 
             <ul className="category-submenu" role="menu">
               {categories.map((category) => (
@@ -225,35 +233,38 @@ const hideHeader = hidden && !menuOpen && !categoryOpen;
           </div>
 
           <div className="nav-links">
-            <Link to="/" onClick={closeMenu}>
-              Home
-            </Link>
-            <Link
-              to="/catalogue"
-              onClick={() => {
-                onBrowse();
-                closeMenu();
-              }}
-            >
-              Shop products
-            </Link>
-            <Link to="/services/wholesale" onClick={closeMenu}>
-              Wholesale & B2B
-            </Link>
-            <Link to="/services/regulatory" onClick={closeMenu}>
-              Regulatory services
-            </Link>
-            <Link to="/resources" onClick={closeMenu}>
-              Health resources
-            </Link>
-            <Link
-              className="mobile-account-link"
-              to="/login"
-              onClick={closeMenu}
-            >
-              Sign in / Register
-            </Link>
-          </div>
+  <NavLink to="/" end className={navClass} onClick={closeMenu}>
+    Home
+  </NavLink>
+  <NavLink
+    to="/catalogue"
+    className={({ isActive }) =>
+      isActive || pathname.startsWith("/products") ? "is-active" : ""
+    }
+    onClick={() => {
+      onBrowse();
+      closeMenu();
+    }}
+  >
+    Shop products
+  </NavLink>
+  <NavLink to="/services/wholesale" className={navClass} onClick={closeMenu}>
+    Wholesale & B2B
+  </NavLink>
+  <NavLink to="/services/regulatory" className={navClass} onClick={closeMenu}>
+    Regulatory services
+  </NavLink>
+  <NavLink to="/resources" className={navClass} onClick={closeMenu}>
+    Health resources
+  </NavLink>
+  <NavLink
+    className={`mobile-account-link ${navClass({ isActive: pathname === "/login" })}`}
+    to="/login"
+    onClick={closeMenu}
+  >
+    Sign in / Register
+  </NavLink>
+</div>
           <Link className="nav-help" to="/prescriptions">
             <Icon name="support" size={18} /> Here for your health
           </Link>

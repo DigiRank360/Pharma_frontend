@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import Icon from '@/components/common/Icon'
+import { showInfo, showInvalidField } from '@/utils/toast'
 
 function AuthPage({ mode }) {
   const isSignup = mode === 'signup'
@@ -10,6 +11,7 @@ function AuthPage({ mode }) {
     event.preventDefault()
     event.currentTarget.reset()
     setSubmitted(true)
+    showInfo(isSignup ? 'Account registration is unavailable in this preview.' : 'Sign-in is unavailable in this preview.')
   }
 
   return <main className="auth-page">
@@ -27,7 +29,7 @@ function AuthPage({ mode }) {
         <p>{isSignup ? 'Start your journey to better everyday care.' : 'Sign in to continue your healthcare journey.'}</p>
         <div className="demo-banner"><Icon name="shield" size={18} /><span><strong>Frontend preview only.</strong> Please use sample details, not real credentials. Nothing is submitted.</span></div>
         {submitted && <div className="form-message" role="status">Account {isSignup ? 'registration' : 'sign-in'} is not connected yet. No information was submitted.</div>}
-        <form className="auth-form" onSubmit={handleSubmit}>
+        <form className="auth-form" onSubmit={handleSubmit} onInvalid={showInvalidField}>
           {isSignup && <label>Full name<input name="name" autoComplete="off" placeholder="Enter a sample name" required /></label>}
           <label>Email address<input name="email" type="email" autoComplete="off" placeholder="you@example.com" required /></label>
           <label>Password<input name="password" type="password" autoComplete={isSignup ? 'new-password' : 'off'} placeholder="Enter a sample password" required minLength={8} /></label>

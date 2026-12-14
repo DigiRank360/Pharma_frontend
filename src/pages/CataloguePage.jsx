@@ -1,17 +1,63 @@
 //src/pages/CataloguePage.jsx
 import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import Icon from '@/components/common/Icon'
-import ProductCard from '@/components/products/ProductCard'
-import { categories, products, filters, sortOptions } from '@/data/catalogue'
-import { filterProducts } from '@/utils/catalogue'
+import Icon from '../components/common/Icon'
+import ProductCard from '../components/products/ProductCard'
+import { productRows } from '../data/products'
 
-const SINGLE_KEYS = ['price', 'discount', 'rating']
+
+// Featured rows reuse product IDs. Keep one card per product.
+const products = [...new Map(productRows.flatMap(row =>
+  row.items.map(product => [product.id, product])
+)).values()]
+const values = key => [...new Set(products.map(p => p[key]).filter(Boolean))].sort()
+const categories = values('category').map(name => ({ name }))
+const actionLabels = { cart: 'Add to cart', prescription: 'Prescription required', quote: 'Request a quote' }
+const rowIds = new Map(productRows.map(row => [row.id, new Set(row.items.map(p => p.id))]))
+const thresholds = (field, levels, suffix) => levels
+  .filter(min => products.some(p => p[field] >= min))
+  .map(min => ({ id: String(min), min, label: min + suffix }))
+
+const filters = {
+  row: productRows.map(({ id, title }) => ({ id, label: title })),
+  brand: values('brand').map(id => ({ id, label: id })),
+  action: values('action').map(id => ({ id, label: actionLabels[id] || id })),
+  price: [
+    { id: 'under-250', label: 'Under ₹250', min: 0, max: 250 },
+    { id: '250-499', label: '₹250 – ₹499', min: 250, max: 500 },
+    { id: '500-999', label: '₹500 – ₹999', min: 500, max: 1000 },
+    { id: '1000-1999', label: '₹1,000 – ₹1,999', min: 1000, max: 2000 },
+    { id: '2000-plus', label: '₹2,000+', min: 2000, max: Infinity },
+  ].filter(range => products.some(p => p.price >= range.min && p.price < range.max)),
+  discount: thresholds('discount', [5, 10, 20, 30, 40, 50], '% off or more'),
+  rating: thresholds('rating', [4, 4.5, 5], ' & above'),
+}
+const sortOptions = [
+  { id: 'relevance', label: 'Relevance' },
+  { id: 'price-asc', label: 'Price: low to high' },
+  { id: 'price-desc', label: 'Price: high to low' },
+  { id: 'discount', label: 'Highest discount' },
+  { id: 'rating', label: 'Highest rating' },
+]
+
+function matchingProducts(query, saved) {
+  const words = (query || '').trim().toLowerCase().split(/\s+/)
+  return products.filter(p => {
+    if (saved && !saved.has(String(p.id))) return false
+    const text = [p.id, p.name, p.brand, p.category, p.label, p.size, p.specs?.flat().join(' ')]
+      .join(' ').toLowerCase()
+    return words.every(word => text.includes(word))
+  })
+}
+
+const SINGLE_KEYS = ['row', 'price', 'discount', 'rating']
 const MULTI_KEYS = ['action', 'brand']
 
-const readList = (params, key) => (params.get(key) || '').split(',').filter(Boolean)
+const readList = (params, key) => [...new Set(params.getAll(key).flatMap(value => value.split(',')))]
+  .filter(id => filters[key].some(option => option.id === id))
 
-function applyFilters(list, params) {
+function applyFilters(list, params, omit) {
+  const ids = rowIds.get(params.get('row'))
   const price = filters.price.find((item) => item.id === params.get('price'))
   const discount = filters.discount.find((item) => item.id === params.get('discount'))
   const rating = filters.rating.find((item) => item.id === params.get('rating'))
@@ -19,11 +65,12 @@ function applyFilters(list, params) {
   const brands = readList(params, 'brand')
 
   return list.filter((product) =>
-    (!price || (product.price >= price.min && product.price <= price.max)) &&
+    (!ids || ids.has(product.id)) &&
+    (!price || (product.price >= price.min && product.price < price.max)) &&
     (!discount || product.discount >= discount.min) &&
     (!rating || product.rating >= rating.min) &&
-    (!actions.length || actions.includes(product.action)) &&
-    (!brands.length || brands.includes(product.brand))
+    (omit === 'action' || !actions.length || actions.includes(product.action)) &&
+    (omit === 'brand' || !brands.length || brands.includes(product.brand))
   )
 }
 
@@ -55,18 +102,22 @@ function FilterGroup({ title, children, list = false, isOpen = false, onToggle }
 
 function CataloguePage({ store }) {
   const [params, setParams] = useSearchParams()
-  const category = params.get('category') || 'All'
+  const category = categories.find(item => item.name === params.get('category'))?.name || 'All'
   const showFavorites = params.get('wishlist') === '1'
-  const sort = params.get('sort') || 'relevance'
+  const sort = sortOptions.find(item => item.id === params.get('sort'))?.id || 'relevance'
 
-  // Ek time par sirf ek group open: 'category' | 'price' | 'discount' | 'rating' | 'action' | 'brand'
   const [openGroup, setOpenGroup] = useState('category')
   const groupProps = (id) => ({
     isOpen: openGroup === id,
     onToggle: () => setOpenGroup(openGroup === id ? null : id),
   })
 
-  const base = filterProducts(products, { category, query: store.query, showFavorites, favorites: store.favorites })
+  const saved = new Set(Array.from(store.favorites || [], String))
+  const matches = matchingProducts(store.query, showFavorites ? saved : null)
+  const base = matches.filter(p => category === 'All' || p.category === category)
+  const categoryPool = applyFilters(matches, params)
+  const brandPool = applyFilters(base, params, 'brand')
+  const actionPool = applyFilters(base, params, 'action')
   const filtered = sortProducts(applyFilters(base, params), sort)
 
   function updateParams(mutate) {
@@ -77,7 +128,6 @@ function CataloguePage({ store }) {
 
   function selectCategory(name) {
     updateParams((next) => {
-      next.delete('wishlist')
       if (name === 'All') next.delete('category')
       else next.set('category', name)
     })
@@ -100,13 +150,14 @@ function CataloguePage({ store }) {
   }
 
   function removeFilter(key, id) {
-    if (SINGLE_KEYS.includes(key)) toggleSingle(key, id)
+    if (key === 'category') selectCategory('All')
+    else if (SINGLE_KEYS.includes(key)) toggleSingle(key, id)
     else toggleMulti(key, id)
   }
 
   function clearFilters() {
     updateParams((next) => {
-      ;[...SINGLE_KEYS, ...MULTI_KEYS].forEach((key) => next.delete(key))
+      ;['category', ...SINGLE_KEYS, ...MULTI_KEYS].forEach((key) => next.delete(key))
     })
   }
 
@@ -118,6 +169,7 @@ function CataloguePage({ store }) {
   }
 
   const activeChips = [
+    ...(category === 'All' ? [] : [{ key: 'category', id: category, label: category }]),
     ...SINGLE_KEYS.flatMap((key) => {
       const item = filters[key].find((option) => option.id === params.get(key))
       return item ? [{ key, id: item.id, label: item.label }] : []
@@ -155,8 +207,8 @@ function CataloguePage({ store }) {
           </span>
         </div>
         {openGroup === 'category' && <>
-          <button className={category === 'All' && !showFavorites ? 'selected' : ''} onClick={() => selectCategory('All')}>All products <span>{products.length}</span></button>
-          {categories.map((item) => <button key={item.name} className={category === item.name && !showFavorites ? 'selected' : ''} onClick={() => selectCategory(item.name)}>{item.name}<span>{products.filter((product) => product.category === item.name).length}</span></button>)}
+          <button className={category === 'All' ? 'selected' : ''} onClick={() => selectCategory('All')}>All products <span>{categoryPool.length}</span></button>
+          {categories.map((item) => <button key={item.name} className={category === item.name ? 'selected' : ''} onClick={() => selectCategory(item.name)}>{item.name}<span>{categoryPool.filter((product) => product.category === item.name).length}</span></button>)}
         </>}
 
         <div className="filter-panel" aria-label="Product filters">
@@ -167,6 +219,15 @@ function CataloguePage({ store }) {
             </span>
             {activeChips.length > 0 && <button type="button" className="filter-clear" onClick={clearFilters}>Clear all</button>}
           </div>
+
+          <FilterGroup title="Collection" {...groupProps('row')}>
+            {filters.row.map(item => (
+              <button type="button" key={item.id}
+                className={params.get('row') === item.id ? 'filter-chip is-active' : 'filter-chip'}
+                aria-pressed={params.get('row') === item.id}
+                onClick={() => toggleSingle('row', item.id)}>{item.label}</button>
+            ))}
+          </FilterGroup>
 
           <FilterGroup title="Price" {...groupProps('price')}>
             {filters.price.map((item) => (
@@ -195,7 +256,7 @@ function CataloguePage({ store }) {
                 <input type="checkbox" checked={readList(params, 'action').includes(item.id)} onChange={() => toggleMulti('action', item.id)} />
                 <span className="filter-box"><Icon name="check" size={13} /></span>
                 <span className="filter-option-label">{item.label}</span>
-                <span className="filter-option-count">{products.filter((product) => product.action === item.id).length}</span>
+                <span className="filter-option-count">{actionPool.filter((product) => product.action === item.id).length}</span>
               </label>
             ))}
           </FilterGroup>
@@ -206,7 +267,7 @@ function CataloguePage({ store }) {
                 <input type="checkbox" checked={readList(params, 'brand').includes(item.id)} onChange={() => toggleMulti('brand', item.id)} />
                 <span className="filter-box"><Icon name="check" size={13} /></span>
                 <span className="filter-option-label">{item.label}</span>
-                <span className="filter-option-count">{products.filter((product) => product.brand === item.id).length}</span>
+                <span className="filter-option-count">{brandPool.filter((product) => product.brand === item.id).length}</span>
               </label>
             ))}
           </FilterGroup>
@@ -215,9 +276,7 @@ function CataloguePage({ store }) {
         {/* <div className="sidebar-help"><Icon name="support" size={24} /><strong>Need a little help?</strong><p>Find answers to common questions about our services.</p><Link to="/#insights">Visit our FAQ <Icon name="arrow" size={15} /></Link></div> */}
       </aside>
       <div className="catalogue-results">
-        <div className="catalogue-results-heading"><div><span className="form-eyebrow">EXPLORE THE COLLECTION</span><h2>{showFavorites ? 'Saved products' : category === 'All' ? 'All products' : category}</h2><p>{filtered.length} example {filtered.length === 1 ? 'product' : 'products'} {store.query && <>matching “{store.query}”</>}</p></div><Link to="/categories" className="catalogue-category-link">All categories <Icon name="arrow" size={16} /></Link></div>
-        <div className="mobile-category-filter"><label htmlFor="mobile-category">Category</label><select id="mobile-category" value={showFavorites ? 'All' : category} onChange={(event) => selectCategory(event.target.value)}><option value="All">All products</option>{categories.map((item) => <option key={item.name} value={item.name}>{item.name}</option>)}</select></div>
-
+        <div className="catalogue-results-heading"><div><span className="form-eyebrow">EXPLORE THE COLLECTION</span><h2>{showFavorites ? 'Saved products' : category === 'All' ? 'All products' : category}</h2><p>{filtered.length} {filtered.length === 1 ? 'product' : 'products'} {store.query && <>matching “{store.query}”</>}</p></div><div><Link to="/categories" className="catalogue-category-link">All categories <Icon name="arrow" size={16} /></Link>
         <div className="filter-toolbar">
           <div className="active-chips">
             {activeChips.map((chip) => (
@@ -233,9 +292,13 @@ function CataloguePage({ store }) {
             </select>
           </label>
         </div>
+        </div></div>
+        <div className="mobile-category-filter"><label htmlFor="mobile-category">Category</label><select id="mobile-category" value={category} onChange={(event) => selectCategory(event.target.value)}><option value="All">All products</option>{categories.map((item) => <option key={item.name} value={item.name}>{item.name}</option>)}</select></div>
 
-        <div className="demo-banner"><Icon name="shield" size={18} /><span>Illustrative products only. Pricing, availability and regulatory details are not yet connected.</span></div>
-        {filtered.length ? <div className="product-grid catalogue-product-grid">{filtered.map((product) => <ProductCard key={product.id} product={product} isFavorite={store.favorites.includes(product.id)} onToggleFavorite={store.toggleFavorite} onAddToCart={store.addToCart} />)}</div> : <div className="empty-state"><Icon name="search" size={26} /><h3>No products found</h3><p>Try a different search or browse all products.</p><button className="text-link" onClick={() => { store.setQuery(''); setParams({}) }}>Clear filters <Icon name="arrow" size={16} /></button></div>}
+        
+
+        
+        {filtered.length ? <div className="product-grid catalogue-product-grid">{filtered.map((product) => <ProductCard key={product.id} product={product} isFavorite={saved.has(String(product.id))} onToggleFavorite={store.toggleFavorite} onAddToCart={store.addToCart} />)}</div> : <div className="empty-state"><Icon name="search" size={26} /><h3>No products found</h3><p>Try a different search or browse all products.</p><button className="text-link" onClick={() => { store.setQuery(''); setParams(showFavorites ? { wishlist: '1' } : {}) }}>Clear filters <Icon name="arrow" size={16} /></button></div>}
       </div>
     </div>
   </main>

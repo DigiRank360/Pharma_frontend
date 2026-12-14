@@ -1,6 +1,53 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import Icon from '@/components/common/Icon'
+import { showInfo, showInvalidField } from '@/utils/toast'
+
+// Apni asli company details yahan daal do
+const CONTACT = {
+  company: 'Royal African Pharma Limited',
+  email: 'info@yourdomain.com',
+  phone: '+234 800 000 0000',
+  address: 'Your street address, City, State, Nigeria',
+}
+
+const contactItems = [
+  {
+    key: 'company',
+    label: 'Company',
+    value: CONTACT.company,
+    href: null,
+    icon: null,
+  },
+  {
+    key: 'email',
+    label: 'Email',
+    value: CONTACT.email,
+    href: `mailto:${CONTACT.email}`,
+    icon: <><rect width="20" height="16" x="2" y="4" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></>,
+  },
+  {
+    key: 'phone',
+    label: 'Mobile',
+    value: CONTACT.phone,
+    href: `tel:${CONTACT.phone.replace(/[^\d+]/g, '')}`,
+    icon: <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />,
+  },
+  {
+    key: 'address',
+    label: 'Address',
+    value: CONTACT.address,
+    href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(CONTACT.address)}`,
+    icon: <><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" /><circle cx="12" cy="10" r="3" /></>,
+  },
+]
+
+function ContactIcon({ icon }) {
+  if (!icon) return <Icon name="building" size={20} />
+  return (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{icon}</svg>
+  )
+}
 
 const services = {
   wholesale: {
@@ -42,6 +89,9 @@ function ServicePage({ kind }) {
   function handlePreview(event) {
     event.preventDefault()
     setPreviewed(true)
+    showInfo(kind === 'wholesale'
+      ? 'Wholesale enquiry previewed. Online submission is unavailable.'
+      : 'Regulatory enquiry previewed. Online submission is unavailable.')
   }
 
   return <main className="service-page">
@@ -51,8 +101,67 @@ function ServicePage({ kind }) {
     </div></section>
     <section className="container service-content"><div className="service-intro"><div><div className="eyebrow"><span /> WORKING TOGETHER</div><h2>{service.heading}</h2><p>{service.intro}</p></div><div className="service-intro-note"><Icon name="shield" size={25} /><span><strong>Thoughtful support, clearly explained.</strong> Services and online enquiries are shown as a frontend preview.</span></div></div>
       <div className="service-steps">{service.points.map(([number, title, description]) => <article key={number}><span>{number}</span><h3>{title}</h3><p>{description}</p></article>)}</div>
-      <div className="service-enquiry" id="enquiry"><div className="service-enquiry-copy"><div className="eyebrow"><span /> LET'S GET STARTED</div><h2>{service.formTitle}.</h2><p>Explore the enquiry experience using sample information. This form is a preview and does not send a request.</p><div className="service-notice"><Icon name="lock" size={19} /><span>Please do not enter personal, medical or confidential business information.</span></div></div>
-        <form className="service-form" onSubmit={handlePreview} onChange={() => setPreviewed(false)}><label>{service.formLabel}<select name="interest" defaultValue="" required><option value="" disabled>Select an option</option>{service.options.map((option) => <option key={option} value={option}>{option}</option>)}</select></label><label>Sample requirements <span>(optional)</span><textarea name="details" rows="4" placeholder="Add a sample description" /></label><button className="button button-lime" type="submit">Preview enquiry <Icon name="arrow" size={17} /></button>{previewed && <p className="form-message" role="status">This is a frontend preview. Your enquiry has not been sent; online submissions are not connected.</p>}</form>
+      <div className="service-enquiry" id="enquiry">
+        <div className="service-enquiry-copy">
+          <div className="eyebrow"><span /> LET'S GET STARTED</div>
+          <h2>{service.formTitle}.</h2>
+
+          <aside className="contact-card" aria-label="Contact details">
+            <h3>Prefer to talk directly?</h3>
+            <ul className="contact-list">
+              {contactItems.map((item) => {
+                const content = (
+                  <>
+                    <span className="contact-icon"><ContactIcon icon={item.icon} /></span>
+                    <span className="contact-text"><small>{item.label}</small><strong>{item.value}</strong></span>
+                  </>
+                )
+                return (
+                  <li key={item.key}>
+                    {item.href
+                      ? <a className="contact-item" href={item.href} target={item.key === 'address' ? '_blank' : undefined} rel={item.key === 'address' ? 'noopener noreferrer' : undefined}>{content}</a>
+                      : <div className="contact-item">{content}</div>}
+                  </li>
+                )
+              })}
+            </ul>
+          </aside>
+
+          
+          <div className="service-notice"><Icon name="lock" size={19} /><span>This is a preview. Your details are not sent or stored. Please do not enter medical information.</span></div>
+        </div>
+        <div className="service-enquiry-right">
+          
+        <form className="service-form" onSubmit={handlePreview} onInvalid={showInvalidField} onChange={() => setPreviewed(false)}>
+          <div className="form-row">
+            <label>Full name
+              <input type="text" name="name" autoComplete="name" placeholder="Your full name" required />
+            </label>
+            <label>Business name
+              <input type="text" name="business" autoComplete="organization" placeholder="Your organisation" required />
+            </label>
+          </div>
+          <div className="form-row">
+            <label>Mobile number
+              <input type="tel" name="mobile" inputMode="tel" autoComplete="tel" placeholder="e.g. 0803 000 0000" pattern="[0-9+ ]{10,16}" title="Enter a valid mobile number (10 to 16 digits)" required />
+            </label>
+            <label>Email address
+              <input type="email" name="email" autoComplete="email" placeholder="name@company.com" required />
+            </label>
+          </div>
+          <label>{service.formLabel}
+            <select name="interest" defaultValue="" required>
+              <option value="" disabled>Select an option</option>
+              {service.options.map((option) => <option key={option} value={option}>{option}</option>)}
+            </select>
+          </label>
+          <label>Description <span>(optional)</span>
+            <textarea name="details" rows="4" placeholder="Tell us a little about your requirement" />
+          </label>
+          <button className="button button-lime" type="submit">Preview enquiry <Icon name="arrow" size={17} /></button>
+          {previewed && <p className="form-message" role="status">This is a frontend preview. Your enquiry has not been sent; online submissions are not connected.</p>}
+        </form>
+        </div>
       </div>
     </section>
   </main>
