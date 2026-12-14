@@ -1237,15 +1237,32 @@ a.service-contact-item:focus-visible {
   border-radius: 7px; min-width: 36px; min-height: 36px; cursor: pointer; font-size: 14px;
 }
 .shop-static {
-  --count: 6;
-  display: grid; grid-auto-flow: column; gap: 12px;
+  --count: 5;
+  display: grid;
+  grid-auto-flow: column;
+  gap: 12px;
   grid-auto-columns: calc((100% + 12px) / var(--count) - 12px);
-  overflow-x: auto; scroll-snap-type: x mandatory;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
 }
-@media (width < 1160px) { .shop-static { --count: 5; } }
-@media (width < 960px) { .shop-static { --count: 4; } }
-@media (width < 760px) { .shop-static { --count: 3; } }
-@media (width < 560px) { .shop-static { --count: 2; } }
+
+@media (width < 1000px) {
+  .shop-static {
+    --count: 4;
+  }
+}
+
+@media (width < 760px) {
+  .shop-static {
+    --count: 3;
+  }
+}
+
+@media (width < 560px) {
+  .shop-static {
+    --count: 2;
+  }
+}
 .shop-row .swiper-slide { display: flex; height: auto; }
 .product-card.compact-product {
   display: flex; flex-direction: column; min-width: 0; width: 100%;
