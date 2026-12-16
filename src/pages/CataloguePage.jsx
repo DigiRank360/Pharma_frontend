@@ -108,6 +108,7 @@ function CataloguePage({ store }) {
   const sort = sortOptions.find(item => item.id === params.get('sort'))?.id || 'relevance'
 
   const [openGroup, setOpenGroup] = useState('category')
+  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false)
   const groupProps = (id) => ({
     isOpen: openGroup === id,
     onToggle: () => setOpenGroup(openGroup === id ? null : id),
@@ -185,9 +186,54 @@ function CataloguePage({ store }) {
   ]
 
   return <main className="inner-page catalogue-page">
-    <div className="page-banner compact-banner"><div className="container"><div className="breadcrumbs"><Link to="/">Home</Link><span>/</span><strong>Shop products</strong></div><div className="eyebrow"><span /> YOUR WELLBEING, OUR PRIORITY</div><h1>{showFavorites ? 'Your wishlist.' : 'The care collection.'}</h1><p>Explore healthcare essentials for happier, healthier days.</p></div></div>
+    <div className="page-banner compact-banner catalogue-page-banner">
+      <div className="container">
+        <div className="breadcrumbs"><Link to="/">Home</Link><span>/</span><strong>Shop products</strong></div>
+        <div className="catalogue-banner-layout">
+          <div className="catalogue-banner-copy">
+            <div className="eyebrow"><span /> YOUR WELLBEING, OUR PRIORITY</div>
+            <h1>{showFavorites ? 'Your wishlist.' : 'The care collection.'}</h1>
+            <p>Explore healthcare essentials for happier, healthier days.</p>
+            <a className="catalogue-banner-cta" href="#catalogue-products">
+              Explore the collection <Icon name="arrow" size={17} />
+            </a>
+          </div>
+          <div className="catalogue-banner-visual" aria-hidden="true">
+            <span className="catalogue-banner-icon"><Icon name="leaf" size={27} /></span>
+            <div>
+              <small>CARE, EVERY DAY</small>
+              <strong>Thoughtful essentials<br />for healthier routines.</strong>
+              <span className="catalogue-banner-tags">Health <i /> Wellness <i /> Everyday care</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
     <div className="container catalogue-layout">
-      <aside className="catalogue-sidebar" aria-label="Product categories">
+      <div className="mobile-category-filter">
+        <label htmlFor="mobile-category">Category</label>
+        <select id="mobile-category" value={category} onChange={(event) => selectCategory(event.target.value)}>
+          <option value="All">All products</option>
+          {categories.map((item) => <option key={item.name} value={item.name}>{item.name}</option>)}
+        </select>
+        <button
+          type="button"
+          className={`mobile-filter-toggle ${mobileFiltersOpen ? 'is-open' : ''}`}
+          aria-expanded={mobileFiltersOpen}
+          aria-controls="catalogue-filter-panel"
+          onClick={() => setMobileFiltersOpen((open) => !open)}
+        >
+          <Icon name="menu" size={16} />
+          Filters
+          {activeChips.length > 0 && <span className="mobile-filter-count">{activeChips.length}</span>}
+          <Icon name={mobileFiltersOpen ? 'up' : 'down'} size={14} />
+        </button>
+      </div>
+      <aside
+        id="catalogue-filter-panel"
+        className={`catalogue-sidebar ${mobileFiltersOpen ? 'is-open' : ''}`}
+        aria-label="Product categories"
+      >
         <div
           className="sidebar-heading"
           role="button"
@@ -276,7 +322,7 @@ function CataloguePage({ store }) {
 
         {/* <div className="sidebar-help"><Icon name="support" size={24} /><strong>Need a little help?</strong><p>Find answers to common questions about our services.</p><Link to="/#insights">Visit our FAQ <Icon name="arrow" size={15} /></Link></div> */}
       </aside>
-      <div className="catalogue-results">
+      <div className="catalogue-results" id="catalogue-products">
         <div className="catalogue-results-heading"><div><span className="form-eyebrow">EXPLORE THE COLLECTION</span><h2>{showFavorites ? 'Saved products' : category === 'All' ? 'All products' : category}</h2><p>{filtered.length} {filtered.length === 1 ? 'product' : 'products'} {store.query && <>matching “{store.query}”</>}</p></div><div><Link to="/categories" className="catalogue-category-link">All categories <Icon name="arrow" size={16} /></Link>
         <div className="filter-toolbar">
           <div className="active-chips">
@@ -294,11 +340,6 @@ function CataloguePage({ store }) {
           </label>
         </div>
         </div></div>
-        <div className="mobile-category-filter"><label htmlFor="mobile-category">Category</label><select id="mobile-category" value={category} onChange={(event) => selectCategory(event.target.value)}><option value="All">All products</option>{categories.map((item) => <option key={item.name} value={item.name}>{item.name}</option>)}</select></div>
-
-        
-
-        
         {filtered.length ? <div className="product-grid catalogue-product-grid">{filtered.map((product) => <ProductCard key={product.id} product={product} isFavorite={saved.has(String(product.id))} onToggleFavorite={store.toggleFavorite} onAddToCart={store.addToCart} />)}</div> : <div className="empty-state"><Icon name="search" size={26} /><h3>No products found</h3><p>Try a different search or browse all products.</p><button className="text-link" onClick={() => { store.setQuery(''); setParams(showFavorites ? { wishlist: '1' } : {}) }}>Clear filters <Icon name="arrow" size={16} /></button></div>}
       </div>
     </div>

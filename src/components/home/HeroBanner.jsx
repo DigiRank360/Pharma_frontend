@@ -3,9 +3,9 @@ import { Link } from 'react-router-dom'
 import Icon from '@/components/common/Icon'
 
 const slides = [
-  'https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&w=1800&q=85',
-  'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1800&q=85',
-  'https://images.unsplash.com/photo-1587854692152-cbe660dbde88?auto=format&fit=crop&w=1800&q=85',
+  'https://images.unsplash.com/photo-1576091358783-a212ec293ff3?auto=format&fit=crop&w=1800&q=85',
+  'https://images.unsplash.com/photo-1652376252883-1e3ebe136844?auto=format&fit=crop&w=1800&q=85',
+  'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=1800&q=85',
 ]
 
 function HeroBanner({ onBrowse }) {
@@ -41,6 +41,10 @@ function HeroBanner({ onBrowse }) {
       <p>Trusted pharmaceutical and medical supply, supporting healthier lives and stronger healthcare across Africa.</p>
       <div className="hero-buttons"><Link className="button button-lime" to="/catalogue" onClick={onBrowse}>Browse catalogue <Icon name="arrow" size={18} /></Link><Link className="button button-outline" to="/services/wholesale#enquiry">Request wholesale quote <Icon name="arrow" size={18} /></Link></div>
       <div className="hero-note"><span className="hero-note-icon"><Icon name="shield" size={19} /></span><span>Care you can count on.<br /><strong>For every stage of life.</strong></span></div>
+    </div>
+    <div className="hero-aside" aria-hidden="true">
+      <span className="hero-aside-icon"><Icon name="leaf" size={22} /></span>
+      <span><small>ROOTED IN CARE</small><strong>Better health starts<br />with everyday care.</strong></span>
     </div>
     <div className="hero-controls" aria-label="Banner controls">
       {slides.map((image, index) => <button key={image} className={index === activeSlide ? 'active' : ''} type="button" onClick={() => showSlide(index)} aria-label={`Show banner image ${index + 1}`} aria-pressed={index === activeSlide}>{String(index + 1).padStart(2, '0')}</button>)}

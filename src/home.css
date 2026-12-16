@@ -153,3 +153,205 @@
   color: #999;
 }
  */
+
+/* Homepage */
+.home-page .hero{min-height:580px;background:#102d1b}
+.home-page .hero-image{background-position:center 42%}
+.home-page .hero-overlay{background:linear-gradient(90deg,#102d1b 0%,rgba(16,45,27,.97) 27%,rgba(16,45,27,.76) 52%,rgba(16,45,27,.12) 100%)}
+.home-page .hero-content{padding-top:96px;padding-bottom:100px}
+.home-page .hero-eyebrow{gap:9px;padding:8px 13px;border-color:#cbe8a94d;background:#ffffff0d;color:#e4f4d3;font-size:10px;letter-spacing:.14em}
+.home-page .hero-eyebrow>span{width:7px;height:7px;border-radius:50%;background:var(--color-accent-400)}
+.home-page .hero h1{max-width:680px;margin:26px 0 20px;font-size:clamp(44px,5.1vw,68px);font-weight:800;line-height:1.08;letter-spacing:-.055em}
+.home-page .hero h1 em{color:#b4df82}
+.home-page .hero h1 em{font-style:normal}
+.home-page .hero-content:before{content:"";position:absolute;top:0;left:0;width:58px;height:4px;border-radius:0 0 4px 4px;background:#b4df82}
+.home-page .hero-content>p{max-width:470px;color:#e4eee2;font-size:16px;line-height:1.8}
+.home-page .hero-buttons{margin-top:30px;gap:12px}
+.home-page .hero-buttons .button{min-height:52px;padding-inline:21px;border-radius:8px;font-size:14px;gap:20px}
+.home-page .hero-buttons .button-lime{background:#b4df82;color:#14301c}
+.home-page .hero-buttons .button-lime:hover{background:#cbe8a9}
+.home-page .hero-buttons .button-outline{border-color:#ffffff8a}
+.home-page .hero-note{margin-top:38px;gap:12px;color:#d4e4d3;font-size:13px}
+.home-page .hero-note-icon{width:42px;height:42px;border-color:#ffffff47;background:#ffffff10;color:#d7edbf}
+.hero-aside{position:absolute;z-index:1;right:max(40px,calc((100vw - 1280px)/2));bottom:94px;display:flex;align-items:center;gap:13px;padding:20px 24px;border:1px solid #ffffff55;border-radius:16px;background:linear-gradient(135deg,#244e35ed,#102d1bed);color:#fff;box-shadow:0 18px 40px #102d1b50}
+.hero-aside-icon{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:10px;background:#ffffff18;color:#cbe8a9}
+.hero-aside small,.hero-aside strong{display:block}
+.hero-aside small{margin-bottom:5px;color:#b4df82;font-size:9px;font-weight:800;letter-spacing:.13em}
+.hero-aside strong{font:700 13px/1.45 Manrope,sans-serif}
+.home-page .hero-controls{bottom:28px;gap:7px}
+.home-page .hero-controls button{min-width:36px;height:36px;border-radius:8px;background:#102d1bb3;border-color:#ffffff66}
+.home-page .hero-controls button.active{background:#b4df82;border-color:#b4df82;color:#14301c}
+
+.home-page .trust-bar{background:#fff;border-bottom:1px solid var(--color-neutral-200)}
+.home-page .trust-inner{padding-block:26px;gap:24px}
+.home-page .trust-item{gap:14px;padding-right:20px}
+.home-page .trust-item>span{width:48px;height:48px;border-radius:14px;background:#eef7e7;color:var(--color-primary-700)}
+.home-page .trust-item strong{font:700 14px/1.3 Manrope,sans-serif}
+.home-page .trust-item small{font-size:13px;line-height:1.5;color:var(--color-neutral-600)}
+.home-page .section:not(.shop-row){padding-block:88px}
+.home-page .section-heading{align-items:end;gap:22px;margin-bottom:32px}
+.home-page .section-heading h2,.home-page .insights-section h2{margin:12px 0 10px;font-size:clamp(29px,3vw,40px);line-height:1.16;letter-spacing:-.045em}
+.home-page .section-heading p,.home-page .insights-inner>div>p{font-size:15px;line-height:1.7;color:var(--color-neutral-600)}
+.home-page .eyebrow:not(.hero-eyebrow){font-size:10px;letter-spacing:.15em}
+.home-page .section-heading .text-link,.home-page .resources-link{min-height:44px;gap:10px;color:var(--color-primary-700);font-size:13px}
+.home-page .section-heading .text-link:hover,.home-page .resources-link:hover{color:var(--color-primary-900)}
+.home-page .categories-grid{gap:14px}
+.home-page .category-card{min-height:210px;padding:22px;border:1px solid var(--color-neutral-200);border-radius:14px;background:#fff;box-shadow:0 4px 20px #1a2b2008;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.home-page .category-card:hover{transform:translateY(-4px);border-color:var(--color-primary-300);box-shadow:0 14px 28px #1a2b2014}
+.home-page .category-icon{width:48px;height:48px;border-radius:14px;margin-bottom:24px}
+.home-page .category-number{top:22px;right:20px;color:var(--color-neutral-400);font-size:11px;font-weight:700}
+.home-page .category-card strong{padding-right:0;font:700 15px/1.35 Manrope,sans-serif}
+.home-page .category-card small{padding-right:22px;margin-top:6px;color:var(--color-neutral-600);font-size:12px;line-height:1.5}
+.home-page .category-arrow{right:18px;bottom:18px;width:32px;height:32px;border-radius:50%;color:var(--color-primary-700);transition:background .2s ease,color .2s ease}
+.home-page .category-card:hover .category-arrow{background:var(--color-primary-700);color:#fff}
+
+.home-page .products-section{background:#f6f9f4}
+.home-page .product-toolbar{gap:14px;margin-bottom:20px}
+.home-page .filter-pills{gap:8px;padding:2px 0}
+.home-page .filter-pills button{min-height:40px;padding:8px 15px;border-color:var(--color-neutral-200);background:#fff;font-size:13px}
+.home-page .filter-pills button.active{background:var(--color-primary-800);border-color:var(--color-primary-800);color:#fff}
+.home-page .demo-label,.home-page .catalogue-disclaimer{font-size:12px;line-height:1.6;color:var(--color-neutral-600)}
+.home-page .catalogue-disclaimer{margin-top:22px}
+.home-page .product-card{display:flex;flex-direction:column;border:1px solid var(--color-neutral-200);border-radius:12px;background:#fff;box-shadow:0 4px 16px #1a2b2008;overflow:hidden}
+.home-page .product-card:hover{box-shadow:0 12px 28px #1a2b2018;transform:translateY(-3px)}
+.home-page .product-card .product-image{background:#fff;border-bottom:1px solid var(--color-neutral-100)}
+.home-page .product-card .product-image img{object-fit:contain;padding:22px 14px 12px}
+.home-page .product-card .product-info{display:flex;flex:1;flex-direction:column}
+.home-page .product-card .product-info h3{color:var(--color-neutral-900);font-family:Manrope,sans-serif;font-weight:700;line-height:1.4}
+.home-page .product-card .product-bottom{margin-top:auto}
+.home-page .product-card .product-action{min-height:36px;border-radius:6px;justify-content:center}
+.home-page .product-card .product-action{transition:background .2s ease,color .2s ease,border-color .2s ease}
+.home-page .product-card .product-action:hover,.home-page .product-card .product-action:focus-visible{background:var(--color-primary-800);border-color:var(--color-primary-800);color:#fff}
+.home-page .product-card .favorite-button{border:1px solid var(--color-neutral-100);box-shadow:0 2px 8px #1a2b2012}
+.home-page .shop-row{padding-block:30px}
+.home-page .shop-row .product-heading{align-items:center;margin-bottom:18px}
+.home-page .shop-row .product-heading h2{font-size:23px;margin:0 0 5px}
+.home-page .show-more-link,.home-page .shop-controls button{min-height:40px;border-radius:8px}
+.home-page .shop-static{padding:4px 0 10px}
+.home-page .compact-product .product-info{gap:6px;padding:12px}
+.home-page .compact-product .product-info h3{margin:0;min-height:34px}
+.home-page .compact-product .product-bottom{padding:0;border:0}
+.home-page .compact-product .product-action{width:100%}
+
+.home-page .prescription-section{position:relative;background:linear-gradient(120deg,#14301c,#275b34)}
+.home-page .prescription-inner{min-height:210px;gap:22px;padding-block:34px}
+.home-page .prescription-icon{width:54px;height:54px;border-radius:16px;background:#ffffff12}
+.home-page .prescription-copy{max-width:280px}
+.home-page .prescription-copy h2{font-size:25px;line-height:1.2}
+.home-page .prescription-copy p,.home-page .prescription-steps small{font-size:13px;line-height:1.6;color:#e4f4d3}
+.home-page .prescription-steps{gap:24px}
+.home-page .prescription-steps strong{font-family:Manrope,sans-serif;font-size:13px}
+.home-page .prescription-section .button{min-height:46px;border-radius:8px;gap:12px}
+.home-page .business-grid{gap:18px}
+.home-page .business-card{min-height:310px;border-radius:16px}
+.home-page .business-card-content{max-width:390px;padding:32px}
+.home-page .business-card h3{font-size:clamp(23px,2.4vw,30px)}
+.home-page .business-card p{max-width:290px;font-size:14px;line-height:1.7;opacity:1}
+.home-page .wholesale-card p{color:#e4f4d3}
+.home-page .business-icon{width:46px;height:46px;border-radius:14px}
+.home-page .insights-section{padding:80px 0;background:#f6f9f4}
+.home-page .insights-inner{gap:60px;align-items:start}
+.home-page .insights-inner>div>p{max-width:430px}
+.home-page .faq-list details{margin-bottom:10px;padding:0 18px;border-radius:10px;box-shadow:0 3px 12px #1a2b2006}
+.home-page .faq-list summary{min-height:62px;padding:16px 0;gap:14px;font:700 14px/1.5 Manrope,sans-serif}
+.home-page .faq-list summary svg{flex:none;color:var(--color-primary-700)}
+.home-page .faq-list p{padding-bottom:16px}
+
+/* Shared footer */
+.footer{padding-top:1px;background:#102b1a}
+.footer:before,.footer:after{opacity:.45}
+.footer-cta{position:relative;overflow:hidden;margin-top:56px;padding:36px 40px;border:1px solid #ffffff24;border-radius:16px;background:linear-gradient(115deg,#224e2d,#3d7138);box-shadow:0 18px 40px #071a0d33}
+.footer-cta:after{content:"";position:absolute;right:18%;top:-120px;width:230px;height:230px;border:1px solid #d6edbb29;border-radius:50%;box-shadow:0 0 0 35px #d6edbb0a,0 0 0 70px #d6edbb08;pointer-events:none}
+.footer-cta-copy,.footer-cta-actions{position:relative;z-index:1}
+.footer-cta-eyebrow{font-size:10px}
+.footer-cta h3{max-width:580px;font-size:clamp(24px,2.5vw,32px);line-height:1.2}
+.footer-cta p{max-width:500px;font-size:14px}
+.footer-cta-actions .button{min-height:46px;border-radius:8px;gap:12px}
+.footer-main{grid-template-columns:1.7fr 1fr 1.2fr 1fr;gap:36px;padding:58px 0 48px}
+.footer-about>p{max-width:280px;line-height:1.75;color:#c8d8c8}
+.footer h4{padding:0;font:700 14px/1.4 Manrope,sans-serif}
+.footer h4:after{display:none}
+.footer-main>div:not(:first-child)>a:not(.footer-contact-link){margin-bottom:13px;color:#c8d8c8;font-size:13px}
+.footer-main>div:not(:first-child)>a:hover{color:#d9efbf}
+.footer-tagline span{padding:5px 9px;font-size:9px}
+.footer-social a{width:40px;height:40px;border-radius:10px;transition:background .2s ease,color .2s ease,transform .2s ease}
+.footer-social a:hover{background:#b4df82;color:#14301c;transform:translateY(-3px)}
+.footer-badges{gap:12px;padding:24px 0}
+.footer-badge{gap:11px;padding:8px}
+.footer-badge-icon{width:40px;height:40px;border-radius:12px}
+.footer-badge strong{font-size:13px}
+.footer-badge small{font-size:12px;line-height:1.4}
+.footer-bottom{padding-block:18px;gap:18px;color:#b8cdbb;font-size:12px;line-height:1.6}
+
+@media(max-width:1100px){
+  .home-page .prescription-inner{flex-wrap:wrap}
+  .home-page .prescription-steps{justify-content:flex-start}
+  .footer-main{grid-template-columns:1.4fr 1fr 1fr 1fr;gap:24px}
+}
+@media(max-width:800px){
+  .home-page .hero{min-height:550px}
+  .home-page .hero-content{padding-top:72px;padding-bottom:115px}
+  .home-page .hero-overlay{background:linear-gradient(90deg,rgba(16,45,27,.98),rgba(16,45,27,.88) 58%,rgba(16,45,27,.52))}
+  .hero-aside{display:none}
+  .home-page .section:not(.shop-row){padding-block:65px}
+  .home-page .trust-inner{gap:14px}
+  .home-page .trust-item{padding-right:10px}
+  .home-page .insights-inner{gap:30px}
+  .home-page .prescription-steps{order:3;flex-basis:100%}
+  .home-page .prescription-section .button{order:4}
+  .footer-cta{gap:20px}
+  .footer-main{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+}
+@media(max-width:520px){
+  .home-page .hero{min-height:0}
+  .home-page .hero-content{padding-top:58px;padding-bottom:100px}
+  .home-page .hero h1{margin:22px 0 16px;font-size:clamp(38px,10vw,50px)}
+  .home-page .hero-content>p{max-width:340px;font-size:15px;line-height:1.7}
+  .home-page .hero-buttons{align-items:stretch;gap:10px}
+  .home-page .hero-buttons .button{width:100%;min-height:48px;justify-content:space-between}
+  .home-page .hero-note{margin-top:24px}
+  .home-page .hero-controls{right:16px;bottom:18px}
+  .home-page .trust-inner{gap:0;padding-block:6px}
+  .home-page .trust-item,.home-page .trust-item:first-child{align-items:center;padding:13px 0;gap:12px}
+  .home-page .trust-item>span{width:42px;height:42px}
+  .home-page .trust-item strong{font-size:13px}
+  .home-page .trust-item small{font-size:12px}
+  .home-page .section:not(.shop-row){padding-block:58px}
+  .home-page .section-heading{align-items:flex-start;gap:10px;margin-bottom:24px}
+  .home-page .section-heading h2,.home-page .insights-section h2{font-size:29px}
+  .home-page .categories-grid{gap:10px}
+  .home-page .category-card{min-height:185px;padding:16px}
+  .home-page .category-card strong{font-size:13px}
+  .home-page .category-card small{padding-right:18px;font-size:12px}
+  .home-page .category-icon{width:42px;height:42px;margin-bottom:18px}
+  .home-page .category-number{top:17px;right:15px}
+  .home-page .category-arrow{right:12px;bottom:12px}
+  .home-page .product-toolbar{align-items:flex-start}
+  .home-page .shop-row{padding-block:26px}
+  .home-page .shop-row .product-heading h2{font-size:20px}
+  .home-page .prescription-inner{gap:16px;padding-block:32px}
+  .home-page .prescription-copy{max-width:calc(100% - 72px)}
+  .home-page .prescription-steps{gap:12px}
+  .home-page .prescription-steps div{min-width:0}
+  .home-page .prescription-section .button{width:100%}
+  .home-page .business-card-content{padding:26px}
+  .home-page .insights-section{padding:58px 0}
+  .footer-cta{margin-top:32px;padding:24px;border-radius:12px}
+  .footer-cta-actions{display:grid;grid-template-columns:1fr;gap:9px}
+  .footer-main{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px;padding:38px 0 30px}
+  .footer-about{grid-column:1/-1}
+  .footer-main .footer-social-col{grid-column:1/-1}
+  .footer-badges{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 8px}
+  .footer-badge{align-items:flex-start;padding:4px;gap:8px}
+  .footer-badge-icon{width:34px;height:34px}
+  .footer-bottom{align-items:flex-start}
+}
+@media(max-width:360px){
+  .home-page .category-card{min-height:196px}
+  .home-page .prescription-steps{flex-wrap:wrap}
+  .home-page .prescription-steps div{min-width:95px}
+  .footer-badges{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  .home-page .category-card,.home-page .category-arrow,.home-page .product-card,.home-page .product-card .product-action,.footer-social a{transition:none}
+}

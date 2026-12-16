@@ -31,6 +31,7 @@ function ProductCard({ product, isFavorite = false, onToggleFavorite, onAddToCar
   )
 
   return <article className={`product-card ${compact ? 'compact-product' : ''}`} aria-hidden={isClone || undefined}>
+    <Link to={productUrl} className="product-card-overlay" tabIndex={-1} aria-hidden="true" />
     <div className="product-image">
       <Link to={productUrl} tabIndex={tab} className="product-image-link" aria-label={`View ${product.name}`}>
         {showImage

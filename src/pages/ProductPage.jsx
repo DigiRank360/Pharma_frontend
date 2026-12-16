@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import Icon from '@/components/common/Icon'
-import { categories, products } from '@/data/catalogue'
+import { categories } from '@/data/catalogue'
+import { findProductById } from '@/utils/productLookup'
 import { showError } from '@/utils/toast'
 
 const inr = (value) => `₹${Number(value).toLocaleString('en-IN')}`
@@ -16,8 +17,8 @@ function Star({ size = 15 }) {
 
 function ProductPage({ store }) {
   const { id } = useParams()
-  const [imageFailed, setImageFailed] = useState(false)
-  const product = products.find((item) => String(item.id) === id)
+  const [failedImage, setFailedImage] = useState(null)
+  const product = findProductById(id)
 
   useEffect(() => {
     if (!product) showError('Product not found')
@@ -33,25 +34,25 @@ function ProductPage({ store }) {
     ? 'Bulk and wholesale pricing available on enquiry.'
     : product.action === 'prescription'
       ? 'A valid prescription is required to purchase.'
-      : 'Inclusive of all taxes.'
+      : 'Illustrative price; availability will be confirmed.'
 
   return <main className="inner-page"><div className="container product-detail-page">
     <div className="breadcrumbs"><Link to="/">Home</Link><span>/</span><Link to="/catalogue">Shop products</Link><span>/</span><strong>{product.name}</strong></div>
     <div className="detail-grid">
       <div className="detail-visual">
-        {product.image && !imageFailed
-          ? <img src={product.image} alt={product.name} onError={() => setImageFailed(true)} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }} />
-          : <Icon name={fallbackIcon} size={96} />}
-        <span className="product-tag">{product.label}</span>
-        {product.discount > 0 && <span style={{ position: 'absolute', top: 20, right: 20, background: '#e60000', color: '#fff', fontSize: 13, fontWeight: 700, padding: '7px 12px', borderRadius: 6, lineHeight: 1 }}>-{product.discount}%</span>}
+        {product.image && (failedImage?.id !== id || failedImage.url !== product.image)
+          ? <img className="detail-product-image" src={product.image} alt={product.name} onError={() => setFailedImage({ id, url: product.image })} />
+          : <span className="detail-image-fallback"><Icon name={fallbackIcon} size={96} /></span>}
+        {product.label && <span className="product-tag">{product.label}</span>}
+        {product.discount > 0 && <span className="detail-discount">-{product.discount}%</span>}
       </div>
       <div className="detail-copy">
         <div className="eyebrow"><span /> {product.brand}</div>
         <h1>{product.name}</h1>
         <p className="detail-subtitle">{product.category} <span>·</span> {product.size}</p>
         <div className="detail-badges">
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><Star /> {product.rating.toFixed(1)} rating</span>
-          <span><Icon name="shield" size={15} /> {product.label}</span>
+          {product.rating != null && <span><Star /> {Number(product.rating).toFixed(1)} rating{product.reviews != null && ` · ${product.reviews} reviews`}</span>}
+          {product.label && <span><Icon name="shield" size={15} /> {product.label}</span>}
         </div>
         <div className="detail-divider" />
         <div className="detail-price">
@@ -68,7 +69,7 @@ function ProductPage({ store }) {
         <div className="detail-assurance"><Icon name="shield" size={19} /><span><strong>Thoughtful care, every step of the way.</strong><br />For medical advice, please consult a qualified healthcare professional.</span></div>
       </div>
     </div>
-    <div className="detail-more"><h2>About this product</h2><p>{product.name} ({product.size}) is part of our {product.category.toLowerCase()} range. Product information and availability are confirmed at the time of order. Please consult a qualified healthcare professional before using any medicine or supplement.</p></div>
+    <div className="detail-more"><h2>About this product</h2><p>{product.name} ({product.size}) is part of our {product.category.toLowerCase()} range. Product information and availability are confirmed at the time of order. Please consult a qualified healthcare professional before using any medicine or supplement.</p><p className="detail-demo-note">Product information, images and prices are illustrative and should be confirmed before ordering.</p>{product.specs?.length > 0 && <><h3>Illustrative product details</h3><dl className="detail-specs">{product.specs.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl></>}</div>
   </div></main>
 }
 

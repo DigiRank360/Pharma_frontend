@@ -6,7 +6,7 @@ import { Link, NavLink, useLocation } from "react-router-dom";
 import { showWarning } from "@/utils/toast";
 
 
-function SearchBar({ query, onQueryChange, onSearch }) {
+function SearchBar({ query, onQueryChange, onSearch, placeholder = "Search products, brands, categories..." }) {
   function handleSubmit(event) {
     event.preventDefault();
     if (!query.trim()) {
@@ -23,10 +23,10 @@ function SearchBar({ query, onQueryChange, onSearch }) {
         value={query}
         onChange={(event) => onQueryChange(event.target.value)}
         aria-label="Search products"
-        placeholder="Search products, brands, categories..."
+        placeholder={placeholder}
       />
       <button type="submit" aria-label="Search">
-        <Icon name="arrow" size={19} />
+        <span>Search</span>
       </button>
     </form>
   );
@@ -47,10 +47,10 @@ function Header({
   onBrowse,
  }) {
   const [categoryOpen, setCategoryOpen] = useState(false);
-const [hidden, setHidden] = useState(false);
+const [navHidden, setNavHidden] = useState(false);
 
 useEffect(() => {
-  const HIDE_AFTER = 180; // itna scroll hone par (hero ke paas) header chhup jaye
+  const SHOW_AT_TOP = 24;
   let lastY = window.scrollY;
   let ticking = false;
 
@@ -59,29 +59,21 @@ useEffect(() => {
     ticking = true;
     requestAnimationFrame(() => {
       const y = window.scrollY;
-      if (y <= HIDE_AFTER) setHidden(false);
-      else if (y > lastY + 4) setHidden(true); // neeche scroll
-      else if (y < lastY - 4) setHidden(false); // upar scroll
+      if (y <= SHOW_AT_TOP) setNavHidden(false);
+      else if (y > lastY + 4) setNavHidden(true);
+      else if (y < lastY - 4) setNavHidden(false);
       lastY = y;
       ticking = false;
     });
   };
 
-  // Magnetic: mouse screen ke top edge par aaye to header wapas khinch aaye
-  const onMouseMove = (event) => {
-    if (event.clientY < 12) setHidden(false);
-  };
-
   window.addEventListener("scroll", onScroll, { passive: true });
-  window.addEventListener("mousemove", onMouseMove);
   return () => {
     window.removeEventListener("scroll", onScroll);
-    window.removeEventListener("mousemove", onMouseMove);
   };
 }, []);
 
-// Mobile menu ya category dropdown khula ho to header chhupna nahi chahiye
-const hideHeader = hidden && !menuOpen && !categoryOpen;
+const hideNav = navHidden && !menuOpen && !categoryOpen;
 
 const { pathname } = useLocation();
 const navClass = ({ isActive }) => (isActive ? "is-active" : "");
@@ -113,12 +105,6 @@ const navClass = ({ isActive }) => (isActive ? "is-active" : "");
             onSearch={onSearch}
           />
           <div className="header-actions">
-            {/* <Link className="header-action account-action" to="/login">
-              <Icon name="user" />
-              {/* <span>
-                <strong>Account</strong>
-              </span> 
-            </Link> */}
             <button
               className="icon-action"
               aria-label={`View wishlist, ${favoritesCount} saved`}
@@ -135,15 +121,12 @@ const navClass = ({ isActive }) => (isActive ? "is-active" : "");
               onClick={onOpenCart}
               aria-label={`Open cart, ${cartCount} items`}
             >
-              <span className="cart-icon">
-                <Icon name="bag" />
-                <span className="count">{cartCount}</span>
-              </span>
+              <Icon name="bag" />
+              <span className="count">{cartCount}</span>
               
             </button>
-            <Link className="login-button" to="/login" aria-label="Log in">
-              <Icon name="lock" size={17} />
-              <span>Log in</span>
+            <Link className="account-icon" to="/login" aria-label="Sign in or create an account" title="Sign in">
+              <Icon name="user" size={20} />
             </Link>
 
 
@@ -164,11 +147,12 @@ const navClass = ({ isActive }) => (isActive ? "is-active" : "");
             query={query}
             onQueryChange={onQueryChange}
             onSearch={onSearch}
+            placeholder="Search products..."
           />
         </div>
       </header>
       <nav
-        className={`nav-bar ${menuOpen ? "nav-open" : ""}`}
+        className={`nav-bar ${menuOpen ? "nav-open" : ""} ${hideNav ? "nav-hidden" : ""}`}
         aria-label="Main navigation"
       >
         <div className="container nav-inner">
