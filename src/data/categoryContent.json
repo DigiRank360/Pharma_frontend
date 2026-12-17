@@ -1,0 +1,271 @@
+{
+  "Medicines": {
+    "eyebrow": "PHARMACEUTICAL SOLUTIONS",
+    "heading": "Pharmaceutical Solutions for Better Healthcare",
+    "intro": [
+      "Explore pharmaceutical product categories for individuals, pharmacies, healthcare professionals and medical institutions across Nigeria.",
+      "Find information about medicines, product availability and responsible pharmaceutical care."
+    ],
+    "actions": [
+      "Explore Catalogue",
+      "Product Enquiry"
+    ],
+    "categories": "Explore Pharmaceutical Categories",
+    "products": "Explore Pharmaceutical Products",
+    "audience": "Supporting Healthcare Across Nigeria",
+    "info": "Responsible Pharmaceutical Care",
+    "faq": [
+      [
+        "How can I enquire about pharmaceutical products?",
+        "Browse the available product catalogue and use the product enquiry option for information about availability and purchasing requirements."
+      ],
+      [
+        "Do prescription medicines require a prescription?",
+        "Medicines classified as prescription-only require appropriate authorisation from a qualified healthcare professional."
+      ],
+      [
+        "How can pharmacies enquire about bulk requirements?",
+        "Contact the company using its existing enquiry channels with the required product names and quantities."
+      ],
+      [
+        "How can I check medicine registration information?",
+        "Consult the product packaging and official NAFDAC resources for relevant registration information."
+      ]
+    ],
+    "cta": "Looking for Pharmaceutical Products?",
+    "description": "Get in touch for product information, availability and pharmaceutical supply enquiries.",
+    "buttons": [
+      "Explore Catalogue",
+      "Contact Our Team"
+    ],
+    "title": "Pharmaceutical Products",
+    "photo": [
+      "pharmacy",
+      "Organised shelves in a pharmacy"
+    ],
+    "view": "View All Pharmaceutical Products",
+    "groups": [
+      [
+        "prescription",
+        "Prescription Medicines",
+        "Medicines requiring professional authorisation and supervision."
+      ],
+      [
+        "pain-relief",
+        "Pain Management",
+        "Explore pain relief products in a range of formats."
+      ],
+      [
+        "new-arrivals",
+        "Digestive Health",
+        "Explore products related to digestive care."
+      ]
+    ],
+    "audienceItems": [
+      [
+        "Hospitals and Clinics",
+        "Enquire about pack sizes, quantities and documentation for clinical procurement."
+      ],
+      [
+        "Retail Pharmacies",
+        "Check product names, formats and purchasing requirements for your pharmacy."
+      ],
+      [
+        "Healthcare Distributors",
+        "Discuss bulk quantities, handling needs and distribution arrangements."
+      ],
+      [
+        "Healthcare Professionals",
+        "Request product information and details about available formulations."
+      ]
+    ],
+    "editorial": [
+      "consultation",
+      "A pharmacist discussing a medicine with a customer"
+    ],
+    "guidance": [
+      "Medicines should be selected and used according to their approved product information and the guidance of qualified healthcare professionals. Prescription medicines require appropriate professional supervision.",
+      "Check the product label, storage instructions, expiry date and registration information."
+    ]
+  },
+  "Herbal Supplements": {
+    "eyebrow": "NUTRITION & WELLNESS",
+    "heading": "Everyday Nutrition. Better Wellbeing.",
+    "intro": [
+      "Explore vitamins, minerals and nutritional supplements that can help complement a balanced diet and support everyday nutritional needs.",
+      "Individual nutritional requirements vary according to age, lifestyle and health circumstances. Make informed choices with appropriate professional guidance."
+    ],
+    "actions": [
+      "Explore Supplements",
+      "Product Enquiry"
+    ],
+    "categories": "Explore Our Wellness Categories",
+    "products": "Explore Vitamins & Supplements",
+    "audience": "Wellness for Every Stage of Life",
+    "info": "Make Informed Wellness Choices",
+    "faq": [
+      [
+        "Can supplements replace a healthy diet?",
+        "No. Supplements are intended to complement nutritional intake and should not replace a varied and balanced diet."
+      ],
+      [
+        "Can I take supplements with prescription medicines?",
+        "Some supplements may interact with medicines. Consult a qualified healthcare professional before combining them."
+      ],
+      [
+        "How do I choose a supplement?",
+        "Consider your individual nutritional needs, read the product information and seek appropriate professional guidance."
+      ],
+      [
+        "How can I check product availability?",
+        "Browse the supplement catalogue or contact the company through its existing enquiry channels."
+      ]
+    ],
+    "cta": "Take an Informed Approach to Everyday Wellness",
+    "description": "Explore available nutritional products and enquire about options that suit your requirements.",
+    "buttons": [
+      "Browse Supplements",
+      "Contact Our Team"
+    ],
+    "title": "Vitamins & Supplements",
+    "photo": [
+      "nutrition",
+      "A varied meal with vegetables, eggs and avocado"
+    ],
+    "view": "View All Supplements",
+    "groups": [
+      [
+        "vitamins",
+        "Vitamins & Minerals",
+        "Compare multivitamins and individual nutrients such as vitamin D and zinc."
+      ],
+      [
+        "collagen",
+        "Collagen & Beauty Supplements",
+        "Browse collagen powders, sachets and supplements in capsule form."
+      ],
+      [
+        "ayurveda",
+        "Herbal Supplements",
+        "Explore herbal products in tablet, powder and liquid formats."
+      ]
+    ],
+    "audienceItems": [
+      [
+        "Everyday Nutrition",
+        "A varied and balanced diet is the foundation of good nutrition."
+      ],
+      [
+        "Active Lifestyles",
+        "Nutritional requirements may vary with activity levels, dietary habits and lifestyle."
+      ],
+      [
+        "Individual Nutritional Needs",
+        "Age, health conditions and other personal factors may influence supplement requirements."
+      ]
+    ],
+    "lifestyle": [
+      "exercise",
+      "A woman exercising in a park"
+    ],
+    "guidance": [
+      "Read the product label.",
+      "Check ingredients and usage instructions.",
+      "Check expiry dates.",
+      "Discuss potential interactions with a healthcare professional.",
+      "Avoid exceeding recommended usage instructions."
+    ],
+    "notice": "Dietary supplements are not a substitute for a balanced diet or prescribed medical treatment."
+  },
+  "Medical Equipment": {
+    "eyebrow": "MEDICAL DEVICES & EQUIPMENT",
+    "heading": "Medical Equipment for Modern Healthcare",
+    "intro": [
+      "Explore medical devices and healthcare equipment for clinical environments, healthcare professionals and home health monitoring.",
+      "Browse available equipment categories and enquire about product specifications, intended use and purchasing requirements."
+    ],
+    "actions": [
+      "Explore Equipment",
+      "Request a Quote"
+    ],
+    "categories": "Explore Medical Equipment Categories",
+    "products": "Explore Medical Devices & Equipment",
+    "audience": "Equipment for Different Healthcare Environments",
+    "info": "Choose Equipment with Confidence",
+    "faq": [
+      [
+        "How can I request a quotation?",
+        "Select the required equipment and use the existing quotation or enquiry option with the relevant product details."
+      ],
+      [
+        "Are all medical devices suitable for home use?",
+        "No. Suitability depends on the device's intended use and manufacturer instructions. Some equipment requires trained healthcare professionals."
+      ],
+      [
+        "Can hospitals enquire about multiple products?",
+        "Contact the company with the required equipment list, quantities and specifications."
+      ],
+      [
+        "Where can I find product specifications?",
+        "Refer to available product details, manufacturer documentation or contact the company for further information."
+      ]
+    ],
+    "cta": "Find Equipment for Your Healthcare Requirements",
+    "description": "Enquire about available medical equipment, product specifications and purchasing requirements.",
+    "buttons": [
+      "Browse Medical Devices",
+      "Request a Quote"
+    ],
+    "title": "Medical Devices & Equipment",
+    "photo": [
+      "equipment",
+      "Equipment and operating lights in a clinical theatre"
+    ],
+    "view": "View All Medical Equipment",
+    "groups": [
+      [
+        "medical-devices",
+        "Monitoring & Respiratory Devices",
+        "Compare thermometers, pulse oximeters, nebulisers and related equipment."
+      ],
+      [
+        "diabetes",
+        "Blood Glucose Monitoring",
+        "Explore blood glucose meters and compatible testing supplies."
+      ],
+      [
+        "combo-deals",
+        "Blood Pressure Monitor Sets",
+        "Review the monitor and accessories listed in each set."
+      ]
+    ],
+    "audienceItems": [
+      [
+        "Hospitals",
+        "Equipment enquiries for patient care, monitoring and clinical environments.",
+        "hospital",
+        "Hospital beds in a shared ward"
+      ],
+      [
+        "Clinics and Medical Practices",
+        "Devices for routine assessments and healthcare procedures.",
+        "clinic",
+        "Reception area in a medical clinic"
+      ],
+      [
+        "Home Healthcare",
+        "Equipment intended for appropriate home health monitoring and patient support.",
+        "home",
+        "A woman fitting an upper arm blood pressure cuff at home"
+      ]
+    ],
+    "guidance": [
+      "Confirm the intended use and whether trained supervision is required.",
+      "Compare product specifications with your requirements.",
+      "Check device registration information.",
+      "Verify compatibility with accessories and consumables.",
+      "Read the manufacturer’s instructions.",
+      "Ask about warranty and servicing information where available."
+    ]
+  }
+}

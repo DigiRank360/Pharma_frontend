@@ -1,3 +1,4 @@
+import { servicePages } from "@/data/servicePages";
 import { useState, useEffect } from "react";
 import Brand from "../common/Brand";
 import Icon from "../common/Icon";
@@ -95,6 +96,7 @@ export default function Header({
   }, []);
 
   const closeAll = () => {
+    if (menuOpen) onMenuChange(false);
     setServicesTabOpen(false);
     setJoinTabOpen(false);
   };
@@ -126,7 +128,7 @@ export default function Header({
             {/* Right: User Actions */}
             <div className="flex items-center gap-2 md:gap-4 flex-shrink-0">
               {/* Mobile Search Toggle */}
-              <div className="md:hidden">
+              <div className="hidden sm:block md:hidden">
                 <button
                   type="button"
                   className="mobile-search-toggle"
@@ -156,7 +158,7 @@ export default function Header({
               {/* Cart */}
               <button
                 type="button"
-                className="site-header-icon-button relative p-2 md:p-2.5 text-neutral-700 rounded-lg hidden sm:block"
+                className="site-header-icon-button relative p-2 md:p-2.5 text-neutral-700 rounded-lg"
                 onClick={onOpenCart}
                 aria-label={`Cart, ${cartCount} items`}
                 title="Shopping Bag"
@@ -197,7 +199,7 @@ export default function Header({
               query={query}
               onQueryChange={onQueryChange}
               onSearch={onSearch}
-              placeholder="Search medicines, brands, or wellness products"
+              placeholder="Search products"
               inputClassName="mobile-search-input"
             />
           </div>
@@ -214,7 +216,7 @@ export default function Header({
               <NavLink
                 to="/"
                   className={({ isActive }) =>
-                    `site-navigation-link flex items-center gap-2 px-4 h-full font-medium text-xs uppercase tracking-wide transition-all no-underline border-r border-neutral-200 smooth-scroll ${
+                    `site-navigation-link flex items-center gap-2 px-4 h-full font-medium text-xs transition-all no-underline smooth-scroll ${
                     isActive
                       ? "text-green-700 bg-green-100/40"
                       : "text-neutral-600 hover:text-green-700 hover:bg-green-100/40"
@@ -228,8 +230,9 @@ export default function Header({
               {/* Products */}
               <NavLink
                 to="/catalogue"
+                data-active={pathname.startsWith("/products/")}
                 className={({ isActive }) =>
-                  `site-navigation-link flex items-center gap-2 px-4 h-full font-medium text-xs uppercase tracking-wide transition-all no-underline border-r border-neutral-200 smooth-scroll ${
+                  `site-navigation-link flex items-center gap-2 px-4 h-full font-medium text-xs transition-all no-underline smooth-scroll ${
                     isActive || pathname.startsWith("/products")
                       ? "text-green-700 bg-green-100/40"
                       : "text-neutral-600 hover:text-green-700 hover:bg-green-100/40"
@@ -247,7 +250,7 @@ export default function Header({
               <NavLink
                 to="/services/wholesale"
                 className={({ isActive }) =>
-                  `site-navigation-link flex items-center gap-2 px-4 h-full font-medium text-xs uppercase tracking-wide transition-all no-underline border-r border-neutral-200 smooth-scroll ${
+                  `site-navigation-link flex items-center gap-2 px-4 h-full font-medium text-xs transition-all no-underline smooth-scroll ${
                     isActive
                       ? "text-green-700 bg-green-100/40"
                       : "text-neutral-600 hover:text-green-700 hover:bg-green-100/40"
@@ -262,7 +265,7 @@ export default function Header({
               <NavLink
                 to="/services/regulatory"
                 className={({ isActive }) =>
-                  `site-navigation-link flex items-center gap-2 px-4 h-full font-medium text-xs uppercase tracking-wide transition-all no-underline border-r border-neutral-200 smooth-scroll ${
+                  `site-navigation-link flex items-center gap-2 px-4 h-full font-medium text-xs transition-all no-underline smooth-scroll ${
                     isActive
                       ? "text-green-700 bg-green-100/40"
                       : "text-neutral-600 hover:text-green-700 hover:bg-green-100/40"
@@ -277,7 +280,7 @@ export default function Header({
               <NavLink
                 to="/resources"
                 className={({ isActive }) =>
-                  `site-navigation-link flex items-center gap-2 px-4 h-full font-medium text-xs uppercase tracking-wide transition-all no-underline border-r border-neutral-200 smooth-scroll ${
+                  `site-navigation-link flex items-center gap-2 px-4 h-full font-medium text-xs transition-all no-underline smooth-scroll ${
                     isActive
                       ? "text-green-700 bg-green-100/40"
                       : "text-neutral-600 hover:text-green-700 hover:bg-green-100/40"
@@ -297,7 +300,7 @@ export default function Header({
               {/* Our Presence Tab */}
               <Link
                 to="/#our-presence"
-                className="site-navigation-link flex items-center gap-2 px-4 h-full text-neutral-600 font-medium text-xs uppercase tracking-wide transition-all no-underline border-r border-neutral-200 smooth-scroll"
+                className="site-navigation-link flex items-center gap-2 px-4 h-full text-neutral-600 font-medium text-xs transition-all no-underline smooth-scroll"
                 onClick={(e) => e.preventDefault()}
               >
                 <span>Presence</span>
@@ -305,24 +308,43 @@ export default function Header({
 
               {/* Services Tab */}
               <div
-                className="flex h-full relative border-r border-neutral-200"
-                onMouseEnter={() => setServicesTabOpen(true)}
-                onMouseLeave={() => setServicesTabOpen(false)}
+                className="flex h-full relative"
+                onPointerEnter={event => {
+                  if (event.pointerType === "mouse") setServicesTabOpen(true)
+                }}
+                onPointerLeave={event => {
+                  if (event.pointerType === "mouse") setServicesTabOpen(false)
+                }}
+                onBlur={event => {
+                  if (!event.currentTarget.contains(event.relatedTarget)) setServicesTabOpen(false)
+                }}
+                onKeyDown={event => {
+                  if (event.key === "Escape") {
+                    event.currentTarget.querySelector("button").focus()
+                    setServicesTabOpen(false)
+                  }
+                }}
               >
                 <button
-                  className={`site-navigation-dropdown-toggle flex items-center gap-2 px-4 border-none bg-transparent font-medium text-xs uppercase tracking-wide transition-all cursor-pointer smooth-scroll ${
+                  aria-expanded={servicesTabOpen}
+                  onClick={event => {
+                    if (event.detail === 0 || event.nativeEvent.pointerType !== "mouse") {
+                      setServicesTabOpen(open => !open)
+                    }
+                  }}
+                  className={`site-navigation-dropdown-toggle flex items-center gap-2 px-4 border-none bg-transparent font-medium text-xs transition-all cursor-pointer smooth-scroll ${
                     servicesTabOpen
                       ? "text-green-700 bg-green-100/40"
                       : "text-neutral-600 hover:text-green-700 hover:bg-green-100/40"
                   }`}
                 >
                   <span>Services</span>
-                  <Icon name={servicesTabOpen ? "up" : "down"} size={10} />
+                  <Icon name="down" size={20} />
                 </button>
 
                 {/* Services Dropdown */}
                 {servicesTabOpen && (
-                  <div className="absolute top-full left-0 mt-0 w-96 bg-white rounded-lg shadow-xl border border-neutral-200 p-5 z-50 animate-in fade-in slide-in-from-top-2 duration-200">
+                  <div className="absolute top-full right-0 mt-0 w-96 bg-white rounded-lg shadow-xl border border-neutral-200 p-5 z-50 animate-in fade-in slide-in-from-top-2 duration-200">
                     <div className="space-y-3">
                       {/* Product Categories Section */}
                       <div>
@@ -331,7 +353,7 @@ export default function Header({
                         </h4>
                         <div className="space-y-2">
                           <Link
-                            to="/catalogue?category=Pharmaceutical"
+                            to="/services/pharma" onClick={closeAll}
                             className="flex gap-2 items-start p-2 rounded-lg hover:bg-green-50 transition-all text-neutral-700 no-underline group"
                           >
                             <div className="flex-shrink-0 w-8 h-8 bg-green-100 rounded flex items-center justify-center group-hover:bg-green-200 transition-colors">
@@ -349,7 +371,7 @@ export default function Header({
                             </div>
                           </Link>
                           <Link
-                            to="/catalogue?category=Supplements"
+                            to="/services/supplements" onClick={closeAll}
                             className="flex gap-2 items-start p-2 rounded-lg hover:bg-green-50 transition-all text-neutral-700 no-underline group"
                           >
                             <div className="flex-shrink-0 w-8 h-8 bg-green-100 rounded flex items-center justify-center group-hover:bg-green-200 transition-colors">
@@ -367,7 +389,7 @@ export default function Header({
                             </div>
                           </Link>
                           <Link
-                            to="/catalogue?category=Medical"
+                            to="/services/medical-devices" onClick={closeAll}
                             className="flex gap-2 items-start p-2 rounded-lg hover:bg-green-50 transition-all text-neutral-700 no-underline group"
                           >
                             <div className="flex-shrink-0 w-8 h-8 bg-green-100 rounded flex items-center justify-center group-hover:bg-green-200 transition-colors">
@@ -394,7 +416,7 @@ export default function Header({
                         </h4>
                         <div className="space-y-2">
                           <Link
-                            to="/consultancy?type=NAFDAC"
+                            to="/services/nafdac" onClick={closeAll}
                             className="flex gap-2 items-start p-2 rounded-lg border border-amber-200 bg-amber-50 hover:bg-amber-100 transition-all text-neutral-700 no-underline group"
                           >
                             <div className="flex-shrink-0 w-8 h-8 bg-amber-200 rounded flex items-center justify-center group-hover:bg-amber-300 transition-colors">
@@ -414,7 +436,7 @@ export default function Header({
                             </div>
                           </Link>
                           <Link
-                            to="/consultancy?type=trade"
+                            to="/import-export" onClick={closeAll}
                             className="flex gap-2 items-start p-2 rounded-lg border border-amber-200 bg-amber-50 hover:bg-amber-100 transition-all text-neutral-700 no-underline group"
                           >
                             <div className="flex-shrink-0 w-8 h-8 bg-amber-200 rounded flex items-center justify-center group-hover:bg-amber-300 transition-colors">
@@ -442,27 +464,46 @@ export default function Header({
 
               {/* How You Can Join Tab */}
               <div
-                className="flex h-full relative border-r border-neutral-200"
-                onMouseEnter={() => setJoinTabOpen(true)}
-                onMouseLeave={() => setJoinTabOpen(false)}
+                className="flex h-full relative"
+                onPointerEnter={event => {
+                  if (event.pointerType === "mouse") setJoinTabOpen(true)
+                }}
+                onPointerLeave={event => {
+                  if (event.pointerType === "mouse") setJoinTabOpen(false)
+                }}
+                onBlur={event => {
+                  if (!event.currentTarget.contains(event.relatedTarget)) setJoinTabOpen(false)
+                }}
+                onKeyDown={event => {
+                  if (event.key === "Escape") {
+                    event.currentTarget.querySelector("button").focus()
+                    setJoinTabOpen(false)
+                  }
+                }}
               >
                 <button
-                  className={`site-navigation-dropdown-toggle flex items-center gap-2 px-4 border-none bg-transparent font-medium text-xs uppercase tracking-wide transition-all cursor-pointer smooth-scroll ${
+                  aria-expanded={joinTabOpen}
+                  onClick={event => {
+                    if (event.detail === 0 || event.nativeEvent.pointerType !== "mouse") {
+                      setJoinTabOpen(open => !open)
+                    }
+                  }}
+                  className={`site-navigation-dropdown-toggle flex items-center gap-2 px-4 border-none bg-transparent font-medium text-xs transition-all cursor-pointer smooth-scroll ${
                     joinTabOpen
                       ? "text-green-700 bg-green-100/40"
                       : "text-neutral-600 hover:text-green-700 hover:bg-green-100/40"
                   }`}
                 >
                   <span>Join Us</span>
-                  <Icon name={joinTabOpen ? "up" : "down"} size={10} />
+                  <Icon name="down" size={20} />
                 </button>
 
                 {/* Partnership Dropdown */}
                 {joinTabOpen && (
-                  <div className="absolute top-full left-0 mt-0 w-80 bg-white rounded-lg shadow-xl border border-neutral-200 p-4 z-50 animate-in fade-in slide-in-from-top-2 duration-200">
+                  <div className="absolute top-full right-0 mt-0 w-80 bg-white rounded-lg shadow-xl border border-neutral-200 p-4 z-50 animate-in fade-in slide-in-from-top-2 duration-200">
                     <div className="grid grid-cols-2 gap-3">
                       <Link
-                        to="#partnership"
+                        to="/join-us/partnership" onClick={closeAll}
                         className="p-3 rounded-lg border border-blue-200 bg-blue-50 hover:bg-blue-100 transition-all text-neutral-700 no-underline group text-center"
                       >
                         <div className="flex justify-center mb-2">
@@ -482,7 +523,7 @@ export default function Header({
                         </small>
                       </Link>
                       <Link
-                        to="#dealership"
+                        to="/join-us/dealership" onClick={closeAll}
                         className="p-3 rounded-lg border border-purple-200 bg-purple-50 hover:bg-purple-100 transition-all text-neutral-700 no-underline group text-center"
                       >
                         <div className="flex justify-center mb-2">
@@ -502,7 +543,7 @@ export default function Header({
                         </small>
                       </Link>
                       <Link
-                        to="#retail"
+                        to="/join-us/retail" onClick={closeAll}
                         className="p-3 rounded-lg border border-pink-200 bg-pink-50 hover:bg-pink-100 transition-all text-neutral-700 no-underline group text-center"
                       >
                         <div className="flex justify-center mb-2">
@@ -520,7 +561,7 @@ export default function Header({
                         <small className="text-pink-700 text-xs">Stock</small>
                       </Link>
                       <Link
-                        to="#affiliated"
+                        to="/join-us/affiliate" onClick={closeAll}
                         className="p-3 rounded-lg border border-amber-200 bg-amber-50 hover:bg-amber-100 transition-all text-neutral-700 no-underline group text-center"
                       >
                         <div className="flex justify-center mb-2">
@@ -550,7 +591,7 @@ export default function Header({
 
       {/* Mobile Navigation Menu */}
       {menuOpen && (
-        <div className="md:hidden bg-white border-t border-neutral-100 shadow-lg animate-in slide-in-from-top duration-200">
+        <div className="lg:hidden bg-white border-t border-neutral-100 shadow-lg animate-in slide-in-from-top duration-200">
           <div className="px-4 py-3 space-y-2 max-h-[calc(100vh-200px)] overflow-y-auto">
             <NavLink
               to="/"
@@ -620,12 +661,21 @@ export default function Header({
             >
               Health Resources
             </NavLink>
+            {["Services", "Join Us"].map(group => (
+              <details key={group} className="mobile-service-group">
+                <summary>{group}</summary>
+                {servicePages.filter(page => page.path.startsWith("/join-us/") === (group === "Join Us")).map(page => (
+                  <NavLink key={page.path} to={page.path} onClick={() => {
+                    closeAll();
+                  }}>{page.label}</NavLink>
+                ))}
+              </details>
+            ))}
             <button
               type="button"
               className="mobile-login-link"
               onClick={() => {
                 closeAll();
-                onMenuChange(false);
                 setLoginModalOpen(true);
               }}
             >

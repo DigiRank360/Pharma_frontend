@@ -7,10 +7,33 @@
   overflow: hidden;
 }
 
+/* The desktop header occupies two rows plus their borders. The trust
+   row sizes itself, and the hero fills the rest of the first viewport. */
+@media (min-width: 801px) {
+  .home-intro {
+    display: grid;
+    grid-template-rows: 1fr auto;
+    min-height: calc(100svh - var(--header-height));
+  }
+}
+
+@media (min-width: 801px) and (max-height: 660px) {
+  .home-intro .hero-content { padding-block: 12px; }
+  .home-intro .hero h1 { font-size: min(4vw, 6.8svh); margin-block: 10px; }
+  .home-intro .hero-content > p { font-size: 14px; line-height: 1.5; }
+  .home-intro .hero-buttons .button { min-height: 40px; }
+  .home-intro .hero-note, .home-intro .hero-buttons { margin-top: 12px; }
+}
+
+.hero-aside small, .hero-aside strong { display: block; }
+.hero-aside small { margin-bottom: 4px; color: var(--color-primary-200); }
+
 /* HERO SECTION */
 
 .home-page .hero {
-  min-height: 580px;
+  min-height: 0;
+  display: grid;
+  align-items: center;
   position: relative;
   overflow: hidden;
   background: #102d1b;
@@ -35,11 +58,10 @@
 .home-page .hero-content {
   position: relative;
   z-index: 2;
-  padding-top: 95px;
-  padding-bottom: 100px;
+  padding-block: clamp(14px, 3svh, 42px);
 }
 
-.home-page .hero-eyebrow {
+.home-page .hero .hero-eyebrow {
   display: inline-flex;
   align-items: center;
   gap: 10px;
@@ -62,9 +84,9 @@
 
 .home-page .hero h1 {
   max-width: 700px;
-  margin: 25px 0 20px;
+  margin: clamp(10px, 2.5svh, 25px) 0 clamp(8px, 2svh, 20px);
   color: #ffffff;
-  font-size: clamp(40px, 5vw, 66px);
+  font-size: clamp(36px, min(5vw, 7.5svh), 66px);
   font-weight: 800;
   line-height: 1.1;
   letter-spacing: -0.05em;
@@ -86,7 +108,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 14px;
-  margin-top: 30px;
+  margin-top: clamp(12px, 3svh, 30px);
 }
 
 .home-page .hero-buttons .button {
@@ -111,7 +133,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  margin-top: 35px;
+  margin-top: clamp(12px, 3.5svh, 35px);
   color: #d4e4d3;
   font-size: 13px;
 }
@@ -162,20 +184,24 @@
 }
 
 .home-page .trust-inner {
-  display: flex;
-  gap: 25px;
-  padding-block: 25px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  padding-block: clamp(10px, 1.8svh, 20px);
 }
 
 .home-page .trust-item {
   display: flex;
   align-items: center;
-  gap: 14px;
+  justify-content: center;
+  text-align: center;
+  gap: 10px;
+  padding-inline: 2%;
 }
 
 .home-page .trust-item > span {
-  width: 48px;
-  height: 48px;
+  width: 36px;
+  height: 36px;
   display: grid;
   place-items: center;
   flex-shrink: 0;
@@ -187,15 +213,16 @@
 .home-page .trust-item strong {
   display: block;
   font:
-    700 14px Manrope,
+    700 13px/1.3 Manrope,
     sans-serif;
 }
 
 .home-page .trust-item small {
   display: block;
-  margin-top: 4px;
-  color: #657268;
-  font-size: 12px;
+  margin-top: 0;
+  color: var(--color-neutral-600);
+  font-size: 11px;
+  line-height: 1.4;
 }
 
 /* COMMON SECTIONS */
@@ -324,51 +351,6 @@
   color: #ffffff;
 }
 
-.home-page .product-card {
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  border: 1px solid #e1e8e1;
-  border-radius: 10px;
-  background: #ffffff;
-  box-shadow: 0 3px 15px rgba(26, 43, 32, 0.04);
-}
-
-.home-page .product-card .product-image {
-  background: #ffffff;
-  border-bottom: 1px solid #eef2ee;
-}
-
-.home-page .product-card .product-image img {
-  width: 100%;
-  object-fit: contain;
-  padding: 20px;
-}
-
-.home-page .product-card .product-info {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  padding: 15px;
-}
-
-.home-page .product-card .product-info h3 {
-  color: #1a2b20;
-  font:
-    700 14px/1.5 Manrope,
-    sans-serif;
-}
-
-.home-page .product-card .product-bottom {
-  margin-top: auto;
-}
-
-.home-page .product-card .product-action {
-  min-height: 39px;
-  justify-content: center;
-  border-radius: 6px;
-}
-
 .home-page .demo-label,
 .home-page .catalogue-disclaimer {
   color: #657268;
@@ -392,25 +374,6 @@
 .home-page .shop-row .product-heading h2 {
   margin: 0;
   font-size: 23px;
-}
-
-.home-page .compact-product .product-info {
-  gap: 7px;
-  padding: 13px;
-}
-
-.home-page .compact-product .product-info h3 {
-  margin: 0;
-  min-height: 35px;
-}
-
-.home-page .compact-product .product-bottom {
-  padding: 0;
-  border: 0;
-}
-
-.home-page .compact-product .product-action {
-  width: 100%;
 }
 
 /* PRESCRIPTION SECTION */
@@ -655,6 +618,15 @@
   }
 }
 
+@media (max-width: 960px) {
+  .hero-aside { display: none; }
+}
+
+@media (max-width: 680px) {
+  .home-page .trust-inner { grid-template-columns: 1fr; }
+  .home-page .trust-item { border-right: 0; padding-block: 10px; }
+}
+
 @media (max-width: 800px) {
   .home-page .hero {
     min-height: 550px;
@@ -665,9 +637,6 @@
     padding-bottom: 110px;
   }
 
-  .hero-aside {
-    display: none;
-  }
 
   .home-page .section:not(.shop-row) {
     padding-block: 60px;

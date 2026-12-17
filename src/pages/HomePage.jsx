@@ -13,13 +13,15 @@ function HomePage({ store }) {
   } = store
 
   return <main className="home-page">
-      <HeroBanner onBrowse={() => setQuery('')} />
+      <div className="home-intro">
+        <HeroBanner onBrowse={() => setQuery('')} />
 
-      <section className="trust-bar" aria-label="Our commitments"><div className="container trust-inner">
-        <div className="trust-item"><span><Icon name="shield" size={25} /></span><div><strong>Quality-focused care</strong><small>Healthcare essentials, thoughtfully sourced</small></div></div>
-        <div className="trust-item"><span><Icon name="truck" size={25} /></span><div><strong>Serving across Nigeria</strong><small>Supporting individuals and businesses</small></div></div>
-        <div className="trust-item"><span><Icon name="support" size={25} /></span><div><strong>Here to help</strong><small>Guidance for your healthcare needs</small></div></div>
-      </div></section>
+        <section className="trust-bar" aria-label="Our commitments"><div className="container trust-inner">
+          <div className="trust-item"><span><Icon name="shield" size={25} /></span><div><strong>Quality-focused care</strong><small>Healthcare essentials, thoughtfully sourced</small></div></div>
+          <div className="trust-item"><span><Icon name="truck" size={25} /></span><div><strong>Serving across Nigeria</strong><small>Supporting individuals and businesses</small></div></div>
+          <div className="trust-item"><span><Icon name="support" size={25} /></span><div><strong>Here to help</strong><small>Guidance for your healthcare needs</small></div></div>
+        </div></section>
+      </div>
 
       <section className="section categories-section" id="categories"><div className="container">
         <div className="section-heading"><div><div className="eyebrow"><span /> EXPLORE OUR RANGE</div><h2>Care for every need.</h2><p>Thoughtfully selected essentials for healthier communities.</p></div><Link className="text-link" to="/catalogue" onClick={() => setQuery('')}>View all products <Icon name="arrow" size={17} /></Link></div>

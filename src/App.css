@@ -62,6 +62,10 @@
 .button{min-height:45px;padding:0 19px;display:inline-flex;justify-content:center;align-items:center;gap:20px;border:1px solid transparent;border-radius:3px;font-size:14px;font-weight:700;transition:background .2s,color .2s}
 .button-lime{background:var(--color-primary-500);color:var(--color-primary-900)}
 .button-lime:hover{background:var(--color-primary-400)}
+.detail-actions button.button-lime{background:white;color:var(--color-primary-900);border:1px solid var(--button-bg)}
+.detail-actions button.button-lime:is(:hover,:focus-visible){background:var(--button-bg);color:white}
+.auth-form .form-submit{background:var(--button-bg);color:var(--button-text)}
+.auth-form .form-submit:hover{background:var(--button-bg-hover)}
 .button-outline{background:transparent;color:#fff;border-color:var(--color-accent-300)}
 .button-outline:hover{background:rgba(255,255,255,.1)}
 .hero-note{display:flex;align-items:center;gap:10px;margin-top:35px;font-size:14px;line-height:1.5;color:var(--color-neutral-200)}
@@ -98,7 +102,6 @@
 .filter-pills button.active{background:var(--button-bg);border-color:var(--button-bg);color:#fff}
 .demo-label{font-size:14px;color:var(--color-neutral-500);text-align:right}
 .product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.product-card{background:#fff;border:1px solid var(--color-neutral-100);border-radius:4px;overflow:hidden}
 
 
 .product-image {
@@ -139,7 +142,19 @@
   overflow: hidden;
 }
 
-/* text se pehle chhota green dot */
+/* Keep regular product labels green. */
+.offer-tag, .detail-discount {
+  background: color-mix(in srgb, var(--color-error-700) 10%, white);
+  color: var(--color-error-700);
+  border: 1px solid color-mix(in srgb, var(--color-error-700) 24%, white);
+  box-shadow: none;
+}
+.product-tag.offer-tag::before { background: currentColor; }
+.discount-text { color: #d40000; font-weight: 700; }
+.product-type .discount-text { margin-left: 6px; }
+.detail-price .discount-text { font-size: 0.5em; }
+
+
 .product-tag::before {
   content: "";
   width: 6px;
@@ -170,8 +185,6 @@
 .product-availability span{height:6px;width:6px;border-radius:50%;background:var(--color-primary-500)}
 .product-bottom{border-top:1px solid var(--color-neutral-100);margin-top:14px;padding-top:13px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center}
 .product-type{font-size:14px;font-weight:700;color:var(--color-neutral-600)}
-.product-action{border:0;background:var(--color-primary-50);padding:8px;color:var(--color-primary-800);display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;border-radius:3px}
-.product-action:hover{background:var(--color-primary-100)}
 .catalogue-disclaimer{margin:18px 0 0;font-size:14px;color:var(--color-neutral-600)}
 .empty-state{text-align:center;background:#fff;padding:45px;color:var(--color-neutral-600)}.empty-state h3{color:var(--color-neutral-900)}.empty-state p{font-size:14px}
 .prescription-section{background:var(--color-primary-800);color:white}
@@ -218,8 +231,8 @@
 .footer-contact-link{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:700;color:var(--color-primary-200)}
 .footer-bottom{border-top:1px solid #ffffff20;min-height:62px;display:flex;justify-content:space-between;align-items:center;gap:15px;color:var(--color-neutral-400);font-size:14px}
 .drawer-heading button{border:0;background:none;color:inherit;padding:0}
-.drawer-backdrop{position:fixed;inset:0;background:#14301cb3;z-index:30;display:flex;justify-content:flex-end}
-.cart-drawer{width:min(420px,100%);height:100%;overflow:auto;background:white;padding:28px;color:var(--color-neutral-900)}
+.drawer-backdrop{position:fixed;inset:0;background:#14301cb3;z-index:50;display:flex;justify-content:flex-end}
+.cart-drawer{width:min(420px,100%);height:100%;overflow:auto;overscroll-behavior:contain;background:white;padding:clamp(16px,5vw,28px);color:var(--color-neutral-900)}
 .drawer-heading{display:flex;justify-content:space-between;align-items:center}.drawer-heading h2{font:700 24px Manrope,sans-serif}
 .cart-drawer>p{color:var(--color-neutral-600);font-size:14px;line-height:1.6}
 .cart-drawer ul{padding:0;list-style:none}.cart-drawer li{display:flex;justify-content:space-between;align-items:center;gap:15px;border-bottom:1px solid var(--color-neutral-200);padding:18px 0;font-size:14px}.cart-drawer li div{display:flex;flex-direction:column;gap:5px}.cart-drawer li small{color:var(--color-neutral-500)}.cart-drawer li button{border:0;background:none;color:var(--color-error-700);font-size:14px}.drawer-empty{text-align:center;padding:70px 0;color:var(--color-neutral-600)}.drawer-empty .button{margin-top:15px}
@@ -318,7 +331,6 @@
   .product-info h3{font-size:12px;min-height:40px;line-height:1.3}
   .product-brand{font-size:11px}
   .product-bottom{align-items:flex-start;flex-direction:column;gap:6px}
-  .product-action{min-height:32px;font-size:12px;padding:6px}
   .prescription-inner{padding-block:30px;gap:16px}
   .prescription-icon{width:44px;height:44px;font-size:22px}
   .prescription-copy{max-width:calc(100% - 60px)}
@@ -521,9 +533,7 @@
 .filter-option-label {
   flex: 1;
   min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 
 .filter-option-count {
@@ -840,7 +850,7 @@
 .main-header {
   position: sticky;
   top: 0;
-  z-index: 26; /* cart drawer (30) ke neeche, page content ke upar */
+  z-index: 26; /* cart drawer (50) ke neeche, page content ke upar */
 }
 
 /* Nav bar (Shop by category + links) header ke theek neeche chipkegi */
@@ -1335,66 +1345,6 @@ a.service-contact-item:focus-visible {
   }
 }
 .shop-row .swiper-slide { display: flex; height: auto; }
-.product-card.compact-product {
-  display: flex; flex-direction: column; min-width: 0; width: 100%;
-  box-sizing: border-box; border-radius: 9px; scroll-snap-align: start;
-}
-.compact-product .product-image {
-  position: relative; height: 132px; min-height: 0; aspect-ratio: auto;
-  padding: 0; flex: none; width: 100%; background: white;
-}
-.compact-product .product-image  img {
-  width: 100%; height: 100%; object-fit: contain; padding: 30px 10px 4px;
-  box-sizing: border-box;
-}
-.compact-product .product-tag { top: 7px; left: 7px; }
-.compact-product .product-info { padding: 10px; display: flex; flex-direction: column; flex: 1; }
-.compact-product .product-brand { font-size: 10px; line-height: 14px; letter-spacing: .06em; }
-.compact-product .product-info h3 {
-  font-size: 13px; line-height: 16px; margin: 4px 0; min-height: 32px;
-  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
-}
-.compact-product .product-info > p { font-size: 12px; line-height: 16px; margin: 0; }
-.compact-price { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; margin: auto 0 0; padding: 7px 0; font-size: 14px; }
-.compact-price del { font-size: 11px; color: var(--color-neutral-600); }
-.compact-price span { margin-left: auto; color: var(--color-primary-800); font-size: 12px; }
-.compact-product .product-bottom { padding: 0; margin: 0; border: none; }
-.compact-product .product-action {
-  width: 100%; box-sizing: border-box; justify-content: center; min-height: 34px;
-  font-size: 12px; padding: 6px 3px; gap: 4px; white-space: normal;
-}
-
-/* ---------- ProductCard image/link ---------- */
-.product-image img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.product-image-link {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-.product-image-fallback {
-  display: grid;
-  place-items: center;
-  width: 100%;
-  height: 100%;
-  color: var(--color-primary-800);
-}
-
-.product-name-link {
-  color: inherit;
-  text-decoration: none;
-}
-
-.product-name-link:hover {
-  color: var(--color-primary-700);
-}
-
 /* ---------- Product row: scroll ---------- */
 
 /* scrollbar chhupao, buttons se hi scroll hoga (swipe/keyboard bhi chalta hai) */
@@ -1425,71 +1375,6 @@ a.service-contact-item:focus-visible {
 .shop-controls button:disabled {
   opacity: 0.4;
   cursor: not-allowed;
-}
-
-/* ---------- Card size + image cover ---------- */
-
-/* Image box ka ratio (cover isi box ko bharta hai) */
-.product-card .product-image {
-  height: auto;
-  aspect-ratio: var(--img-ratio, 3 / 2);
-}
-
-.compact-product .product-image {
-  --img-ratio: 1 / 1;
-  height: auto;
-  aspect-ratio: var(--img-ratio);
-}
-
-/* Image poori box bhare (cover) */
-.product-image img,
-.compact-product .product-image img {
-  width: 100%;
-  height: 100%;
-  padding: 0;
-  object-fit: cover;
-  object-position: center;
-  display: block;
-}
-
-.product-image-link,
-.product-image-fallback {
-  position: absolute;
-  inset: 0;
-}
-
-/* Normal card chhota */
-.product-card:not(.compact-product) .product-info {
-  padding: 12px 14px 14px;
-}
-
-.product-card:not(.compact-product) .product-info h3 {
-  margin: 6px 0 4px;
-}
-
-.product-meta {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  font-size: 13px;
-  color: var(--color-neutral-500);
-}
-
-.product-rating {
-  flex-shrink: 0;
-  font-weight: 600;
-  color: var(--color-neutral-700);
-}
-
-.product-card:not(.compact-product) .product-bottom {
-  margin-top: 10px;
-  padding-top: 10px;
-}
-
-.product-card:not(.compact-product) .product-action {
-  padding: 6px 10px;
-  font-size: 13px;
 }
 
 /* ---------- Product slider (ek row, right to left infinite) ---------- */
@@ -1587,94 +1472,6 @@ a.service-contact-item:focus-visible {
 @media (max-width: 559px) {
   .catalogue-page .product-grid.catalogue-product-grid { --columns: 2; gap: 8px; }
 }
-
-.catalogue-product-grid .product-card {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  height: auto;
-  min-height: 0;
-  border-radius: 8px;
-}
-
-.catalogue-product-grid .product-card .product-image {
-  height: 112px;
-  min-height: 0;
-  flex: none;
-  aspect-ratio: auto;
-  padding: 0;
-}
-
-.catalogue-product-grid .product-image > img {
-  width: 100%;
-  height: 100%;
-  padding: 28px 6px 3px;
-  box-sizing: border-box;
-  object-fit: contain !important;
-}
-
-.catalogue-product-grid .product-card .product-tag {
-  top: 6px;
-  left: 6px;
-  font-size: 9px;
-  padding: 4px 7px;
-}
-
-.catalogue-product-grid .product-card .product-info {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  padding: 8px;
-}
-
-.catalogue-product-grid .product-info .product-brand {
-  font-size: 10px;
-  line-height: 13px;
-  letter-spacing: .04em;
-}
-
-.catalogue-product-grid .product-info h3 {
-  font-size: 12px;
-  line-height: 15px;
-  min-height: 30px;
-  margin: 3px 0;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.catalogue-product-grid .product-info > p {
-  font-size: 11px;
-  line-height: 15px;
-  margin: 0;
-}
-
-.catalogue-product-grid .compact-price {
-  margin-top: auto;
-  gap: 4px;
-  padding: 5px 0;
-  font-size: 13px;
-  line-height: 17px;
-}
-
-.catalogue-product-grid .compact-price span { font-size: 11px; }
-.catalogue-product-grid .product-info .product-bottom {
-  gap: 4px;
-  margin: 0;
-  padding: 0;
-  border: 0;
-}
-.catalogue-product-grid .product-bottom .product-action {
-  width: 100%;
-  justify-content: center;
-  min-height: 32px;
-  font-size: 12px;
-  gap: 3px;
-  padding: 5px 2px;
-  white-space: normal;
-}
-
 
 .shop-row .product-heading {
   display: flex;

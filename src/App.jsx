@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Route, Routes, useLocation, useNavigate } from 'react-router-dom'
+import { Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 
 import Header from '@/components/layout/Header'
 import Footer from '@/components/layout/Footer'
@@ -14,8 +14,12 @@ import AuthPage from '@/pages/AuthPage'
 import CategoriesPage from '@/pages/CategoriesPage'
 import CataloguePage from '@/pages/CataloguePage'
 import ProductPage from '@/pages/ProductPage'
+import OrderPage from '@/pages/OrderPage'
+import { readReceipt, rememberReceipt } from '@/utils/checkout'
 import CheckoutPage from '@/pages/CheckoutPage'
 import ResourcesPage from '@/pages/ResourcesPage'
+import { servicePages } from '@/data/servicePages'
+import TradePage from '@/pages/TradePage'
 import ServicePage from '@/pages/ServicePage'
 import PrescriptionPage from '@/pages/PrescriptionPage'
 
@@ -27,6 +31,16 @@ import './home.css'
 function App() {
   const store = useStorefront()
   const [address, setAddress] = useState(null)
+  const [receipt, setReceipt] = useState(readReceipt)
+
+  function completeDemoOrder(order) {
+    rememberReceipt(order)
+    setReceipt({ ...order, items: store.cart, address })
+    store.clearCart()
+    setAddress(null)
+    navigate('/checkout/thank-you/' + order.id, { replace: true })
+  }
+
   const navigate = useNavigate()
   const location = useLocation()
 
@@ -105,6 +119,12 @@ function App() {
           element={<ResourcesPage />}
         />
 
+        <Route path="/services/trade" element={<Navigate replace to={'/import-export' + location.search + location.hash} />} />
+        {servicePages.map(page => (
+          <Route key={page.path} path={page.path}
+            element={page.path === '/import-export' ? <TradePage /> : <ServicePage key={page.path} page={page} store={store} onBrowse={() => store.setQuery('')} />} />
+        ))}
+
         <Route
           path="/services/wholesale"
           element={
@@ -135,6 +155,7 @@ function App() {
           element={
             <CheckoutPage
               stage="cart"
+              receipt={receipt}
               store={store}
               address={address}
             />
@@ -158,11 +179,15 @@ function App() {
           element={
             <CheckoutPage
               stage="payment"
+              onComplete={completeDemoOrder}
               store={store}
               address={address}
             />
           }
         />
+
+        <Route path="/checkout/thank-you/:orderId" element={<OrderPage receipt={receipt} />} />
+        <Route path="/orders/:orderId/tracking" element={<OrderPage receipt={receipt} tracking />} />
 
         <Route
           path="*"

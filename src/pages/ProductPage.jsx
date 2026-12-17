@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
+import ProductTag from '@/components/products/ProductTag'
 import Icon from '@/components/common/Icon'
 import { categories } from '@/data/catalogue'
 import { findProductById } from '@/utils/productLookup'
@@ -43,7 +44,7 @@ function ProductPage({ store }) {
         {product.image && (failedImage?.id !== id || failedImage.url !== product.image)
           ? <img className="detail-product-image" src={product.image} alt={product.name} onError={() => setFailedImage({ id, url: product.image })} />
           : <span className="detail-image-fallback"><Icon name={fallbackIcon} size={96} /></span>}
-        {product.label && <span className="product-tag">{product.label}</span>}
+        <ProductTag text={product.label} />
         {product.discount > 0 && <span className="detail-discount">-{product.discount}%</span>}
       </div>
       <div className="detail-copy">
@@ -59,7 +60,7 @@ function ProductPage({ store }) {
           <span style={{ display: 'inline-flex', alignItems: 'baseline', flexWrap: 'wrap', gap: 12 }}>
             {inr(product.price)}
             {hasDiscount && <span style={{ fontSize: '0.55em', fontWeight: 500, opacity: 0.5, textDecoration: 'line-through' }}>{inr(product.originalPrice)}</span>}
-            {hasDiscount && <span style={{ fontSize: '0.5em', fontWeight: 700, color: '#d40000' }}>{product.discount}% off</span>}
+            {hasDiscount && <span className="discount-text">{product.discount}% off</span>}
           </span>
           <small>{hasDiscount ? `You save ${inr(saved)}. ` : ''}{priceNote}</small>
         </div>

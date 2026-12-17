@@ -1,0 +1,101 @@
+.trade-actions, .trade-switch { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.trade-actions .service-cta { margin: 0; }
+.trade-page .trade-actions a:last-child { background: transparent; border: 1px solid #ffffff80; color: white; }
+.trade-page .trade-actions a:last-child:hover { background: #ffffff18; }
+.trade-body > section { margin-block: clamp(42px, 6vw, 84px); scroll-margin-top: 156px; }
+.trade-body h2 { font-size: clamp(26px, 3vw, 36px); max-width: 32ch; }
+.trade-body p + p { margin-top: 14px; }
+.trade-about, .trade-panels, .trade-form fieldset {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 28px;
+}
+.trade-about { align-items: center; gap: 5%; }
+.trade-about h3 { font-size: 22px; }
+.trade-switch { margin-bottom: 26px; }
+.trade-switch button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg-surface);
+  color: var(--bg-footer);
+  padding: 13px 18px;
+  border-radius: 8px;
+  font-weight: 700;
+}
+.trade-switch button:hover { background: var(--bg-subtle); }
+.trade-switch button[aria-pressed="true"] { background: var(--bg-footer); color: white; }
+.trade-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 295px), 1fr));
+  margin-top: 26px;
+  gap: 16px;
+}
+.trade-cards article, .trade-panels article {
+  padding: 24px;
+  border-radius: 14px;
+  border: 1px solid var(--border-default);
+}
+.trade-cards h3 { margin: 0 0 10px; font-size: 19px; }
+.trade-cards p, .trade-panels p { font-size: 15px; }
+.trade-cards article:first-child { background: var(--bg-subtle); }
+.trade-body .trade-markets, .trade-form {
+  padding: clamp(20px, 4vw, 48px);
+  border-radius: 20px;
+  background: var(--bg-footer);
+  color: white;
+}
+.trade-page .trade-markets :is(h2,h3) { color: white; }
+.trade-page .trade-markets p { color: var(--color-primary-100); }
+.trade-markets .service-kicker { color: var(--color-primary-300); }
+.trade-markets .trade-cards article { background: #ffffff09; border-color: #ffffff26; }
+.trade-markets .trade-cards article:first-child { border-color: var(--accent); }
+.trade-markets .service-cta { background: var(--color-primary-200); color: var(--bg-footer); }
+.trade-markets .service-cta:hover { background: white; }
+.trade-body ul { display: grid; gap: 12px; margin-block: 20px; }
+.trade-body > section > ul { grid-template-columns: repeat(auto-fit,minmax(min(100%,310px),1fr)); }
+.trade-body li { display: flex; gap: 12px; }
+.trade-body li::before { content: '✓'; color: var(--text-brand); font-weight: 800; }
+.trade-markets li::before { color: var(--color-primary-300); }
+.trade-panels article { background: var(--bg-surface); }
+.trade-process .trade-cards { display: block; border-left: 2px solid var(--border-strong); margin-left: 6px; }
+.trade-process .trade-cards article {
+  position: relative;
+  background: transparent;
+  border: none;
+  padding: 12px 0 16px 26px;
+}
+.trade-process article::before {
+  content: '';
+  position: absolute;
+  left: -7px;
+  top: 17px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--button-bg);
+}
+.trade-form { background: var(--bg-surface); color: var(--text-default); }
+.trade-form fieldset { min-width: 0; gap: 18px; margin: 28px 0; }
+.trade-form label { font-size: 14px; font-weight: 600; min-width: 0; }
+.trade-form :is(input,select,textarea) {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 12px;
+  background: white;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  font: 400 16px "DM Sans",sans-serif;
+}
+.trade-form input::file-selector-button { color: var(--button-bg-hover); margin-right: 12px; cursor: pointer; }
+.trade-form [role=status]:not(:empty) { margin-top: 14px; font-weight: 700; overflow-wrap: anywhere; }
+.trade-body details { padding: 20px 0; border-bottom: 1px solid var(--border-default); }
+.trade-body summary { display: flex; justify-content: space-between; gap: 16px; font-weight: 700; cursor: pointer; }
+.trade-body summary svg { flex: none; }
+.trade-body details[open] svg { transform: rotate(45deg); }
+.trade-body details p { margin-top: 12px; }
+@media (max-width: 760px) {
+  .trade-about, .trade-panels, .trade-form fieldset { grid-template-columns: 1fr; gap: 16px; }
+  .trade-switch button, .trade-actions a { width: 100%; justify-content: center; }
+}

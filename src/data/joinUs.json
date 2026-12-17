@@ -1,0 +1,478 @@
+{
+  "pages": {
+    "partnership": {
+      "title": "Partnership",
+      "meta": "Explore potential pharmaceutical and healthcare business collaboration opportunities with Royal African Pharma Limited in Nigeria.",
+      "eyebrow": "STRATEGIC COLLABORATION",
+      "heading": "Building Stronger Partnerships for Better Healthcare",
+      "intro": [
+        "Meaningful collaboration can help strengthen healthcare supply, expand access to appropriate products and create sustainable business opportunities.",
+        "Royal African Pharma Limited welcomes partnership enquiries from organisations interested in exploring responsible pharmaceutical, nutritional and medical equipment opportunities within Nigeria."
+      ],
+      "apply": "Become a Partner",
+      "browse": "Explore Our Products",
+      "sections": [
+        {
+          "heading": "Explore Partnership Opportunities",
+          "kind": "cards",
+          "items": [
+            [
+              "Pharmaceutical Manufacturers",
+              "Explore product sourcing, portfolio development and potential commercial collaboration with pharmaceutical manufacturers."
+            ],
+            [
+              "Healthcare Institutions",
+              "Discuss pharmaceutical products, medical equipment and healthcare supply requirements for institutional environments."
+            ],
+            [
+              "Suppliers and Importers",
+              "Explore sourcing and supply relationships that meet applicable product quality and regulatory requirements."
+            ],
+            [
+              "Strategic Business Partners",
+              "Discuss market development, commercial collaboration and opportunities that align with shared business objectives."
+            ]
+          ],
+          "description": "Discover potential areas of collaboration aligned with your organisation's expertise and business objectives."
+        },
+        {
+          "heading": "Creating Value Through Collaboration",
+          "kind": "feature",
+          "items": [
+            [
+              "Shared Business Objectives",
+              "Explore opportunities based on mutual interests, defined responsibilities and clear commercial expectations."
+            ],
+            [
+              "Responsible Healthcare Supply",
+              "Prioritise appropriate product information, applicable regulatory requirements and responsible business practices."
+            ],
+            [
+              "Open Communication",
+              "Encourage clear communication throughout the enquiry, evaluation and collaboration process."
+            ],
+            [
+              "Sustainable Relationships",
+              "Explore long-term opportunities based on mutual understanding and agreed business terms."
+            ]
+          ]
+        },
+        {
+          "heading": "Let's Explore What We Can Build Together",
+          "kind": "list",
+          "items": [
+            "Pharmaceutical manufacturers",
+            "Healthcare institutions",
+            "Medical equipment companies",
+            "Product suppliers",
+            "Importers and distributors",
+            "Eligible business organisations"
+          ],
+          "description": "We welcome enquiries from organisations whose business objectives align with responsible healthcare product supply and development."
+        },
+        {
+          "heading": "How to Start a Partnership",
+          "kind": "process",
+          "items": [
+            [
+              "Submit Your Enquiry",
+              "Provide your organisation's details and proposed area of collaboration."
+            ],
+            [
+              "Initial Discussion",
+              "Discuss your objectives, product interests and potential business requirements."
+            ],
+            [
+              "Opportunity Evaluation",
+              "Explore commercial suitability, relevant documentation and applicable requirements."
+            ],
+            [
+              "Agree on Next Steps",
+              "Where both parties agree, define the appropriate commercial terms and collaboration process."
+            ]
+          ]
+        }
+      ],
+      "form": {
+        "heading": "Let's Discuss Your Partnership Proposal",
+        "description": "Tell us about your organisation and the type of collaboration you are interested in exploring.",
+        "submit": "Submit Partnership Enquiry"
+      },
+      "faq": [
+        [
+          "Who can submit a partnership enquiry?",
+          "Pharmaceutical companies, healthcare institutions, suppliers and other eligible organisations can submit enquiries describing their proposed collaboration."
+        ],
+        [
+          "Can international companies apply?",
+          "International organisations may express their interest. Any proposed collaboration will be subject to applicable commercial and regulatory requirements."
+        ],
+        [
+          "Does submitting an enquiry guarantee a partnership?",
+          "No. Partnership opportunities are subject to evaluation, mutual agreement and applicable requirements."
+        ],
+        [
+          "What information should I provide?",
+          "Provide your organisation's details, proposed collaboration, product interests and relevant business objectives."
+        ]
+      ],
+      "cta": "Better Healthcare Starts with Meaningful Collaboration",
+      "closing": "Start a conversation about potential business opportunities with Royal African Pharma Limited."
+    },
+    "dealership": {
+      "title": "Dealership Opportunities",
+      "meta": "Submit a dealership enquiry for pharmaceutical products, nutritional supplements and medical equipment distribution opportunities.",
+      "eyebrow": "DISTRIBUTION OPPORTUNITIES",
+      "heading": "Grow Your Business with Pharmaceutical Distribution",
+      "intro": [
+        "Explore opportunities to distribute pharmaceutical products, nutritional supplements and medical equipment within Nigeria.",
+        "Whether you operate an established distribution business or are evaluating new healthcare product categories, share your business requirements to discuss potential dealership opportunities."
+      ],
+      "apply": "Apply for Dealership",
+      "browse": "Explore Product Categories",
+      "sections": [
+        {
+          "heading": "Explore Healthcare Distribution Categories",
+          "kind": "categories"
+        },
+        {
+          "heading": "Explore New Distribution Opportunities",
+          "kind": "cards",
+          "items": [
+            [
+              "Product Portfolio",
+              "Discuss available healthcare product categories relevant to your distribution business."
+            ],
+            [
+              "Regional Distribution",
+              "Share information about your operating locations, target markets and distribution capabilities."
+            ],
+            [
+              "Wholesale Requirements",
+              "Discuss product quantities, purchasing requirements and commercial arrangements."
+            ],
+            [
+              "Business Development",
+              "Explore opportunities based on market needs, business suitability and mutually agreed terms."
+            ]
+          ]
+        },
+        {
+          "heading": "Who Should Apply?",
+          "kind": "list",
+          "items": [
+            "Pharmaceutical distributors",
+            "Healthcare product wholesalers",
+            "Medical equipment distributors",
+            "Established supply businesses",
+            "Eligible entrepreneurs exploring healthcare distribution"
+          ],
+          "description": "Applicants should be prepared to provide relevant business registration, operating information and applicable licences when required."
+        },
+        {
+          "heading": "Your Path to a Potential Dealership",
+          "kind": "process",
+          "items": [
+            [
+              "Submit Business Details",
+              "Provide information about your business, location and product interests."
+            ],
+            [
+              "Discuss Distribution Requirements",
+              "Share your target market, expected purchasing needs and distribution capabilities."
+            ],
+            [
+              "Business Evaluation",
+              "Review relevant business documentation, product suitability and applicable requirements."
+            ],
+            [
+              "Commercial Discussion",
+              "Discuss potential supply arrangements and mutually agreed commercial terms."
+            ]
+          ]
+        }
+      ],
+      "form": {
+        "heading": "Apply for Dealership",
+        "description": "Tell us about your distribution business and the healthcare product categories you are interested in.",
+        "submit": "Submit Dealership Enquiry"
+      },
+      "faq": [
+        [
+          "How do I apply for a dealership?",
+          "Complete the dealership enquiry form with your business information, operating location and interested product categories."
+        ],
+        [
+          "Do I need a registered business?",
+          "Relevant business registration and applicable licences may be required depending on the proposed distribution activities and product categories."
+        ],
+        [
+          "Is there a minimum order requirement?",
+          "Purchasing requirements depend on the product category and applicable commercial arrangements. Submit an enquiry to discuss your requirements."
+        ],
+        [
+          "Can I apply for a specific distribution territory?",
+          "You may indicate your preferred operating regions. Territory arrangements, where applicable, are subject to commercial evaluation and agreement."
+        ],
+        [
+          "Does applying guarantee dealership approval?",
+          "No. Applications are subject to evaluation and mutually agreed terms."
+        ]
+      ],
+      "cta": "Explore Your Next Business Opportunity",
+      "closing": "Connect with Royal African Pharma Limited to discuss pharmaceutical and healthcare distribution requirements."
+    },
+    "retail": {
+      "title": "Retail Partnerships",
+      "meta": "Explore healthcare product supply enquiries for pharmacies, medical stores and eligible retail businesses.",
+      "eyebrow": "RETAIL PARTNER OPPORTUNITIES",
+      "heading": "Stock Healthcare Products. Serve Your Community.",
+      "intro": [
+        "Explore healthcare product supply opportunities for pharmacies, medical stores and eligible retail businesses.",
+        "Discover pharmaceutical products, nutritional supplements and medical equipment categories that may align with your business requirements and customer needs."
+      ],
+      "apply": "Become a Retail Partner",
+      "browse": "Browse Our Products",
+      "sections": [
+        {
+          "heading": "Supporting Different Retail Business Needs",
+          "kind": "cards",
+          "items": [
+            [
+              "Retail Pharmacies",
+              "Explore pharmaceutical and healthcare product supply enquiries for appropriately authorised pharmacy businesses."
+            ],
+            [
+              "Health and Wellness Stores",
+              "Discover nutritional supplements and wellness product categories suitable for eligible retail environments."
+            ],
+            [
+              "Medical Supply Stores",
+              "Explore medical devices, diagnostic equipment and healthcare consumables."
+            ],
+            [
+              "Eligible Retail Businesses",
+              "Discuss appropriate healthcare product categories based on your business activities and applicable requirements."
+            ]
+          ]
+        },
+        {
+          "heading": "Explore Products for Your Retail Business",
+          "kind": "categories"
+        },
+        {
+          "heading": "Build a Product Selection Around Your Business",
+          "kind": "feature",
+          "items": [
+            [
+              "Relevant Product Categories",
+              "Explore products based on your store's business model and customer requirements."
+            ],
+            [
+              "Purchasing Enquiries",
+              "Discuss available products, quantities and applicable commercial terms."
+            ],
+            [
+              "Product Information",
+              "Request relevant product specifications, packaging information and usage details."
+            ],
+            [
+              "Responsible Retail Practices",
+              "Consider appropriate storage, product classification, expiry information and applicable retail requirements."
+            ]
+          ]
+        },
+        {
+          "heading": "How to Become a Retail Partner",
+          "kind": "process",
+          "items": [
+            [
+              "Share Your Store Details",
+              "Tell us about your business, location and product interests."
+            ],
+            [
+              "Discuss Product Requirements",
+              "Identify the product categories and quantities relevant to your store."
+            ],
+            [
+              "Review Applicable Requirements",
+              "Discuss business documentation and any product-specific purchasing requirements."
+            ],
+            [
+              "Agree on Supply Arrangements",
+              "Explore available products and agree on appropriate commercial terms."
+            ]
+          ]
+        }
+      ],
+      "form": {
+        "heading": "Become a Retail Partner",
+        "description": "Share your store information and product requirements to start a retail supply conversation.",
+        "submit": "Submit Retail Enquiry"
+      },
+      "faq": [
+        [
+          "Who can apply as a retail partner?",
+          "Pharmacies, medical supply stores, wellness retailers and other eligible businesses may submit enquiries based on their product requirements."
+        ],
+        [
+          "Can I enquire about products for multiple stores?",
+          "Yes. Include the number of outlets, operating locations and estimated product requirements in your enquiry."
+        ],
+        [
+          "Can I purchase prescription medicines for any retail store?",
+          "Prescription medicine supply and retail activities are subject to applicable licensing and regulatory requirements."
+        ],
+        [
+          "Are wholesale prices available for retailers?",
+          "Product pricing and commercial arrangements depend on the relevant product categories, quantities and agreed terms."
+        ],
+        [
+          "How can I check product availability?",
+          "Browse the existing catalogue or contact the company through its verified enquiry channels."
+        ]
+      ],
+      "cta": "Let's Discuss Your Retail Supply Requirements",
+      "closing": "Explore healthcare product opportunities for your store with Royal African Pharma Limited."
+    },
+    "affiliate": {
+      "title": "Affiliate Opportunities",
+      "meta": "Express your interest in responsible affiliate and business referral collaboration with Royal African Pharma Limited.",
+      "eyebrow": "AFFILIATE AND REFERRAL OPPORTUNITIES",
+      "heading": "Connect. Collaborate. Grow Together.",
+      "intro": [
+        "Explore potential affiliate and referral opportunities with Royal African Pharma Limited.",
+        "Connect relevant audiences with appropriate healthcare product information and business services through responsible communication and mutually agreed collaboration."
+      ],
+      "apply": "Express Your Interest",
+      "browse": "Learn How It Works",
+      "sections": [
+        {
+          "heading": "Explore Affiliate Collaboration Opportunities",
+          "kind": "cards",
+          "items": [
+            [
+              "Digital Publishers",
+              "Websites and publishers sharing relevant business, wellness or healthcare information."
+            ],
+            [
+              "Content Creators",
+              "Eligible creators interested in accurate, responsible healthcare-related communication."
+            ],
+            [
+              "Business Referral Partners",
+              "Professionals and organisations connecting relevant businesses with potential supply opportunities."
+            ],
+            [
+              "Marketing Organisations",
+              "Eligible marketing businesses interested in mutually agreed promotional collaborations."
+            ]
+          ]
+        },
+        {
+          "heading": "Explore Meaningful Ways to Collaborate",
+          "kind": "feature",
+          "items": [
+            [
+              "Relevant Audience Connections",
+              "Help interested audiences discover appropriate product information and business enquiry channels."
+            ],
+            [
+              "Responsible Product Communication",
+              "Use accurate information and approved promotional materials where provided."
+            ],
+            [
+              "Business Referrals",
+              "Explore opportunities to connect eligible businesses with relevant product and supply enquiries."
+            ],
+            [
+              "Agreed Commercial Terms",
+              "Any compensation, referral arrangements or programme conditions must be defined and approved before participation."
+            ]
+          ]
+        },
+        {
+          "heading": "Start Your Affiliate Journey",
+          "kind": "process",
+          "items": [
+            [
+              "Express Your Interest",
+              "Share your business details, audience information and promotional channels."
+            ],
+            [
+              "Application Review",
+              "Discuss your suitability, promotional activities and proposed collaboration."
+            ],
+            [
+              "Agree on Programme Terms",
+              "Where an opportunity is available, review the applicable terms, approved materials and responsibilities."
+            ],
+            [
+              "Begin Approved Activities",
+              "Participate only in agreed promotional or referral activities in accordance with applicable requirements."
+            ]
+          ]
+        },
+        {
+          "heading": "Promote Healthcare Information Responsibly",
+          "kind": "list",
+          "items": [
+            "Use accurate product information",
+            "Avoid unsupported medical claims",
+            "Disclose commercial relationships where required",
+            "Respect applicable advertising restrictions",
+            "Protect customer and audience information",
+            "Follow agreed promotional guidelines"
+          ],
+          "copy": [
+            "Healthcare-related communication should be accurate, transparent and consistent with applicable product information and advertising requirements.",
+            "Potential affiliate partners should avoid misleading medical claims, unsupported product endorsements and inappropriate promotion of prescription medicines."
+          ]
+        }
+      ],
+      "form": {
+        "heading": "Express Your Interest in Affiliate Collaboration",
+        "description": "Tell us about your audience, business activities and proposed promotional channels.",
+        "submit": "Submit Affiliate Enquiry"
+      },
+      "faq": [
+        [
+          "Who can express interest in affiliate collaboration?",
+          "Eligible publishers, content creators, marketing organisations and business referral partners may submit their information for evaluation."
+        ],
+        [
+          "How much commission can I earn?",
+          "Any compensation arrangements depend on the availability of an approved programme and mutually agreed terms. No earnings are guaranteed."
+        ],
+        [
+          "Can I promote prescription medicines?",
+          "Prescription medicine promotion is subject to applicable restrictions. Partners must only undertake activities that are permitted and approved."
+        ],
+        [
+          "Will I receive a referral link immediately?",
+          "Referral links or tracking tools, where available, are provided according to the approved programme arrangements."
+        ],
+        [
+          "Does submitting the form guarantee acceptance?",
+          "No. Expressions of interest are subject to evaluation and applicable programme requirements."
+        ]
+      ],
+      "cta": "Let's Explore Opportunities to Grow Together",
+      "closing": "Share your interests and discover potential affiliate and referral collaboration opportunities."
+    }
+  },
+  "categories": [
+    [
+      "Pharmaceutical Products",
+      "Explore pharmaceutical product supply opportunities, subject to applicable licensing, product classification and distribution requirements."
+    ],
+    [
+      "Vitamins and Supplements",
+      "Explore nutritional supplements, vitamins and wellness product categories."
+    ],
+    [
+      "Medical Devices and Equipment",
+      "Explore medical equipment, diagnostic devices and healthcare supply categories."
+    ]
+  ]
+}

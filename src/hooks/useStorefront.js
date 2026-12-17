@@ -42,7 +42,7 @@ function useStorefront() {
   }
 
   return {
-    query, setQuery, category, setCategory, favorites, cart, removeFromCart,
+    query, setQuery, category, setCategory, favorites, cart, removeFromCart, clearCart: () => setCart([]),
     menuOpen, setMenuOpen, showFavorites, setShowFavorites,
     cartOpen, setCartOpen, filteredProducts, toggleFavorite, addToCart,
   }

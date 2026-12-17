@@ -1,0 +1,154 @@
+.category-content {
+  --space: clamp(80px, 6vw, 96px);
+  --leaf: var(--button-bg-hover);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space);
+  width: min(90%, 1240px);
+  margin: var(--space) auto;
+  color: var(--bg-footer);
+}
+.category-content h2 { font-size: clamp(26px, 2.7vw, 38px); margin: 0 0 16px; }
+.category-content .service-kicker { margin-bottom: 16px; }
+.category-content h3 { font-size: 20px; margin: 18px 0 8px; }
+.category-content p + p { margin-top: 14px; }
+.cc-split, .cc-faq {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(26px, 5vw, 80px);
+}
+.cc-split > img, .cc-grid img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4/3;
+  border-radius: 16px;
+  object-fit: cover;
+}
+.cc-actions, .cc-group span, .cc-guide a, .cc-more, .cc-actions :is(a,button) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 700;
+}
+.cc-actions { flex-wrap: wrap; margin-top: 26px; }
+.cc-actions :is(a,button), .cc-more {
+  justify-content: center;
+  min-height: 48px;
+  padding: 12px 18px;
+  border-radius: 8px;
+  border: 1px solid var(--leaf);
+  color: var(--leaf);
+  transition: background-color .2s, color .2s;
+}
+.cc-actions :is(a,button):first-child, .cc-more:hover, .cc-actions :is(a,button):hover { color: white; background: var(--leaf); }
+.cc-actions :is(a,button):first-child:hover { background: var(--bg-footer); }
+.cc-more { width: fit-content; margin: 30px auto 0; }
+.cc-grid, .cc-products {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 32px;
+}
+.cc-grid:has(.cc-sector), .cc-products { grid-template-columns: repeat(4,minmax(0,1fr)); }
+.cc-group { display: flex; flex-direction: column; }
+.cc-group img {
+  object-fit: contain;
+  padding: 7%;
+  background: var(--bg-surface);
+  mix-blend-mode: multiply;
+  border: 1px solid var(--border-default);
+  transition: border-color .2s;
+}
+.cc-group:hover img { border-color: var(--text-brand); }
+.cc-group span, .cc-guide a { color: var(--leaf); margin-top: auto; padding-top: 14px; min-height: 44px; }
+.cc-group:hover span, .cc-guide a:hover { text-decoration: underline; }
+.cc-products .card-media { aspect-ratio: 1; min-height: 0; border-radius: 12px; }
+.cc-products .card-summary h3 { font-size: 16px; line-height: 1.4; margin: 6px 0; letter-spacing: normal; }
+.cc-products .card-summary h3 a, .cc-products .card-caption > :first-child { white-space: normal; overflow-wrap: anywhere; }
+.cc-products .category-pack { font-size: 14px; color: #506455; }
+.category-pack span { display: block; margin-top: 5px; }
+.cc-products .card-tools > *, .cc-products .card-disclosure { min-width: 44px; min-height: 44px; }
+.cc-products .card-media .product-action { min-height: 44px; }
+.cc-sector { padding: 24px; border: 1px solid var(--border-default); border-radius: 14px; }
+.cc-sector svg, .cc-guide li::marker { color: var(--leaf); }
+.cc-stack article { border-top: 1px solid var(--border-default); padding-bottom: 18px; }
+.cc-guide, .cc-final { padding: clamp(24px, 4vw, 56px); border-radius: 18px; background: var(--bg-subtle); }
+.cc-guide:has(img) { row-gap: 0; }
+.cc-guide img { grid-row: span 2; }
+.cc-guide:has(img) > div:first-of-type { align-self: end; }
+.cc-guide:has(img) > div:last-child { align-self: start; }
+.cc-guide ul { list-style: disc; padding-left: 20px; line-height: 1.6; }
+.cc-guide li + li { margin-top: 10px; }
+.cc-faq { align-items: start; grid-template-columns: 1fr 2fr; }
+.cc-faq details { border-bottom: 1px solid var(--border-default); }
+.cc-faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-weight: 700;
+  padding-block: 20px;
+  cursor: pointer;
+}
+.cc-faq summary svg { flex: none; }
+.cc-faq details[open] svg { transform: rotate(180deg); }
+.cc-faq details p { padding-bottom: 20px; }
+.cc-final { background: var(--bg-footer); color: white; text-align: center; }
+.cc-final p { color: var(--color-primary-100); margin-inline: auto; }
+.cc-final h2 { color: white; margin-inline: auto; }
+.cc-final .cc-actions { justify-content: center; }
+.cc-final .cc-actions :is(a,button) { color: white; border-color: #ffffff99; }
+.cc-final .cc-actions :is(a,button):first-child { color: var(--bg-footer); background: var(--color-primary-200); border-color: transparent; }
+.cc-final .cc-actions :is(a,button):hover { color: var(--bg-footer); background: white; }
+@media (max-width: 1000px) {
+  .category-content { --space: 56px; }
+  .cc-grid:has(.cc-sector), .cc-products { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .cc-grid { gap: 16px; }
+  .cc-split, .cc-faq { grid-template-columns: 1fr; }
+  .cc-split > img { aspect-ratio: 16/9; }
+  .cc-guide img { margin-bottom: 24px; }
+}
+@media (max-width: 700px) {
+  .category-content { --space: 46px; }
+  .cc-grid, .cc-grid:has(.cc-sector), .cc-products { grid-template-columns: 1fr; gap: 26px; }
+  .cc-actions :is(a,button), .cc-more { width: 100%; }
+  .cc-split > img { aspect-ratio: 4/3; }
+  .cc-products .card-media { max-width: 400px; margin: auto; }
+}
+.cc-dialog {
+  width: min(680px, 94%);
+  margin: auto;
+  max-height: 88dvh;
+  padding: clamp(18px, 4vw, 36px);
+  border-radius: 16px;
+  color: var(--bg-footer);
+  background: white;
+  overscroll-behavior: contain;
+}
+.cc-dialog::backdrop { background: #102d20aa; }
+.cc-dialog > button { float: right; display: grid; place-items: center; width: 44px; height: 44px; }
+.cc-dialog h2 { font-size: 26px; }
+.cc-dialog fieldset {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 16px;
+  min-width: 0;
+  margin-block: 20px;
+}
+.cc-dialog label { font-size: 14px; font-weight: 600; }
+.cc-dialog :is(input,textarea,select) {
+  display: block;
+  border: 1px solid var(--border-strong);
+  font-size: 16px;
+  width: 100%;
+  padding: 10px;
+  min-height: 44px;
+  margin-top: 6px;
+  border-radius: 6px;
+}
+.cc-dialog [role=status] { overflow-wrap: anywhere; margin-top: 10px; }
+@media (max-width: 600px) {
+  .cc-dialog fieldset { grid-template-columns: minmax(0, 1fr); }
+}

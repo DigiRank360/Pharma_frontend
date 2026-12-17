@@ -1,0 +1,77 @@
+.nafdac-guide {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(290px, 30%);
+  gap: clamp(28px, 5vw, 72px);
+  align-items: start;
+  scroll-margin-top: 165px;
+  padding-bottom: 48px;
+  margin-bottom: 48px;
+  border-bottom: 1px solid var(--border-default);
+}
+.guide-controls, .nafdac-guide aside a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 700;
+  font-size: 14px;
+  gap: 12px;
+}
+.guide-controls { margin-top: 24px; }
+.guide-controls button { padding-block: 14px; color: var(--button-bg-hover); }
+.guide-controls button:hover, .nafdac-guide aside a:hover { text-decoration: underline; }
+.guide-stage {
+  border: 1px solid var(--border-default);
+  border-radius: 12px;
+  margin-bottom: 10px;
+}
+.guide-stage:has([aria-expanded="true"]) { border-color: var(--color-primary-300); }
+.guide-stage h3 { margin: 0; }
+.guide-stage button {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 36px 1fr 20px;
+  align-items: center;
+  text-align: left;
+  gap: 14px;
+  border-radius: 12px;
+  padding: 16px;
+  font: 700 17px/1.4 Manrope, sans-serif;
+  color: var(--bg-footer);
+}
+.guide-stage button:hover { background: var(--bg-surface); }
+.guide-stage button span {
+  text-align: center;
+  border-radius: 50%;
+  font: 700 13px/36px Manrope, sans-serif;
+  background: var(--bg-subtle);
+  color: var(--button-bg-hover);
+}
+.guide-stage [aria-expanded="true"] span { background: var(--bg-footer); color: white; }
+.guide-stage [aria-expanded="true"] svg { transform: rotate(180deg); }
+.guide-stage > div { padding: 0 24px 20px 66px; }
+.guide-stage p + p { margin-top: 12px; }
+.guide-stage ul { padding-left: 18px; list-style: disc; }
+.guide-stage li { margin-top: 10px; }
+.guide-stage li::marker { color: var(--text-brand); }
+.nafdac-guide aside {
+  position: sticky;
+  top: 156px;
+  border-radius: 16px;
+  padding: 24px;
+  background: var(--bg-surface);
+  border-top: 3px solid var(--accent);
+  color: var(--bg-footer);
+}
+.nafdac-guide aside h3 { font-size: 23px; }
+.nafdac-guide aside p { font-size: 15px; margin-bottom: 16px; }
+.nafdac-guide aside a:not(.service-cta) { border-top: 1px solid var(--border-default); padding-block: 15px; }
+.nafdac-guide aside svg { flex-shrink: 0; }
+.nafdac-guide aside .service-cta { justify-content: center; }
+@media (max-width: 800px) {
+  .nafdac-guide { grid-template-columns: 1fr; }
+  .guide-stage button { padding: 12px; gap: 10px; font-size: 16px; }
+  .guide-stage > div { padding: 0 16px 16px; }
+}
+@media (max-width: 800px), (max-height: 700px) {
+  .nafdac-guide aside { position: static; }
+}
