@@ -907,7 +907,7 @@ html {
 }
 
 
-/* ---------- Nav underline: jo page khula hai uske neeche line ---------- */
+/* ---------- Navigation active-state indicator ---------- */
 
 .nav-links {
   align-self: stretch;
@@ -936,7 +936,7 @@ html {
   font-weight: 700;
 }
 
-/* underline (shuru me chhupi hui) */
+/* Active-state indicator, initially hidden */
 .nav-links a::after,
 .category-nav::after {
   content: "";
@@ -952,19 +952,14 @@ html {
   transition: transform 0.3s ease;
 }
 
-/* hover: text green + thodi underline */
+/* Hover changes text color only */
 .nav-links a:hover,
 .category-nav:hover {
   background: transparent;
   color: #2f7d57;
 }
 
-.nav-links a:hover::after,
-.category-nav:hover::after {
-  transform: scaleX(0.35);
-}
-
-/* ACTIVE: jo page khula hai uske neeche poori underline */
+/* Keep the active-page indicator visible */
 .nav-links a.active,
 .nav-links a.is-active,
 .nav-links a[aria-current="page"],
@@ -992,7 +987,7 @@ html {
   outline-offset: -2px;
 }
 
-/* Mobile menu: underline ki jagah left bar */
+/* Mobile active-state indicator */
 @media (max-width: 800px) {
   .nav-links {
     gap: 0;
@@ -1018,11 +1013,6 @@ html {
     border-radius: 3px;
     transform: scaleY(0);
     transform-origin: center;
-  }
-
-  .nav-links a:hover::after,
-  .category-nav:hover::after {
-    transform: scaleY(0.5);
   }
 
   .nav-links a.active::after,
@@ -1300,9 +1290,8 @@ a.service-contact-item:focus-visible {
   margin-top: 18px;
 }
 
-/* "Shop by category" par underline nahi, baaki nav links par rahegi */
+/* Category navigation intentionally has no active indicator. */
 .category-nav::after,
-.category-nav:hover::after,
 .category-nav.is-active::after,
 .category-nav[aria-current="page"]::after {
   content: none;

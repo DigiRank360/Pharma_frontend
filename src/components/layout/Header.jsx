@@ -1,12 +1,26 @@
-import { useState,useEffect } from "react";
+import { useState, useEffect } from "react";
 import Brand from "../common/Brand";
 import Icon from "../common/Icon";
-import { categories } from "../../data/catalogue";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { showWarning } from "@/utils/toast";
+import LoginModal from "../modals/LoginModal";
+import {
+  FiHeart,
+  FiMenu,
+  FiSearch,
+  FiShoppingBag,
+  FiUser,
+  FiX,
+} from "react-icons/fi";
 
-
-function SearchBar({ query, onQueryChange, onSearch, placeholder = "Search products, brands, categories..." }) {
+function SearchBar({
+  query,
+  onQueryChange,
+  onSearch,
+  inputClassName = "",
+  className = "",
+  placeholder = "Search medicines, supplements, devices...",
+}) {
   function handleSubmit(event) {
     event.preventDefault();
     if (!query.trim()) {
@@ -17,245 +31,628 @@ function SearchBar({ query, onQueryChange, onSearch, placeholder = "Search produ
   }
 
   return (
-    <form className="search-bar" role="search" onSubmit={handleSubmit}>
-      <Icon name="search" size={19} />
+    <form
+      className={`search-bar modern-search-bar ${className}`}
+      role="search"
+      onSubmit={handleSubmit}
+    >
+      <span className="modern-search-icon" aria-hidden="true">
+        <FiSearch size={19} />
+      </span>
       <input
+        type="text"
         value={query}
         onChange={(event) => onQueryChange(event.target.value)}
         aria-label="Search products"
         placeholder={placeholder}
+        className={`modern-search-input ${inputClassName}`}
       />
-      <button type="submit" aria-label="Search">
-        <span>Search</span>
+      {query && (
+        <button
+          type="button"
+          className="modern-search-clear"
+          onClick={() => onQueryChange("")}
+          aria-label="Clear search"
+        >
+          <FiX size={16} />
+        </button>
+      )}
+      <button
+        type="submit"
+        className="modern-search-submit"
+        aria-label="Search products"
+      >
+        Search
       </button>
     </form>
   );
 }
 
-
-
-function Header({
+export default function Header({
   query,
   onQueryChange,
-  favoritesCount,
-  cartCount,
-  menuOpen,
-  onMenuChange,
+  onSearch,
   onWishlist,
   onOpenCart,
-  onSearch,
+  onMenuChange,
   onBrowse,
- }) {
-  const [categoryOpen, setCategoryOpen] = useState(false);
-const [navHidden, setNavHidden] = useState(false);
+  cartCount = 0,
+  favoritesCount = 0,
+  menuOpen = false,
+}) {
+  const { pathname } = useLocation();
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [servicesTabOpen, setServicesTabOpen] = useState(false);
+  const [joinTabOpen, setJoinTabOpen] = useState(false);
+  const [loginModalOpen, setLoginModalOpen] = useState(false);
 
-useEffect(() => {
-  const SHOW_AT_TOP = 24;
-  let lastY = window.scrollY;
-  let ticking = false;
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 10);
+    };
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
-  const onScroll = () => {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(() => {
-      const y = window.scrollY;
-      if (y <= SHOW_AT_TOP) setNavHidden(false);
-      else if (y > lastY + 4) setNavHidden(true);
-      else if (y < lastY - 4) setNavHidden(false);
-      lastY = y;
-      ticking = false;
-    });
+  const closeAll = () => {
+    setServicesTabOpen(false);
+    setJoinTabOpen(false);
   };
-
-  window.addEventListener("scroll", onScroll, { passive: true });
-  return () => {
-    window.removeEventListener("scroll", onScroll);
-  };
-}, []);
-
-const hideNav = navHidden && !menuOpen && !categoryOpen;
-
-const { pathname } = useLocation();
-const navClass = ({ isActive }) => (isActive ? "is-active" : "");
-
-  const closeMenu = () => onMenuChange(false);
 
   return (
-    <>
-      <div className="utility-bar">
-        <div className="container utility-inner">
-          <span>
-            Welcome to a healthier tomorrow{" "}
-            <span className="utility-sparkle">✦</span>
-          </span>
-          <div>
-            <Link to="/services/wholesale">Wholesale / B2B</Link>
-            <Link to="/services/regulatory">Regulatory consultancy</Link>
-            <Link to="/prescriptions">Prescription support</Link>
+    <div className={`site-header-shell ${isScrolled ? "is-scrolled" : ""}`}>
+      {/* Main Header - Sticky */}
+      <div
+        className={`site-header-main bg-white transition-shadow duration-300 ${
+          isScrolled ? "shadow-lg" : "shadow-sm border-b border-neutral-100"
+        }`}
+      >
+        <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
+          <div className="site-header-row flex items-center justify-between gap-3 md:gap-6 h-16 md:h-20">
+            {/* Left: Brand */}
+            <div className="flex-shrink-0">
+              <Brand />
+            </div>
+
+            {/* Center: Search Bar (Desktop) */}
+            <SearchBar
+              query={query}
+              onQueryChange={onQueryChange}
+              onSearch={onSearch}
+              placeholder="Search medicines, brands, or wellness products"
+              className="site-header-desktop-search"
+            />
+
+            {/* Right: User Actions */}
+            <div className="flex items-center gap-2 md:gap-4 flex-shrink-0">
+              {/* Mobile Search Toggle */}
+              <div className="md:hidden">
+                <button
+                  type="button"
+                  className="mobile-search-toggle"
+                  onClick={() => document.querySelector(".mobile-search-input")?.focus()}
+                  aria-label="Focus product search"
+                >
+                  <FiSearch size={20} />
+                </button>
+              </div>
+
+              {/* Wishlist */}
+              <button
+                type="button"
+                className="site-header-icon-button relative p-2 md:p-2.5 text-neutral-700 rounded-lg"
+                aria-label={`Wishlist, ${favoritesCount} saved`}
+                onClick={onWishlist}
+                title="Saved Items"
+              >
+                <FiHeart size={20} />
+                {favoritesCount > 0 && (
+                  <span className="absolute -top-1 -right-1 bg-red-500 text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center">
+                    {favoritesCount > 9 ? "9+" : favoritesCount}
+                  </span>
+                )}
+              </button>
+
+              {/* Cart */}
+              <button
+                type="button"
+                className="site-header-icon-button relative p-2 md:p-2.5 text-neutral-700 rounded-lg hidden sm:block"
+                onClick={onOpenCart}
+                aria-label={`Cart, ${cartCount} items`}
+                title="Shopping Bag"
+              >
+                <FiShoppingBag size={20} />
+                {cartCount > 0 && (
+                  <span className="absolute -top-1 -right-1 bg-green-700 text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center">
+                    {cartCount > 9 ? "9+" : cartCount}
+                  </span>
+                )}
+              </button>
+
+              {/* Sign In Button - Opens Modal */}
+              <button
+                onClick={() => setLoginModalOpen(true)}
+                className="hidden md:flex items-center gap-2 px-3 md:px-4 py-2 text-neutral-700 rounded-lg transition-all duration-200 font-medium text-sm header-sign-in-btn"
+              >
+                <FiUser size={19} />
+                <span className="hidden lg:inline">Sign In</span>
+              </button>
+
+              {/* Mobile Menu Toggle */}
+              <button
+                type="button"
+                className="mobile-menu-button"
+                onClick={() => onMenuChange(!menuOpen)}
+                aria-label={menuOpen ? "Close menu" : "Open menu"}
+                aria-expanded={menuOpen}
+              >
+                {menuOpen ? <FiX size={23} /> : <FiMenu size={23} />}
+              </button>
+            </div>
+          </div>
+
+          {/* Mobile Search Bar - Collapsible */}
+          <div className="mobile-search-row md:hidden py-2 border-t border-neutral-100">
+            <SearchBar
+              query={query}
+              onQueryChange={onQueryChange}
+              onSearch={onSearch}
+              placeholder="Search medicines, brands, or wellness products"
+              inputClassName="mobile-search-input"
+            />
           </div>
         </div>
       </div>
-      
-      <header className="main-header">
-        <div className="container header-inner">
-          <Brand />
-          <SearchBar
-            query={query}
-            onQueryChange={onQueryChange}
-            onSearch={onSearch}
-          />
-          <div className="header-actions">
-            <button
-              className="icon-action"
-              aria-label={`View wishlist, ${favoritesCount} saved`}
-              onClick={onWishlist}
-            >
-              <Icon name="heart" />
-              {favoritesCount > 0 && (
-                <span className="count">{favoritesCount}</span>
-              )}
-              
-            </button>
-            <button
-              className="header-action cart-action"
-              onClick={onOpenCart}
-              aria-label={`Open cart, ${cartCount} items`}
-            >
-              <Icon name="bag" />
-              <span className="count">{cartCount}</span>
-              
-            </button>
-            <Link className="account-icon" to="/login" aria-label="Sign in or create an account" title="Sign in">
-              <Icon name="user" size={20} />
-            </Link>
 
+      {/* Navigation & Tabs Bar - Sticky */}
+      <div className="site-header-nav bg-gradient-to-r from-neutral-50 to-green-50/30 border-b border-neutral-200 shadow-sm">
+        <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
+          <div className="site-navigation-row flex items-center gap-0 h-14 md:h-16">
+            {/* Left Navigation - Desktop Only */}
+            <div className="hidden lg:flex items-center gap-0">
+              {/* Home */}
+              <NavLink
+                to="/"
+                  className={({ isActive }) =>
+                    `site-navigation-link flex items-center gap-2 px-4 h-full font-medium text-xs uppercase tracking-wide transition-all no-underline border-r border-neutral-200 smooth-scroll ${
+                    isActive
+                      ? "text-green-700 bg-green-100/40"
+                      : "text-neutral-600 hover:text-green-700 hover:bg-green-100/40"
+                  }`
+                }
+                onClick={closeAll}
+              >
+                <span>Home</span>
+              </NavLink>
 
+              {/* Products */}
+              <NavLink
+                to="/catalogue"
+                className={({ isActive }) =>
+                  `site-navigation-link flex items-center gap-2 px-4 h-full font-medium text-xs uppercase tracking-wide transition-all no-underline border-r border-neutral-200 smooth-scroll ${
+                    isActive || pathname.startsWith("/products")
+                      ? "text-green-700 bg-green-100/40"
+                      : "text-neutral-600 hover:text-green-700 hover:bg-green-100/40"
+                  }`
+                }
+                onClick={() => {
+                  onBrowse();
+                  closeAll();
+                }}
+              >
+                <span>Products</span>
+              </NavLink>
 
+              {/* Wholesale */}
+              <NavLink
+                to="/services/wholesale"
+                className={({ isActive }) =>
+                  `site-navigation-link flex items-center gap-2 px-4 h-full font-medium text-xs uppercase tracking-wide transition-all no-underline border-r border-neutral-200 smooth-scroll ${
+                    isActive
+                      ? "text-green-700 bg-green-100/40"
+                      : "text-neutral-600 hover:text-green-700 hover:bg-green-100/40"
+                  }`
+                }
+                onClick={closeAll}
+              >
+                <span>Wholesale</span>
+              </NavLink>
 
-            <button
-              className="mobile-menu-button"
-              onClick={() => onMenuChange(!menuOpen)}
-              aria-label={menuOpen ? "Close menu" : "Open menu"}
-              aria-expanded={menuOpen}
-            >
-              <Icon name={menuOpen ? "close" : "menu"} size={24} />
-            </button>
+              {/* Regulatory */}
+              <NavLink
+                to="/services/regulatory"
+                className={({ isActive }) =>
+                  `site-navigation-link flex items-center gap-2 px-4 h-full font-medium text-xs uppercase tracking-wide transition-all no-underline border-r border-neutral-200 smooth-scroll ${
+                    isActive
+                      ? "text-green-700 bg-green-100/40"
+                      : "text-neutral-600 hover:text-green-700 hover:bg-green-100/40"
+                  }`
+                }
+                onClick={closeAll}
+              >
+                <span>Regulatory</span>
+              </NavLink>
+
+              {/* Resources */}
+              <NavLink
+                to="/resources"
+                className={({ isActive }) =>
+                  `site-navigation-link flex items-center gap-2 px-4 h-full font-medium text-xs uppercase tracking-wide transition-all no-underline border-r border-neutral-200 smooth-scroll ${
+                    isActive
+                      ? "text-green-700 bg-green-100/40"
+                      : "text-neutral-600 hover:text-green-700 hover:bg-green-100/40"
+                  }`
+                }
+                onClick={closeAll}
+              >
+                <span>Resources</span>
+              </NavLink>
+
+              {/* Spacer */}
+              <div className="flex-1"></div>
+            </div>
+
+            {/* Center Tabs - Desktop Only */}
+            <div className="hidden lg:flex items-center gap-0">
+              {/* Our Presence Tab */}
+              <Link
+                to="/#our-presence"
+                className="site-navigation-link flex items-center gap-2 px-4 h-full text-neutral-600 font-medium text-xs uppercase tracking-wide transition-all no-underline border-r border-neutral-200 smooth-scroll"
+                onClick={(e) => e.preventDefault()}
+              >
+                <span>Presence</span>
+              </Link>
+
+              {/* Services Tab */}
+              <div
+                className="flex h-full relative border-r border-neutral-200"
+                onMouseEnter={() => setServicesTabOpen(true)}
+                onMouseLeave={() => setServicesTabOpen(false)}
+              >
+                <button
+                  className={`site-navigation-dropdown-toggle flex items-center gap-2 px-4 border-none bg-transparent font-medium text-xs uppercase tracking-wide transition-all cursor-pointer smooth-scroll ${
+                    servicesTabOpen
+                      ? "text-green-700 bg-green-100/40"
+                      : "text-neutral-600 hover:text-green-700 hover:bg-green-100/40"
+                  }`}
+                >
+                  <span>Services</span>
+                  <Icon name={servicesTabOpen ? "up" : "down"} size={10} />
+                </button>
+
+                {/* Services Dropdown */}
+                {servicesTabOpen && (
+                  <div className="absolute top-full left-0 mt-0 w-96 bg-white rounded-lg shadow-xl border border-neutral-200 p-5 z-50 animate-in fade-in slide-in-from-top-2 duration-200">
+                    <div className="space-y-3">
+                      {/* Product Categories Section */}
+                      <div>
+                        <h4 className="text-xs font-bold text-neutral-700 uppercase tracking-wide mb-2">
+                          Product Categories
+                        </h4>
+                        <div className="space-y-2">
+                          <Link
+                            to="/catalogue?category=Pharmaceutical"
+                            className="flex gap-2 items-start p-2 rounded-lg hover:bg-green-50 transition-all text-neutral-700 no-underline group"
+                          >
+                            <div className="flex-shrink-0 w-8 h-8 bg-green-100 rounded flex items-center justify-center group-hover:bg-green-200 transition-colors">
+                              <Icon
+                                name="pills"
+                                size={14}
+                                className="text-green-700"
+                              />
+                            </div>
+                            <div className="text-xs">
+                              <strong className="block">Pharma</strong>
+                              <small className="text-neutral-500">
+                                Prescription
+                              </small>
+                            </div>
+                          </Link>
+                          <Link
+                            to="/catalogue?category=Supplements"
+                            className="flex gap-2 items-start p-2 rounded-lg hover:bg-green-50 transition-all text-neutral-700 no-underline group"
+                          >
+                            <div className="flex-shrink-0 w-8 h-8 bg-green-100 rounded flex items-center justify-center group-hover:bg-green-200 transition-colors">
+                              <Icon
+                                name="leaf"
+                                size={14}
+                                className="text-green-700"
+                              />
+                            </div>
+                            <div className="text-xs">
+                              <strong className="block">Supplements</strong>
+                              <small className="text-neutral-500">
+                                Vitamins
+                              </small>
+                            </div>
+                          </Link>
+                          <Link
+                            to="/catalogue?category=Medical"
+                            className="flex gap-2 items-start p-2 rounded-lg hover:bg-green-50 transition-all text-neutral-700 no-underline group"
+                          >
+                            <div className="flex-shrink-0 w-8 h-8 bg-green-100 rounded flex items-center justify-center group-hover:bg-green-200 transition-colors">
+                              <Icon
+                                name="shield"
+                                size={14}
+                                className="text-green-700"
+                              />
+                            </div>
+                            <div className="text-xs">
+                              <strong className="block">Medical Devices</strong>
+                              <small className="text-neutral-500">
+                                Healthcare equipment
+                              </small>
+                            </div>
+                          </Link>
+                        </div>
+                      </div>
+
+                      {/* Consultancy Section */}
+                      <div>
+                        <h4 className="text-xs font-bold text-neutral-700 uppercase tracking-wide mb-2">
+                          Consultancy
+                        </h4>
+                        <div className="space-y-2">
+                          <Link
+                            to="/consultancy?type=NAFDAC"
+                            className="flex gap-2 items-start p-2 rounded-lg border border-amber-200 bg-amber-50 hover:bg-amber-100 transition-all text-neutral-700 no-underline group"
+                          >
+                            <div className="flex-shrink-0 w-8 h-8 bg-amber-200 rounded flex items-center justify-center group-hover:bg-amber-300 transition-colors">
+                              <Icon
+                                name="checkmark"
+                                size={14}
+                                className="text-amber-700"
+                              />
+                            </div>
+                            <div className="text-xs">
+                              <strong className="block text-amber-900">
+                                NAFDAC Approval
+                              </strong>
+                              <small className="text-amber-700">
+                                Regulatory compliance
+                              </small>
+                            </div>
+                          </Link>
+                          <Link
+                            to="/consultancy?type=trade"
+                            className="flex gap-2 items-start p-2 rounded-lg border border-amber-200 bg-amber-50 hover:bg-amber-100 transition-all text-neutral-700 no-underline group"
+                          >
+                            <div className="flex-shrink-0 w-8 h-8 bg-amber-200 rounded flex items-center justify-center group-hover:bg-amber-300 transition-colors">
+                              <Icon
+                                name="briefcase"
+                                size={14}
+                                className="text-amber-700"
+                              />
+                            </div>
+                            <div className="text-xs">
+                              <strong className="block text-amber-900">
+                                Exports/Imports
+                              </strong>
+                              <small className="text-amber-700">
+                                Trade solutions
+                              </small>
+                            </div>
+                          </Link>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {/* How You Can Join Tab */}
+              <div
+                className="flex h-full relative border-r border-neutral-200"
+                onMouseEnter={() => setJoinTabOpen(true)}
+                onMouseLeave={() => setJoinTabOpen(false)}
+              >
+                <button
+                  className={`site-navigation-dropdown-toggle flex items-center gap-2 px-4 border-none bg-transparent font-medium text-xs uppercase tracking-wide transition-all cursor-pointer smooth-scroll ${
+                    joinTabOpen
+                      ? "text-green-700 bg-green-100/40"
+                      : "text-neutral-600 hover:text-green-700 hover:bg-green-100/40"
+                  }`}
+                >
+                  <span>Join Us</span>
+                  <Icon name={joinTabOpen ? "up" : "down"} size={10} />
+                </button>
+
+                {/* Partnership Dropdown */}
+                {joinTabOpen && (
+                  <div className="absolute top-full left-0 mt-0 w-80 bg-white rounded-lg shadow-xl border border-neutral-200 p-4 z-50 animate-in fade-in slide-in-from-top-2 duration-200">
+                    <div className="grid grid-cols-2 gap-3">
+                      <Link
+                        to="#partnership"
+                        className="p-3 rounded-lg border border-blue-200 bg-blue-50 hover:bg-blue-100 transition-all text-neutral-700 no-underline group text-center"
+                      >
+                        <div className="flex justify-center mb-2">
+                          <div className="w-8 h-8 bg-blue-200 rounded-full flex items-center justify-center group-hover:bg-blue-300 transition-colors">
+                            <Icon
+                              name="handshake"
+                              size={14}
+                              className="text-blue-700"
+                            />
+                          </div>
+                        </div>
+                        <strong className="block text-xs text-blue-900">
+                          Partnership
+                        </strong>
+                        <small className="text-blue-700 text-xs">
+                          Collaborate
+                        </small>
+                      </Link>
+                      <Link
+                        to="#dealership"
+                        className="p-3 rounded-lg border border-purple-200 bg-purple-50 hover:bg-purple-100 transition-all text-neutral-700 no-underline group text-center"
+                      >
+                        <div className="flex justify-center mb-2">
+                          <div className="w-8 h-8 bg-purple-200 rounded-full flex items-center justify-center group-hover:bg-purple-300 transition-colors">
+                            <Icon
+                              name="store"
+                              size={14}
+                              className="text-purple-700"
+                            />
+                          </div>
+                        </div>
+                        <strong className="block text-xs text-purple-900">
+                          Dealership
+                        </strong>
+                        <small className="text-purple-700 text-xs">
+                          Distribute
+                        </small>
+                      </Link>
+                      <Link
+                        to="#retail"
+                        className="p-3 rounded-lg border border-pink-200 bg-pink-50 hover:bg-pink-100 transition-all text-neutral-700 no-underline group text-center"
+                      >
+                        <div className="flex justify-center mb-2">
+                          <div className="w-8 h-8 bg-pink-200 rounded-full flex items-center justify-center group-hover:bg-pink-300 transition-colors">
+                            <Icon
+                              name="shopping-bag"
+                              size={14}
+                              className="text-pink-700"
+                            />
+                          </div>
+                        </div>
+                        <strong className="block text-xs text-pink-900">
+                          Retail
+                        </strong>
+                        <small className="text-pink-700 text-xs">Stock</small>
+                      </Link>
+                      <Link
+                        to="#affiliated"
+                        className="p-3 rounded-lg border border-amber-200 bg-amber-50 hover:bg-amber-100 transition-all text-neutral-700 no-underline group text-center"
+                      >
+                        <div className="flex justify-center mb-2">
+                          <div className="w-8 h-8 bg-amber-200 rounded-full flex items-center justify-center group-hover:bg-amber-300 transition-colors">
+                            <Icon
+                              name="link"
+                              size={14}
+                              className="text-amber-700"
+                            />
+                          </div>
+                        </div>
+                        <strong className="block text-xs text-amber-900">
+                          Affiliate
+                        </strong>
+                        <small className="text-amber-700 text-xs">
+                          Partner
+                        </small>
+                      </Link>
+                    </div>
+                  </div>
+                )}
+              </div>
+            </div>
           </div>
         </div>
-        <div className="container mobile-search">
-          <SearchBar
-            query={query}
-            onQueryChange={onQueryChange}
-            onSearch={onSearch}
-            placeholder="Search products..."
-          />
-        </div>
-      </header>
-      <nav
-        className={`nav-bar ${menuOpen ? "nav-open" : ""} ${hideNav ? "nav-hidden" : ""}`}
-        aria-label="Main navigation"
-      >
-        <div className="container nav-inner">
-          <div
-            className="category-menu"
-            onMouseEnter={() => setCategoryOpen(true)}
-            onMouseLeave={() => setCategoryOpen(false)}
-            onFocus={() => setCategoryOpen(true)}
-            onBlur={(event) => {
-              if (!event.currentTarget.contains(event.relatedTarget)) {
-                setCategoryOpen(false);
-              }
-            }}
-          >
+      </div>
+
+      {/* Mobile Navigation Menu */}
+      {menuOpen && (
+        <div className="md:hidden bg-white border-t border-neutral-100 shadow-lg animate-in slide-in-from-top duration-200">
+          <div className="px-4 py-3 space-y-2 max-h-[calc(100vh-200px)] overflow-y-auto">
             <NavLink
-  className={({ isActive }) => `category-nav ${isActive ? "is-active" : ""}`}
-  to="/categories"
-  aria-haspopup="true"
-  aria-expanded={categoryOpen}
-  onClick={() => {
-    onBrowse();
-    closeMenu();
-  }}
->
-  <Icon name="menu" size={18} /> Shop by category{" "}
-  <span
-    style={{
-      display: "inline-flex",
-      transition: "transform 0.3s ease",
-      transform: categoryOpen ? "rotateX(360deg)" : "rotateX(0deg)",
-    }}
-  >
-    <Icon name={categoryOpen ? "up" : "down"} size={15} />
-  </span>
-</NavLink>
-
-            <ul className="category-submenu" role="menu">
-              {categories.map((category) => (
-                <li key={category.name} role="none">
-                  <Link
-                    role="menuitem"
-                    className="category-submenu-item"
-                    to={`/catalogue?category=${encodeURIComponent(
-                      category.name
-                    )}`}
-                    onClick={() => {
-                      onBrowse();
-                      closeMenu();
-                    }}
-                  >
-                    <span className={`submenu-icon tone-${category.color}`}>
-                      <Icon name={category.icon} size={18} />
-                    </span>
-                    <span className="submenu-text">
-                      <strong>{category.name}</strong>
-                      <small>{category.detail}</small>
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
+              to="/"
+              className={({ isActive }) =>
+                `block px-4 py-2 rounded-lg transition-all no-underline font-medium text-base smooth-scroll ${
+                  isActive
+                    ? "bg-green-100 text-green-700"
+                    : "text-neutral-700 hover:bg-green-50"
+                }`
+              }
+              onClick={closeAll}
+            >
+              Home
+            </NavLink>
+            <NavLink
+              to="/catalogue"
+              className={({ isActive }) =>
+                `block px-4 py-2 rounded-lg transition-all no-underline font-medium text-base smooth-scroll ${
+                  isActive || pathname.startsWith("/products")
+                    ? "bg-green-100 text-green-700"
+                    : "text-neutral-700 hover:bg-green-50"
+                }`
+              }
+              onClick={() => {
+                onBrowse();
+                closeAll();
+              }}
+            >
+              Shop Products
+            </NavLink>
+            <NavLink
+              to="/services/wholesale"
+              className={({ isActive }) =>
+                `block px-4 py-2 rounded-lg transition-all no-underline font-medium text-base smooth-scroll ${
+                  isActive
+                    ? "bg-green-100 text-green-700"
+                    : "text-neutral-700 hover:bg-green-50"
+                }`
+              }
+              onClick={closeAll}
+            >
+              Wholesale & B2B
+            </NavLink>
+            <NavLink
+              to="/services/regulatory"
+              className={({ isActive }) =>
+                `block px-4 py-2 rounded-lg transition-all no-underline font-medium text-base smooth-scroll ${
+                  isActive
+                    ? "bg-green-100 text-green-700"
+                    : "text-neutral-700 hover:bg-green-50"
+                }`
+              }
+              onClick={closeAll}
+            >
+              Regulatory Services
+            </NavLink>
+            <NavLink
+              to="/resources"
+              className={({ isActive }) =>
+                `block px-4 py-2 rounded-lg transition-all no-underline font-medium text-base smooth-scroll ${
+                  isActive
+                    ? "bg-green-100 text-green-700"
+                    : "text-neutral-700 hover:bg-green-50"
+                }`
+              }
+              onClick={closeAll}
+            >
+              Health Resources
+            </NavLink>
+            <button
+              type="button"
+              className="mobile-login-link"
+              onClick={() => {
+                closeAll();
+                onMenuChange(false);
+                setLoginModalOpen(true);
+              }}
+            >
+              <span>Sign in</span>
+            </button>
           </div>
-
-          <div className="nav-links">
-  <NavLink to="/" end className={navClass} onClick={closeMenu}>
-    Home
-  </NavLink>
-  <NavLink
-    to="/catalogue"
-    className={({ isActive }) =>
-      isActive || pathname.startsWith("/products") ? "is-active" : ""
-    }
-    onClick={() => {
-      onBrowse();
-      closeMenu();
-    }}
-  >
-    Shop products
-  </NavLink>
-  <NavLink to="/services/wholesale" className={navClass} onClick={closeMenu}>
-    Wholesale & B2B
-  </NavLink>
-  <NavLink to="/services/regulatory" className={navClass} onClick={closeMenu}>
-    Regulatory services
-  </NavLink>
-  <NavLink to="/resources" className={navClass} onClick={closeMenu}>
-    Health resources
-  </NavLink>
-  <NavLink
-    className={`mobile-account-link ${navClass({ isActive: pathname === "/login" })}`}
-    to="/login"
-    onClick={closeMenu}
-  >
-    Sign in / Register
-  </NavLink>
-</div>
-          <Link className="nav-help" to="/prescriptions">
-            <Icon name="support" size={18} /> Here for your health
-          </Link>
         </div>
-      </nav>
-    </>
+      )}
+
+      <style>{`
+        html {
+          scroll-behavior: smooth;
+        }
+        .smooth-scroll {
+          scroll-behavior: smooth;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          html {
+            scroll-behavior: auto;
+          }
+          .smooth-scroll {
+            scroll-behavior: auto;
+          }
+        }
+      `}</style>
+
+      <LoginModal isOpen={loginModalOpen} onClose={() => setLoginModalOpen(false)} />
+    </div>
   );
 }
-
-export default Header;

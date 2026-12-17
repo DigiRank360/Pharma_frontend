@@ -1,0 +1,179 @@
+/* ================================================================
+   GLASSMORPHISM & PROFESSIONAL MODERN DESIGN
+   ================================================================ */
+
+/* Root glass effect variables */
+:root {
+  --glass-bg: rgba(255, 255, 255, 0.95);
+  --glass-border: rgba(255, 255, 255, 0.5);
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  --glass-backdrop: blur(10px);
+  --transition-modern: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ================================================================
+   HEADER GLASS MORPHISM
+   ================================================================ */
+
+header {
+  background: rgba(255, 255, 255, 0.98) !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.5) !important;
+  transition: var(--transition-modern);
+}
+
+header.scrolled {
+  background: rgba(255, 255, 255, 1) !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Navigation glass effect */
+nav {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(243, 250, 235, 0.8)) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.5) !important;
+}
+
+/* ================================================================
+   BASE INTERACTIVE TRANSITIONS
+   ================================================================ */
+
+button, a {
+  position: relative;
+  transition: var(--transition-modern);
+}
+
+/* ================================================================
+   FORM ELEMENTS GLASS EFFECT
+   ================================================================ */
+
+input, textarea, select {
+  background: rgba(255, 255, 255, 0.9) !important;
+  backdrop-filter: blur(10px) !important;
+  border: 1px solid rgba(0, 0, 0, 0.1) !important;
+  transition: var(--transition-modern);
+}
+
+input:hover, textarea:hover, select:hover {
+  background: rgba(255, 255, 255, 1) !important;
+  border-color: rgba(76, 127, 41, 0.3) !important;
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: none !important;
+  border-color: var(--color-primary-600) !important;
+  background: rgba(255, 255, 255, 1) !important;
+  box-shadow: 0 0 0 3px rgba(125, 194, 66, 0.15) !important;
+}
+
+/* ================================================================
+   CARD & PANEL GLASS EFFECT
+   ================================================================ */
+
+.card, .panel, .modal, .popover {
+  background: rgba(255, 255, 255, 0.95) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.5) !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1) !important;
+  border-radius: 12px;
+}
+
+.card:hover, .panel:hover {
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12) !important;
+  transform: translateY(-2px);
+}
+
+/* ================================================================
+   DROPDOWN & MENU GLASS EFFECT
+   ================================================================ */
+
+.dropdown, .menu, .nav-dropdown-menu {
+  background: rgba(255, 255, 255, 0.98) !important;
+  backdrop-filter: blur(15px) !important;
+  -webkit-backdrop-filter: blur(15px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.5) !important;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.12) !important;
+  border-radius: 10px;
+}
+
+.dropdown-item, .menu-item {
+  transition: var(--transition-modern);
+}
+
+.dropdown-item:hover, .menu-item:hover {
+  background: rgba(76, 127, 41, 0.08) !important;
+  color: var(--color-primary-700) !important;
+  transform: translateX(2px);
+}
+
+/* ================================================================
+   PROFESSIONAL TEXT STYLING
+   ================================================================ */
+
+a {
+  position: relative;
+  text-decoration: none;
+}
+
+/* ================================================================
+   SMOOTH TRANSITIONS
+   ================================================================ */
+
+* {
+  transition-property: color, background, border-color, box-shadow, transform;
+  transition-duration: 0.2s;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+button, a, input {
+  transition-duration: 0.3s;
+}
+
+/* Disable transitions for reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ================================================================
+   RESPONSIVE GLASS EFFECTS
+   ================================================================ */
+
+@media (max-width: 768px) {
+  header {
+    background: rgba(255, 255, 255, 0.99) !important;
+    backdrop-filter: blur(8px) !important;
+  }
+
+  .dropdown, .menu {
+    backdrop-filter: blur(10px) !important;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: more) {
+  header, nav, .dropdown, .menu {
+    border: 1px solid rgba(0, 0, 0, 0.3) !important;
+  }
+
+  input:focus, textarea:focus {
+    outline: 2px solid var(--color-primary-600) !important;
+  }
+}
+
+/* Dark mode support (future) */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --glass-bg: rgba(26, 26, 26, 0.95);
+    --glass-border: rgba(255, 255, 255, 0.1);
+  }
+
+  header, nav, .dropdown {
+    background: rgba(26, 26, 26, 0.95) !important;
+  }
+}
