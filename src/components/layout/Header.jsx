@@ -86,6 +86,7 @@ export default function Header({
   const [isNavHidden, setIsNavHidden] = useState(false);
   const lastScrollY = useRef(0);
   const scrollDistance = useRef(0);
+  const scrollLockUntil = useRef(0);
   const [servicesTabOpen, setServicesTabOpen] = useState(false);
   const [joinTabOpen, setJoinTabOpen] = useState(false);
   const [loginModalOpen, setLoginModalOpen] = useState(false);
@@ -99,6 +100,12 @@ export default function Header({
       if (currentScrollY <= 10) {
         setIsNavHidden(false);
         scrollDistance.current = 0;
+        scrollLockUntil.current = 0;
+      } else if (lastScrollY.current <= 10) {
+        scrollDistance.current = 0;
+        scrollLockUntil.current = performance.now() + 260;
+      } else if (performance.now() < scrollLockUntil.current) {
+        scrollDistance.current = 0;
       } else {
         scrollDistance.current =
           Math.sign(scrollDistance.current) === Math.sign(scrollDelta)
@@ -108,9 +115,11 @@ export default function Header({
         if (scrollDistance.current > 14) {
           setIsNavHidden(true);
           scrollDistance.current = 0;
+          scrollLockUntil.current = performance.now() + 320;
         } else if (scrollDistance.current < -14) {
           setIsNavHidden(false);
           scrollDistance.current = 0;
+          scrollLockUntil.current = performance.now() + 320;
         }
       }
 
