@@ -1,5 +1,5 @@
 import { servicePages } from "@/data/servicePages";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Brand from "../common/Brand";
 import Icon from "../common/Icon";
 import { Link, NavLink, useLocation } from "react-router-dom";
@@ -83,17 +83,49 @@ export default function Header({
 }) {
   const { pathname } = useLocation();
   const [isScrolled, setIsScrolled] = useState(false);
+  const [isNavHidden, setIsNavHidden] = useState(false);
+  const lastScrollY = useRef(0);
+  const scrollDistance = useRef(0);
   const [servicesTabOpen, setServicesTabOpen] = useState(false);
   const [joinTabOpen, setJoinTabOpen] = useState(false);
   const [loginModalOpen, setLoginModalOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 10);
+      const currentScrollY = Math.max(window.scrollY, 0);
+      const scrollDelta = currentScrollY - lastScrollY.current;
+      setIsScrolled(currentScrollY > 10);
+
+      if (currentScrollY <= 10) {
+        setIsNavHidden(false);
+        scrollDistance.current = 0;
+      } else {
+        scrollDistance.current =
+          Math.sign(scrollDistance.current) === Math.sign(scrollDelta)
+            ? scrollDistance.current + scrollDelta
+            : scrollDelta;
+
+        if (scrollDistance.current > 14) {
+          setIsNavHidden(true);
+          scrollDistance.current = 0;
+        } else if (scrollDistance.current < -14) {
+          setIsNavHidden(false);
+          scrollDistance.current = 0;
+        }
+      }
+
+      lastScrollY.current = currentScrollY;
     };
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  useEffect(() => {
+    if (isNavHidden) {
+      setServicesTabOpen(false);
+      setJoinTabOpen(false);
+    }
+  }, [isNavHidden]);
 
   const closeAll = () => {
     if (menuOpen) onMenuChange(false);
@@ -102,7 +134,11 @@ export default function Header({
   };
 
   return (
-    <div className={`site-header-shell ${isScrolled ? "is-scrolled" : ""}`}>
+    <div
+      className={`site-header-shell ${isScrolled ? "is-scrolled" : ""} ${
+        isNavHidden ? "nav-hidden" : ""
+      }`}
+    >
       {/* Main Header - Sticky */}
       <div
         className={`site-header-main bg-white transition-shadow duration-300 ${

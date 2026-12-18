@@ -1071,6 +1071,21 @@ header a {
   backdrop-filter: blur(14px);
   border-bottom: 1px solid rgba(31, 74, 44, 0.1);
   box-shadow: 0 4px 12px rgba(22, 53, 32, 0.045);
+  height: var(--nav-row-height);
+  overflow: hidden;
+  opacity: 1;
+  transition:
+    height 260ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    opacity 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.site-header-shell.nav-hidden .site-header-nav {
+  height: 0;
+  border-bottom-color: transparent;
+  box-shadow: none;
+  opacity: 0;
 }
 
 .site-navigation-row {
@@ -1106,14 +1121,20 @@ header a {
   transition: box-shadow 180ms ease, border-color 180ms ease;
 }
 
+.modern-search-bar:hover {
+  border-color: #b9c6ba;
+  background: #fff;
+  box-shadow: 0 0 0 2px rgba(76, 127, 41, 0.08);
+}
+
 .site-header-desktop-search {
   display: none;
 }
 
 .modern-search-bar:focus-within {
-  border-color: var(--accent);
-  background: var(--color-accent-50);
-  box-shadow: 0 0 0 3px var(--color-accent-200);
+  border-color: var(--color-primary-500);
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(76, 127, 41, 0.12);
 }
 
 .modern-search-bar:focus-within .modern-search-icon {

@@ -22,7 +22,7 @@ export default function OrderPage({ receipt, tracking = false }) {
       <p>{tracking ? 'Demo status only. Live courier tracking is unavailable.' : 'Your demo order was placed successfully. No payment or delivery will take place.'}</p>
       {!tracking && <Link className="order-primary" to={'/orders/' + id + '/tracking'}>Track order <Icon name="arrow" size={18} /></Link>}
     </div>
-    <div className="order-details">
+    <div className={`order-details${tracking ? ' is-tracking' : ''}`}>
       {tracking && <section>
         <h2>Delivery progress</h2>
         <ol>{stages.map((stage, index) => <li key={stage} aria-current={index === 0 ? 'step' : undefined}>

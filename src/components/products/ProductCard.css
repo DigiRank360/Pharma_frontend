@@ -13,6 +13,7 @@
   min-height: 194px;
   overflow: hidden;
   border: 1px solid var(--border-default);
+  border-radius: 10px;
   background: linear-gradient(155deg, white 40%, var(--bg-surface));
   box-shadow: 0 3px 10px #14301c08;
   transition: border-color .22s ease, box-shadow .22s ease;
