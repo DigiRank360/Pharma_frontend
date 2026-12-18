@@ -191,7 +191,7 @@ function Footer({ onBrowse }) {
           ))}
         </div>
 
-        <div className="footer-bottom">
+        <Link to="/contact">Contact us &amp; newsletter</Link><div className="footer-bottom">
           <span>
             © {new Date().getFullYear()} Royal African Pharma Limited. All
             rights reserved.

@@ -46,7 +46,7 @@ function CartItem({ item, onRemove }) {
       <div style={s.info}>
         <span style={s.brand}>{item.brand}</span>
         <strong style={s.name}>{item.name}</strong>
-        <small style={s.size}>{item.size}</small>
+        <small style={s.size}>{item.size} × {item.quantity}</small>
         <div style={s.priceRow}>
           <span style={s.price}>{inr(item.price)}</span>
           {hasDiscount && <span style={s.original}>{inr(item.originalPrice)}</span>}
@@ -59,9 +59,9 @@ function CartItem({ item, onRemove }) {
   )
 }
 
-function CartDrawer({ cart, onClose, onRemove }) {
-  const total = cart.reduce((sum, item) => sum + item.price, 0)
-  const mrp = cart.reduce((sum, item) => sum + (item.originalPrice ?? item.price), 0)
+function CartDrawer({ store,cart, onClose, onRemove }) {
+  const total = cart.reduce((sum, item) => sum + item.lineTotal, 0)
+  const mrp = cart.reduce((sum, item) => sum + (item.originalPrice ?? item.price)*item.quantity, 0)
   const savings = mrp - total
 
   return <div className="drawer-backdrop" onClick={onClose}>
@@ -74,7 +74,7 @@ function CartDrawer({ cart, onClose, onRemove }) {
         <button onClick={onClose} aria-label="Close cart"><Icon name="close" /></button>
       </div>
 
-      {cart.length ? <>
+      {store.cartStatus|| (cart.length ? <>
         <ul style={s.list}>
           {cart.map((item, index) => (
             <CartItem key={`${item.id}-${index}`} item={item} onRemove={() => onRemove(index)} />
@@ -84,7 +84,7 @@ function CartDrawer({ cart, onClose, onRemove }) {
         <div style={s.summary}>
           <p style={s.line}><span>Total MRP</span><span>{inr(mrp)}</span></p>
           {savings > 0 && <p style={s.saving}><span>Discount</span><span>- {inr(savings)}</span></p>}
-          <p style={s.total}><span>Total</span><span>{inr(total)}</span></p>
+          <p style={s.line}>Tax {inr(store.totals.tax)}</p><p style={s.total}><span>Total</span><span>{inr(store.totals.total)}</span></p>
           <p style={s.note}>Final amount is confirmed at checkout.</p>
           <Link className="button button-lime drawer-checkout" style={s.checkout} to="/checkout" onClick={onClose}>
             Proceed to checkout <Icon name="arrow" size={17} />
@@ -95,7 +95,7 @@ function CartDrawer({ cart, onClose, onRemove }) {
         <Icon name="bag" size={32} />
         <p>Your cart is empty.</p>
         <Link className="button button-lime" to="/catalogue" onClick={onClose}>Explore products <Icon name="arrow" size={17} /></Link>
-      </div>}
+      </div>)}
     </aside>
   </div>
 }

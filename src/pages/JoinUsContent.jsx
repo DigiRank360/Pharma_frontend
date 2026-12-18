@@ -5,7 +5,7 @@ import ApplicationForm from '@/components/join-us/ApplicationForm'
 import FAQ from '@/components/common/FAQ'
 import { pages, categories } from '@/data/joinUs.json'
 import { servicePages } from '@/data/servicePages'
-import { productRows } from '@/data/products'
+
 import './JoinUsContent.css'
 
 const photos = {
@@ -30,11 +30,10 @@ const retailImages = [
   ['equipment', 'Clinical equipment in a treatment room'],
   ['consultation', 'A pharmacist discussing a product with a customer'],
 ]
-const products = ['prescription', 'vitamins', 'medical-devices'].map((row, i) => {
-  const product = productRows.find(group => group.id === row).items[0]
-  const service = servicePages.find(item => item.category === product.category)
-  return { product, path: service.path, title: categories[i][0], description: categories[i][1] }
-})
+const products = servicePages.filter(page=>page.category).map((service,i)=>({
+ path:service.path,title:categories[i][0],description:categories[i][1],
+ product:{image:'/categories/'+retailImages[i][0]+'.jpg',name:retailImages[i][1]}
+}))
 
 function Photo({ id }) {
   return <img src={`/join-us/${id}.jpg`} width="1000" height="750" alt={photos[id]} loading="lazy" />

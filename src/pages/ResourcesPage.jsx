@@ -32,7 +32,7 @@ const resources = [
     intro: 'Choosing the right healthcare products starts with reliable information.',
     paragraphs: [
       'Check product information and ask a qualified professional when choosing a medicine, supplement or medical device. Individual needs can differ, and product details should be verified before purchase.',
-      'The catalogue on this website currently contains illustrative examples only. Product availability, pricing and regulatory information have not yet been connected.',
+      'The catalogue shows current product listings and prices in INR. Confirm regulatory details with our team.',
     ],
   },
 ]

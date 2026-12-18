@@ -4,19 +4,15 @@ import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { FiArrowRight, FiBriefcase, FiHome, FiTruck, FiUsers } from 'react-icons/fi'
 import ProductCard from '@/components/products/ProductCard'
-import { productRows } from '@/data/products'
+
 import content from '@/data/categoryContent.json'
 import CategoryEnquiry from './CategoryEnquiry'
 import './CategoryContent.css'
 
 const icons = [FiHome, FiBriefcase, FiTruck, FiUsers]
-const rows = new Map(productRows.map(row => [row.id, row.items]))
-
-function groupsFor(category) {
-  return content[category].groups.map(([id, title, description]) => ({
-    id, title, description,
-    items: rows.get(id)?.filter(item => item.category === category) ?? [],
-  })).filter(group => group.items.length)
+function groupsFor(category,products){
+ const items=products.filter(p=>p.category===category)
+ return items.length?[{id:'',title:category,description:'Browse available products',items}]:[]
 }
 
 function Photo({ image: [file, alt] }) {
@@ -98,7 +94,7 @@ export default function CategoryContent({ category, store, onBrowse }) {
   const dialog = useRef(null)
   const showEnquiry = () => dialog.current.showModal()
   const page = content[category]
-  const groups = groupsFor(category)
+  const groups = groupsFor(category,store.products)
   const url = '/catalogue?category=' + encodeURIComponent(category)
   useEffect(() => {
     const meta = document.querySelector('meta[name="description"]')

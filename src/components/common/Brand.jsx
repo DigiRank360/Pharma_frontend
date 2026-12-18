@@ -1,6 +1,6 @@
 // src/components/common/Brand.jsx
 import { Link } from 'react-router-dom'
-import logo from '../../assets/logo/royal-africa-pharma-logo.png'
+import logo from '../../assets/logo/royal pharma logo-02.png'
 
 function Brand({ inverse = false }) {
   return (

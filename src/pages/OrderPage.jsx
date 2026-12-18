@@ -1,7 +1,7 @@
 import { Link, useParams } from 'react-router-dom'
 import Icon from '@/components/common/Icon'
 import { formatCheckoutPrice } from '@/utils/checkout'
-import './OrderPage.css'
+// import './OrderPage.css'
 
 const stages = ['Demo order placed', 'Processing', 'Dispatched', 'Out for delivery', 'Delivered']
 

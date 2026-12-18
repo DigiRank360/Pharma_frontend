@@ -1,6 +1,6 @@
 //src/components/products/RowProduct.jsx
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { productRows } from '../../data/products'
+
 import ProductCard from './ProductCard'
 import { Link } from 'react-router-dom'
 
@@ -56,7 +56,7 @@ function ProductRow({ row, favorites, onToggleFavorite, onAddToCart }) {
   <div className="row-actions">
 
     <Link
-      to={`/catalogue?row=${encodeURIComponent(row.id)}`}
+      to={row.id==='related'?'/catalogue':`/catalogue?row=${encodeURIComponent(row.id)}`}
       className="show-more-link"
     >
       Show More →
@@ -104,7 +104,7 @@ function ProductRow({ row, favorites, onToggleFavorite, onAddToCart }) {
   )
 }
 
-export default function RowProduct({ rows = productRows, favorites = [], onToggleFavorite, onAddToCart }) {
+export default function RowProduct({ rows = [], favorites = [], onToggleFavorite, onAddToCart }) {
   return rows.map((row) => (
     <ProductRow
       key={row.id}

@@ -2,13 +2,14 @@
 import Icon from '@/components/common/Icon'
 import { ProductSlider } from '@/components/products/ProductCard'
 import HeroBanner from '@/components/home/HeroBanner'
-import { categories } from '@/data/catalogue'
+
 import { Link } from 'react-router-dom'
+import Offers from '../components/Offers'
 import RowProduct from '@/components/products/RowProduct'
 
 function HomePage({ store }) {
   const {
-    setQuery, category, setCategory, favorites, showFavorites, setShowFavorites,
+    categories,setQuery, category, setCategory, favorites, showFavorites, setShowFavorites,
     filteredProducts, toggleFavorite, addToCart,
   } = store
 
@@ -30,7 +31,7 @@ function HomePage({ store }) {
 
       <section className="section products-section" id="products"><div className="container">
         <div className="section-heading product-heading"><div><div className="eyebrow"><span /> THE EVERYDAY ESSENTIALS</div><h2>{showFavorites ? 'Your saved products.' : 'A little care goes a long way.'}</h2><p>Explore a selection of healthcare essentials for every day.</p></div><Link className="text-link" to="/categories" onClick={() => setQuery('')}>Explore categories <Icon name="arrow" size={17} /></Link></div>
-        <div className="product-toolbar"><div className="filter-pills" aria-label="Filter products"><button className={category === 'All' && !showFavorites ? 'active' : ''} onClick={() => { setCategory('All'); setShowFavorites(false); setQuery('') }}>All products</button>{categories.slice(0, 3).map((item) => <button key={item.name} className={category === item.name && !showFavorites ? 'active' : ''} onClick={() => { setCategory(item.name); setShowFavorites(false); setQuery('') }}>{item.name}</button>)}</div><span className="demo-label">Illustrative products · not available to purchase</span></div>
+        <div className="product-toolbar"><div className="filter-pills" aria-label="Filter products"><button className={category === 'All' && !showFavorites ? 'active' : ''} onClick={() => { setCategory('All'); setShowFavorites(false); setQuery('') }}>All products</button>{categories.slice(0, 3).map((item) => <button key={item.name} className={category === item.name && !showFavorites ? 'active' : ''} onClick={() => { setCategory(item.name); setShowFavorites(false); setQuery('') }}>{item.name}</button>)}</div><span className="demo-label">{store.status}</span></div>
 
         {filteredProducts.length
           ? <ProductSlider
@@ -41,10 +42,9 @@ function HomePage({ store }) {
             />
           : <div className="empty-state"><Icon name="search" size={26} /><h3>No products found</h3><p>Try a different search or browse all products.</p><button className="text-link" onClick={() => { setQuery(''); setCategory('All'); setShowFavorites(false) }}>Clear filters <Icon name="arrow" size={16} /></button></div>}
 
-        <p className="catalogue-disclaimer">Product examples are for illustration only. Pricing, availability and regulatory details will be confirmed when the catalogue is connected.</p>
       </div></section>
-
-      <RowProduct
+      <div className="container"><Offers/></div>
+      <RowProduct rows={store.rows}
         favorites={favorites}
         onToggleFavorite={toggleFavorite}
         onAddToCart={addToCart}

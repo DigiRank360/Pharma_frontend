@@ -6,6 +6,16 @@ const serverMessage = 'The service is temporarily unavailable. Please try again 
 
 // Map known errors to public copy. Raw server and exception text can contain private data.
 const publicErrors = new Map([
+  ['coupon unavailable','This coupon is unavailable.'],
+  ['minimum order amount not met','Your subtotal is below the coupon minimum.'],
+  ['product already reviewed','You have already reviewed this product.'],
+  ['user already exists','This email is already registered.'],
+  ['total changed. refresh cart and review','The total changed. Refresh your cart and review the price.'],
+  ['product unavailable for cod','Check stock and cash on delivery availability.'],
+  ['choose at least one item','Choose at least one item.'],
+  ['return window expired (7 days from delivery)','The return window has closed.'],
+  ['return request already exists for this order','A return already exists for this order.'],
+  ['this email is already subscribed to our newsletter','This email is already subscribed.'],
   ['invalid credentials', 'Invalid email or password.'],
   ['invalid email or password', 'Invalid email or password.'],
   ['invalid email', 'Enter a valid email address.'],

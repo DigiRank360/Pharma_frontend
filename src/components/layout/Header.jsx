@@ -2,9 +2,9 @@ import { servicePages } from "@/data/servicePages";
 import { useState, useEffect } from "react";
 import Brand from "../common/Brand";
 import Icon from "../common/Icon";
-import { Link, NavLink, useLocation } from "react-router-dom";
+import { Link, NavLink, useNavigate,useLocation } from "react-router-dom";
 import { showWarning } from "@/utils/toast";
-import LoginModal from "../modals/LoginModal";
+
 import {
   FiHeart,
   FiMenu,
@@ -69,7 +69,7 @@ function SearchBar({
   );
 }
 
-export default function Header({
+export default function Header({user,
   query,
   onQueryChange,
   onSearch,
@@ -85,7 +85,7 @@ export default function Header({
   const [isScrolled, setIsScrolled] = useState(false);
   const [servicesTabOpen, setServicesTabOpen] = useState(false);
   const [joinTabOpen, setJoinTabOpen] = useState(false);
-  const [loginModalOpen, setLoginModalOpen] = useState(false);
+  const navigate=useNavigate();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -173,11 +173,11 @@ export default function Header({
 
               {/* Sign In Button - Opens Modal */}
               <button
-                onClick={() => setLoginModalOpen(true)}
+                onClick={() => navigate(user?'/account':'/login')}
                 className="hidden md:flex items-center gap-2 px-3 md:px-4 py-2 text-neutral-700 rounded-lg transition-all duration-200 font-medium text-sm header-sign-in-btn"
               >
                 <FiUser size={19} />
-                <span className="hidden lg:inline">Sign In</span>
+                <span className="hidden lg:inline">{user?'Account':'Sign In'}</span>
               </button>
 
               {/* Mobile Menu Toggle */}
@@ -676,10 +676,10 @@ export default function Header({
               className="mobile-login-link"
               onClick={() => {
                 closeAll();
-                setLoginModalOpen(true);
+                navigate(user?'/account':'/login');
               }}
             >
-              <span>Sign in</span>
+              <span>{user?'Account':'Sign in'}</span>
             </button>
           </div>
         </div>
@@ -702,7 +702,7 @@ export default function Header({
         }
       `}</style>
 
-      <LoginModal isOpen={loginModalOpen} onClose={() => setLoginModalOpen(false)} />
+
     </div>
   );
 }

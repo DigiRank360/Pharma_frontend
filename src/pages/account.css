@@ -1,0 +1,49 @@
+.rap {
+  overflow-wrap: anywhere;
+  line-height: 1.65;
+  color: #0b4a3a;
+}
+.rap nav,
+.rap article,
+.rap form,
+.rap h2 {
+  margin-block: 1rem;
+}
+.rap nav,
+.rap .tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  font-weight: 600;
+}
+.rap article {
+  padding: 1rem;
+  border: 1px solid #d9e8df;
+  border-radius: 16px;
+  background: white;
+}
+.rap label:first-letter {
+  text-transform: uppercase;
+}
+.rap button {
+  margin-right: 0.6rem;
+}
+.rap input[type='checkbox'] {
+  width: auto;
+  height: auto;
+}
+.rap textarea,
+.rap select {
+  padding: 0.7rem;
+  border: 1px solid #bdd1c5;
+  border-radius: 10px;
+  width: 100%;
+}
+.rap button:disabled {
+  opacity: 0.6;
+}
+.rap .checkout-panel {
+  min-width: 0;
+  align-self: start;
+}

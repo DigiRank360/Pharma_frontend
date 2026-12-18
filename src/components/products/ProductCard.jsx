@@ -22,7 +22,7 @@ function ProductCard({ product, categoryView = false, onRequestQuote, isFavorite
   const hasOldPrice = product.originalPrice > product.price
   const tab = isClone ? -1 : undefined
 
-  const action = product.action === 'cart' ? (
+  const action = product.stock===0?<button className="product-action" disabled>Out of stock</button>: product.action === 'cart' ? (
     <button type="button" className="product-action" tabIndex={tab} onClick={() => onAddToCart?.(product)}>
       Add to cart <FiShoppingCart aria-hidden="true" />
     </button>
